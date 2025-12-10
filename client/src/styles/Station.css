@@ -1,0 +1,28 @@
+.pagination-btn {
+  border: 1px solid #000 !important;
+  color: #000 !important;
+}
+
+.pagination-btn:hover {
+  background-color: #0d6efd !important;
+  color: #fff !important;
+  border-color: #0d6efd !important;
+}
+.yellow-line-vertical {
+  width: 5px;                 
+  height: 45px;               
+  background-color: #FFA901;  
+  border-radius: 3px;
+}
+
+.title-text {
+  font-size: 2rem;            
+  letter-spacing: 1px; 
+}
+
+.title-with-line {
+  text-align: center;
+}
+
+
+
