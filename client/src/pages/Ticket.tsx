@@ -1,18 +1,8 @@
-<<<<<<< HEAD
-const Ticket = () => {
-    return (
-        <div></div>
-    );
-};
-
-=======
 import { useState } from "react";
 import styles from "../styles/Ticket.module.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import banner from "../assets/img/vivu-phone-banner.png.png";
-
-
 
 function Ticket() {
   const [from, setFrom] = useState<string>("");
@@ -28,7 +18,7 @@ function Ticket() {
       setExpandedTrip(null);
     } else {
       setExpandedTrip(tripId);
-      setActiveTab("cancel"); // Default to cancel policy tab
+      setActiveTab("cancel");
     }
   };
 
@@ -369,5 +359,4 @@ function Ticket() {
     </div>
   );
 }
->>>>>>> af623d02db9fff0d5ac0ffad714e75a67f8f8144
 export default Ticket;
