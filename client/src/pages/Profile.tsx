@@ -1,46 +1,23 @@
-import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import "../styles/profile.css";
+import logo from "../assets/img/logoxin.png";
 
-type UserRole = "admin" | "user";
+const API_URL = "http://localhost:8080";
 
 type User = {
   id: number;
-  username: string;
-  password: string;
+  first_name: string;
+  last_name: string;
   email: string;
-  dob: string; // dd/mm/yyyy
+  password: string;
   phone: string;
-  role: UserRole;
+  status: string;
+  created_at: string;
+  updated_at: string;
 };
-
-function getUsers(): User[] {
-  const raw = localStorage.getItem("accountList");
-  if (!raw) return [];
-  try {
-    const parsed = JSON.parse(raw) as User[];
-    if (Array.isArray(parsed)) {
-      return parsed.map((u, index) => ({
-        id: typeof u.id === "number" ? u.id : index + 1,
-        username: u.username ?? "",
-        password: u.password ?? "",
-        email: u.email ?? "",
-        dob: u.dob ?? "",
-        phone: u.phone ?? "",
-        role: (u.role as UserRole) ?? "user",
-      }));
-    }
-    return [];
-  } catch {
-    return [];
-  }
-}
-
-function saveUsers(users: User[]): void {
-  localStorage.setItem("accountList", JSON.stringify(users));
-}
 
 function showError(message: string) {
   Swal.fire({
@@ -60,14 +37,45 @@ function showSuccess(message: string) {
   });
 }
 
+function isValidPhone(phone: string): boolean {
+  if (phone.length !== 10) return false;
+  for (let i = 0; i < phone.length; i++) {
+    const ch = phone[i];
+    if (ch < "0" || ch > "9") {
+      return false;
+    }
+  }
+  return true;
+}
+
+function isValidEmail(email: string): boolean {
+  const atIndex = email.indexOf("@");
+  const dotIndex = email.lastIndexOf(".");
+
+  if (atIndex <= 0) return false;
+  if (dotIndex <= atIndex + 1) return false;
+  if (dotIndex >= email.length - 1) return false;
+
+  return true;
+}
+
+function getTodayString(): string {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = (today.getMonth() + 1).toString().padStart(2, "0");
+  const day = today.getDate().toString().padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
 function Profile() {
-  const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const [userData, setUserData] = useState<User | null>(null);
 
   const [infoForm, setInfoForm] = useState({
-    username: "",
+    first_name: "",
+    last_name: "",
     email: "",
-    dob: "",
     phone: "",
+    status: "",
   });
 
   const [passwordForm, setPasswordForm] = useState({
@@ -90,16 +98,9 @@ function Profile() {
       return;
     }
 
+    let parsed: any;
     try {
-      const user = JSON.parse(raw) as User;
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setCurrentUser(user);
-      setInfoForm({
-        username: user.username,
-        email: user.email,
-        dob: user.dob,
-        phone: user.phone,
-      });
+      parsed = JSON.parse(raw);
     } catch {
       localStorage.removeItem("currentUser");
       Swal.fire({
@@ -110,100 +111,148 @@ function Profile() {
       }).then(() => {
         window.location.href = "/login";
       });
+      return;
     }
+
+    const userId = parsed.id as number;
+    if (!userId) {
+      Swal.fire({
+        icon: "error",
+        title: "Lỗi dữ liệu",
+        text: "Không tìm thấy ID người dùng. Vui lòng đăng nhập lại.",
+        confirmButtonText: "OK",
+      }).then(() => {
+        window.location.href = "/login";
+      });
+      return;
+    }
+
+    async function fetchUser() {
+      try {
+        const res = await fetch(`${API_URL}/users/${userId}`);
+        if (!res.ok) {
+          throw new Error("Không tìm thấy user");
+        }
+        const data = (await res.json()) as User;
+
+        setUserData(data);
+        setInfoForm({
+          first_name: data.first_name || "",
+          last_name: data.last_name || "",
+          email: data.email || "",
+          phone: data.phone || "",
+          status: data.status || "",
+        });
+      } catch (error) {
+        console.error("Lỗi load user profile", error);
+        Swal.fire({
+          icon: "error",
+          title: "Lỗi",
+          text: "Không tải được thông tin hồ sơ.",
+          confirmButtonText: "OK",
+        });
+      }
+    }
+
+    fetchUser();
   }, []);
 
-  function handleInfoChange(e: ChangeEvent<HTMLInputElement>) {
-    const { name, value } = e.target;
+  function handleInfoChange(e: any) {
+    const name = e.target.name as keyof typeof infoForm;
+    const value = e.target.value as string;
     setInfoForm((prev) => ({
       ...prev,
       [name]: value,
     }));
   }
 
-  function handlePasswordChange(e: ChangeEvent<HTMLInputElement>) {
-    const { name, value } = e.target;
+  function handlePasswordChange(e: any) {
+    const name = e.target.name as keyof typeof passwordForm;
+    const value = e.target.value as string;
     setPasswordForm((prev) => ({
       ...prev,
       [name]: value,
     }));
   }
 
-  function handleInfoSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleInfoSubmit(e: any) {
     e.preventDefault();
-    if (!currentUser) return;
+    if (!userData) return;
 
-    const username = infoForm.username.trim();
+    const first_name = infoForm.first_name.trim();
+    const last_name = infoForm.last_name.trim();
     const email = infoForm.email.trim();
-    const dob = infoForm.dob.trim();
     const phone = infoForm.phone.trim();
+    const status = infoForm.status.trim() || "active";
 
-    const phoneRegex = /^[0-9]{10}$/;
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const dobRegex = /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/;
-
-    if (!username || !email || !dob || !phone) {
+    if (!first_name || !last_name || !email || !phone) {
       showError("Vui lòng điền đầy đủ thông tin!");
       return;
     }
 
-    if (!dobRegex.test(dob)) {
-      showError("Ngày sinh không hợp lệ (dd/mm/yyyy).");
+    if (!isValidEmail(email)) {
+      showError("Email không hợp lệ!");
       return;
     }
 
-    const [day, month, year] = dob.split("/");
-    const dobDate = new Date(`${year}-${month}-${day}`);
-    const today = new Date();
-    if (dobDate > today) {
-      showError("Ngày sinh không được lớn hơn ngày hiện tại.");
+    if (!isValidPhone(phone)) {
+      showError("Số điện thoại không hợp lệ (10 chữ số)!");
       return;
     }
 
-    if (!phoneRegex.test(phone)) {
-      showError("Số điện thoại không hợp lệ (10 chữ số).");
-      return;
-    }
-
-    if (!emailRegex.test(email)) {
-      showError("Email không hợp lệ.");
-      return;
-    }
-
-    const users = getUsers();
-
-    // không cho trùng username / phone với user khác
-    if (users.some((u) => u.id !== currentUser.id && u.username === username)) {
-      showError("Tên đăng nhập đã tồn tại!");
-      return;
-    }
-
-    if (users.some((u) => u.id !== currentUser.id && u.phone === phone)) {
-      showError("Số điện thoại đã được sử dụng!");
-      return;
-    }
-
-    const updatedUser: User = {
-      ...currentUser,
-      username,
+    const bodyToSend: User = {
+      ...userData,
+      first_name,
+      last_name,
       email,
-      dob,
       phone,
+      status,
+      updated_at: getTodayString(),
     };
 
-    const updatedUsers = users.map((u) =>
-      u.id === updatedUser.id ? updatedUser : u
-    );
-    saveUsers(updatedUsers);
-    localStorage.setItem("currentUser", JSON.stringify(updatedUser));
-    setCurrentUser(updatedUser);
+    try {
+      const res = await fetch(`${API_URL}/users/${userData.id}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(bodyToSend),
+      });
 
-    showSuccess("Cập nhật thông tin thành công!");
+      if (!res.ok) {
+        showError("Cập nhật thông tin thất bại!");
+        return;
+      }
+
+      setUserData(bodyToSend);
+
+      // update currentUser trong localStorage cho đồng bộ
+      const raw = localStorage.getItem("currentUser");
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          const updated = {
+            ...parsed,
+            first_name,
+            last_name,
+            email,
+            phone,
+            status,
+          };
+          localStorage.setItem("currentUser", JSON.stringify(updated));
+        } catch {}
+      }
+
+      showSuccess("Cập nhật thông tin thành công!");
+    } catch (error) {
+      console.error("Lỗi cập nhật profile", error);
+      showError("Có lỗi xảy ra khi cập nhật hồ sơ!");
+    }
   }
 
-  function handlePasswordSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handlePasswordSubmit(e: any) {
     e.preventDefault();
-    if (!currentUser) return;
+    if (!userData) return;
 
     const oldPassword = passwordForm.oldPassword.trim();
     const newPassword = passwordForm.newPassword.trim();
@@ -214,7 +263,7 @@ function Profile() {
       return;
     }
 
-    if (oldPassword !== currentUser.password) {
+    if (oldPassword !== userData.password) {
       showError("Mật khẩu hiện tại không đúng!");
       return;
     }
@@ -234,31 +283,50 @@ function Profile() {
       return;
     }
 
-    const users = getUsers();
-    const updatedUser: User = {
-      ...currentUser,
+    const bodyToSend: User = {
+      ...userData,
       password: newPassword,
+      updated_at: getTodayString(),
     };
 
-    const updatedUsers = users.map((u) =>
-      u.id === updatedUser.id ? updatedUser : u
-    );
+    try {
+      const res = await fetch(`${API_URL}/users/${userData.id}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(bodyToSend),
+      });
 
-    saveUsers(updatedUsers);
-    localStorage.setItem("currentUser", JSON.stringify(updatedUser));
-    setCurrentUser(updatedUser);
-    setPasswordForm({
-      oldPassword: "",
-      newPassword: "",
-      confirmPassword: "",
-    });
+      if (!res.ok) {
+        showError("Đổi mật khẩu thất bại!");
+        return;
+      }
 
-    showSuccess("Đổi mật khẩu thành công!");
+      setUserData(bodyToSend);
+      setPasswordForm({
+        oldPassword: "",
+        newPassword: "",
+        confirmPassword: "",
+      });
+
+      showSuccess("Đổi mật khẩu thành công!");
+    } catch (error) {
+      console.error("Lỗi đổi mật khẩu", error);
+      showError("Có lỗi xảy ra khi đổi mật khẩu!");
+    }
   }
 
-  if (!currentUser) {
-    // Đang chờ load / đã redirect
-    return null;
+  if (!userData) {
+    return (
+      <div className="profile-page-wrapper">
+        <Header />
+        <main className="profile-page">
+          <p>Đang tải hồ sơ...</p>
+        </main>
+        <Footer />
+      </div>
+    );
   }
 
   return (
@@ -274,15 +342,29 @@ function Profile() {
             </p>
             <form onSubmit={handleInfoSubmit}>
               <div className="profile-form-group">
-                <label className="profile-label" htmlFor="username">
-                  Tên đăng nhập
+                <label className="profile-label" htmlFor="first_name">
+                  First name
                 </label>
                 <input
-                  id="username"
-                  name="username"
+                  id="first_name"
+                  name="first_name"
                   className="profile-input"
                   type="text"
-                  value={infoForm.username}
+                  value={infoForm.first_name}
+                  onChange={handleInfoChange}
+                />
+              </div>
+
+              <div className="profile-form-group">
+                <label className="profile-label" htmlFor="last_name">
+                  Last name
+                </label>
+                <input
+                  id="last_name"
+                  name="last_name"
+                  className="profile-input"
+                  type="text"
+                  value={infoForm.last_name}
                   onChange={handleInfoChange}
                 />
               </div>
@@ -302,22 +384,8 @@ function Profile() {
               </div>
 
               <div className="profile-form-group">
-                <label className="profile-label" htmlFor="dob">
-                  Ngày sinh (DD/MM/YYYY)
-                </label>
-                <input
-                  id="dob"
-                  name="dob"
-                  className="profile-input"
-                  type="text"
-                  value={infoForm.dob}
-                  onChange={handleInfoChange}
-                />
-              </div>
-
-              <div className="profile-form-group">
                 <label className="profile-label" htmlFor="phone">
-                  Số điện thoại
+                  Phone
                 </label>
                 <input
                   id="phone"
@@ -325,6 +393,20 @@ function Profile() {
                   className="profile-input"
                   type="text"
                   value={infoForm.phone}
+                  onChange={handleInfoChange}
+                />
+              </div>
+
+              <div className="profile-form-group">
+                <label className="profile-label" htmlFor="status">
+                  Status
+                </label>
+                <input
+                  id="status"
+                  name="status"
+                  className="profile-input"
+                  type="text"
+                  value={infoForm.status}
                   onChange={handleInfoChange}
                 />
               </div>
@@ -387,6 +469,7 @@ function Profile() {
               <button type="submit" className="profile-button-secondary">
                 Đổi mật khẩu
               </button>
+              <img src={logo} alt="VivuToday" className="auth-logo" />
             </form>
           </section>
         </div>

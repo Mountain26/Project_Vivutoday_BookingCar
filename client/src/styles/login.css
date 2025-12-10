@@ -110,7 +110,7 @@
 }
 
 .auth-page .forgot-link {
-  margin: -15px 0 15px;
+  margin: -10px 0 20px;
 }
 
 .auth-page .forgot-link a {
@@ -276,4 +276,28 @@
   .auth-page .toggle-panel h1 {
     font-size: 30px;
   }
+}
+/* LOGO VIVUTODAY TRONG TOGGLE PANEL */
+.auth-page .auth-logo {
+  width: 180px;
+  height: 180px;
+  border-radius: 40px;
+  object-fit: contain;
+  margin-bottom: 10px;
+  position: relative;
+  margin: 10px 0 10px; /* tăng bottom margin để đủ chỗ cho lỗi */
+}
+
+.auth-page .input-box input.input-error {
+  border: 1px solid #ef4444; /* viền đỏ */
+  background: #eee;
+}
+
+/* Text cảnh báo dưới input */
+.auth-page .error-text {
+  font-size: 12px;
+  color: #dc2626;
+  position: absolute;
+  left: 0;
+  bottom: -36px;
 }
