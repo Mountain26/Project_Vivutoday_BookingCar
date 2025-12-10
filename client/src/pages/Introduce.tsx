@@ -9,6 +9,7 @@ import Footer from "../components/Footer";
 function Introduce() {
     return (
         <>
+            <p>Ditj cu</p>
             <Header />
             <section className={styles.hero}>
                 <div className={styles.container}>
