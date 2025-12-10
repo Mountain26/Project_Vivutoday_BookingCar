@@ -70,7 +70,15 @@ h1 {
     }
 
     .container {
-        gap: 16px;
+        gap: 16px;  
+    }
+
+    .right {
+        padding-right: 0;
+    }
+
+    .image {
+        max-width: 80%;
     }
 }
 
@@ -81,6 +89,14 @@ h1 {
 
     h1 {
         font-size: 36px;
+    }
+
+    .brands img {
+        height: 30px;
+    }
+
+    .image {
+        max-width: 100%;
     }
 }
 
@@ -188,6 +204,12 @@ h1 {
 
     .systemCardOutline {
         width: 100%;
+    }
+
+    .systemCardBlue {
+        width: 100%;
+        flex: 1 1 auto;
+        height: auto;
     }
 }
 
@@ -351,4 +373,10 @@ h1 {
     font-weight: 700;
     font-size: 16px;
     cursor: pointer;
+}
+
+@media (max-width: 640px) {
+    .contactSubmit {
+        width: 100%;
+    }
 }
