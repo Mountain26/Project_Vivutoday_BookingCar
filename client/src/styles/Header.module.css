@@ -63,6 +63,8 @@ header {
     font-weight: 700;
     color: #1295DB;
     flex-wrap: wrap;
+    margin-bottom: 0 !important;
+    padding-left: 0 !important;
 }
 
 .nav-links ul li a {

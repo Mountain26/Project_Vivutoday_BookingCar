@@ -79,7 +79,9 @@ function Header() {
                 </Link>
               </li>
               <li>
-                <label htmlFor="menu-toggle">BẾN XE</label>
+                <Link to="/station">
+                  <label htmlFor="menu-toggle">BẾN XE</label>
+                </Link>
               </li>
               <li>
                 <label htmlFor="menu-toggle">TUYẾN ĐƯỜNG</label>
