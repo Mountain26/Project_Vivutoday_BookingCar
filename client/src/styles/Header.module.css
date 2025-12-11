@@ -64,6 +64,11 @@ header {
     flex-wrap: wrap;
 }
 
+.nav-links ul li a {
+    text-decoration: none;
+    color: inherit;
+}
+
 .nav-links ul li {
     padding: 8px 12px;
     transition: all 0.3s ease;
