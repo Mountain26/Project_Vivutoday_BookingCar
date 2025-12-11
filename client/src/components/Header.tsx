@@ -10,7 +10,7 @@ function Header() {
       <input type="checkbox" id="menu-toggle" className={styles.menuToggle} />
       <div className={styles.background}>
         <div className={styles["top-bar"]}>
-          <div>
+          <div className={styles.slogan}>
             <i
               className="fa-solid fa-bus-simple"
               style={{ color: "#ffffff" }}
@@ -88,7 +88,9 @@ function Header() {
               </li>
               <li
                 className={
-                  location.pathname === "/check-ticket" ? styles["this-page"] : ""
+                  location.pathname === "/check-ticket"
+                    ? styles["this-page"]
+                    : ""
                 }
               >
                 <Link to="/check-ticket">

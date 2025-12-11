@@ -1,5 +1,4 @@
 import { createBrowserRouter } from "react-router-dom";
-import App from "../App.tsx";
 import Station from "../pages/Station.tsx";
 import PostStation from "../pages/PostStation.tsx";
 import Payment from "../pages/Payment";
@@ -14,7 +13,7 @@ import Profile from "../pages/Profile.tsx";
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <App />,
+    element: <Auth />,
     children: [
       {
         path: "seat-selection",

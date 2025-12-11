@@ -9,7 +9,7 @@ function CheckTicket() {
       <div className={styles["section-content"]}>
         <div className={styles.information}>
           <div className={styles["text-center"]}>
-            <h2>Nhập thông tin vé xe</h2>
+            <h2 style={{fontWeight:"700"}}>Nhập thông tin vé xe</h2>
             <form>
               <input type="text" id="ticketCode" placeholder="Mã Vé" />
               <div id="ticketCodeError" className={styles["error-message"]} />
@@ -46,7 +46,7 @@ function CheckTicket() {
             </div>
           </div>
           <div className={styles["promo-banner"]}>
-            <p>Vui lòng nhập vào thông tin và bấm kiểm tra vé</p>
+            <p style={{padding: "10px"}}>Vui lòng nhập vào thông tin và bấm kiểm tra vé</p>
             <img src={banner} alt="Promo Banner" />
           </div>
         </div>
