@@ -30,8 +30,8 @@
 }
 
 .pageTitle {
-    font-size: 32px;
-    font-weight: 800;
+    font-size: 30px;
+    font-weight: 700;
     margin: 0;
     text-align: center;
 }
@@ -55,18 +55,18 @@
 
 .cardImageWrap {
     position: relative;
-    background: #f3f4f6;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    background: #fff;
+    overflow: hidden;
+    line-height: 0;
 }
 
 .cardImage {
     width: 100%;
-    height: 220px;
-    object-fit: contain;
+    height: 230px;
+    object-fit: cover;
     display: block;
-    padding: 6px;
+    padding: 0;
+    margin: 0;
 }
 
 .ribbon {
@@ -83,7 +83,7 @@
 }
 
 .cardBody {
-    padding: 14px 16px 8px 16px;
+    padding: 20px 16px 14px 16px;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -117,7 +117,7 @@
 }
 
 .cardFooter {
-    padding: 16px;
+    padding: 24px 20px;
     display: flex;
     justify-content: flex-end;
     align-items: center;
@@ -137,7 +137,7 @@
 }
 
 .pagination {
-    margin: 18px 0 8px;
+    margin: 28px 0 18px;
     display: flex;
     gap: 8px;
     align-items: center;

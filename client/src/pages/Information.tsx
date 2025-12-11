@@ -1,6 +1,7 @@
 import styles from "../styles/Information.module.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { useState, useMemo } from "react";
 import Nhaxe from "../assets/img/5531ac18db42674dbb82de5b616e6931d9598fcf (1).png";
 import Nhaxe2 from "../assets/img/b45ba0705ecc8a2fd14cb926cb61ee259ec22262.png";
 import Nhaxe3 from "../assets/img/95a432c6605d9c8d935c89e5cd4e1965abca561d.png";
@@ -57,10 +58,78 @@ const sampleBuses = [
         address: "Trụ sở chính: 238 Nguyễn Tất Thành, TT Krông Kmar, H. Krông Bông, Đắk Lắk",
         img: Nhaxe2,
     },
+    // thêm 8 nhà xe bất kỳ
+    {
+        id: 9,
+        name: "Nhà xe Phú Quý",
+        address: "Trụ sở chính: 12 Lý Thường Kiệt, Q.10, TP.HCM",
+        img: Nhaxe3,
+    },
+    {
+        id: 10,
+        name: "Nhà xe Hải Đăng",
+        address: "Trụ sở chính: 45 Trần Phú, Nha Trang, Khánh Hòa",
+        img: Nhaxe4,
+    },
+    {
+        id: 11,
+        name: "Nhà xe Minh Phát",
+        address: "Trụ sở chính: 8 Nguyễn Huệ, Q.1, TP.HCM",
+        img: Nhaxe5,
+    },
+    {
+        id: 12,
+        name: "Nhà xe Sơn Tùng",
+        address: "Trụ sở chính: 210 Lê Duẩn, Đà Nẵng",
+        img: Nhaxe6,
+    },
+    {
+        id: 13,
+        name: "Nhà xe Gia Hưng",
+        address: "Trụ sở chính: 33 Phan Chu Trinh, Buôn Ma Thuột",
+        img: Nhaxe7,
+    },
+    {
+        id: 14,
+        name: "Nhà xe Bắc Nam",
+        address: "Trụ sở chính: 99 Hoàng Diệu, Hà Nội",
+        img: Nhaxe,
+    },
+    {
+        id: 15,
+        name: "Nhà xe Thiên Ân",
+        address: "Trụ sở chính: 77 Hai Bà Trưng, Vinh, Nghệ An",
+        img: Nhaxe2,
+    },
+    {
+        id: 16,
+        name: "Nhà xe An Khang",
+        address: "Trụ sở chính: 18 Phạm Văn Đồng, Quy Nhơn, Bình Định",
+        img: Nhaxe3,
+    },
+    {
+        id: 17,
+        name: "Nhà xe Phương Đông",
+        address: "Trụ sở chính: 150 Nguyễn Văn Cừ, Q.5, TP.HCM",
+        img: Nhaxe4,
+    },
 
 ];
 
 function Information() {
+    const pageSize = 8;
+    const [page, setPage] = useState(1);
+    const totalPages = Math.ceil(sampleBuses.length / pageSize);
+    const pageData = useMemo(() => {
+        const start = (page - 1) * pageSize;
+        return sampleBuses.slice(start, start + pageSize);
+    }, [page]);
+
+    const goToPage = (p: number) => {
+        if (p < 1 || p > totalPages) return;
+        setPage(p);
+    };
+
     return (
         <>
             <Header />
@@ -71,7 +140,7 @@ function Information() {
                 </div>
 
                 <div className={styles.grid}>
-                    {sampleBuses.slice(0, 8).map((bus) => (
+                    {pageData.map((bus) => (
                         <article key={bus.id} className={styles.card}>
                             <div className={styles.cardImageWrap}>
                                 <img className={styles.cardImage} src={bus.img} alt={bus.name} />
@@ -89,11 +158,43 @@ function Information() {
                 </div>
 
                 <div className={styles.pagination}>
-                    {[1, 2, 3, 4].map((p) => (
-                        <button key={p} className={`${styles.pageBtn} ${p === 1 ? styles.activePage : ""}`}>{p}</button>
+                    <button
+                        className={styles.pageBtn}
+                        onClick={() => goToPage(page - 1)}
+                        aria-label="Trang trước"
+                        disabled={page === 1}
+                    >
+                        ‹
+                    </button>
+                    {(totalPages <= 4
+                        ? Array.from({ length: totalPages }, (_, i) => i + 1)
+                        : Array.from({ length: 4 }, (_, i) => i + 1)
+                    ).map((p) => (
+                        <button
+                            key={p}
+                            className={`${styles.pageBtn} ${p === page ? styles.activePage : ""}`}
+                            onClick={() => goToPage(p)}
+                        >
+                            {p}
+                        </button>
                     ))}
-                    <span className={styles.pageDots}>...</span>
-                    <button className={styles.pageBtn}>149</button>
+                    {totalPages > 4 && <span className={styles.pageDots}>...</span>}
+                    {totalPages > 4 && (
+                        <button
+                            className={`${styles.pageBtn} ${page === totalPages ? styles.activePage : ""}`}
+                            onClick={() => goToPage(totalPages)}
+                        >
+                            {totalPages}
+                        </button>
+                    )}
+                    <button
+                        className={styles.pageBtn}
+                        onClick={() => goToPage(page + 1)}
+                        aria-label="Trang sau"
+                        disabled={page === totalPages}
+                    >
+                        ›
+                    </button>
                 </div>
 
                 <p className={styles.pageNote}>
