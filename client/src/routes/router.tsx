@@ -33,7 +33,6 @@ const router = createBrowserRouter([
     element: <Introduce />,
   },
   {
-<<<<<<< HEAD
     path: "/station",
     element: <Station />,
   },
@@ -41,7 +40,7 @@ const router = createBrowserRouter([
     path: "/post",
     element: <PostStation />,
   },
-=======
+  {
     path: "/information",
     element: <Information />,
   },
@@ -49,7 +48,6 @@ const router = createBrowserRouter([
     path: "/check-ticket",
     element: <CheckTicket />,
   }
->>>>>>> 1dfa6365aee05a38d7da90c449e19ca8a072dfb3
 ]);
 
 export default router;
