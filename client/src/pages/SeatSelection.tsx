@@ -47,7 +47,6 @@ const seatCatalog: Record<string, Seat> = {
 };
 
 const MAX_SELECTION = 4;
-
 const pickUpStations = [
   { value: "vp_my_dinh", label: "VP Mỹ Đình" },
   { value: "ben_xe_gia_lam", label: "Bến xe Gia Lâm" },
