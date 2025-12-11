@@ -4,8 +4,6 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import banner from "../assets/img/vivu-phone-banner.png.png";
 
-
-
 function Ticket() {
   const [from, setFrom] = useState<string>("");
   const [to, setTo] = useState<string>("");
@@ -20,7 +18,7 @@ function Ticket() {
       setExpandedTrip(null);
     } else {
       setExpandedTrip(tripId);
-      setActiveTab("cancel"); // Default to cancel policy tab
+      setActiveTab("cancel");
     }
   };
 
