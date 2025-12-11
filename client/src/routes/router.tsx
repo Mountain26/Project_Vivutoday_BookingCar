@@ -11,10 +11,6 @@ const router = createBrowserRouter([
     element: <App />,
     children: [
       {
-        index: true,
-        element: <></>,
-      },
-      {
         path: "seat-selection",
         element: <SeatSelection />,
       },
