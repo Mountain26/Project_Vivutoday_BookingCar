@@ -1,10 +1,11 @@
-import { createBrowserRouter, Navigate } from "react-router-dom";
+import { createBrowserRouter } from "react-router-dom";
 import App from "../App.tsx";
 import Payment from "../pages/Payment";
 import SeatSelection from "../pages/SeatSelection";
 import Ticket from "../pages/Ticket.tsx";
 import Introduce from "../pages/Introduce.tsx";
 import Information from "../pages/Information.tsx";
+import CheckTicket from "../pages/CheckTicket.tsx";
 
 const router = createBrowserRouter([
   {
@@ -30,8 +31,12 @@ const router = createBrowserRouter([
     element: <Introduce />,
   },
   {
-    path: "/infomation",
+    path: "/information",
     element: <Information />,
+  },
+  {
+    path: "/check-ticket",
+    element: <CheckTicket />,
   }
 ]);
 
