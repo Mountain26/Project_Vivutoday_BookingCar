@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import "../styles/login.css";
-import logo from "../assets/img/logoxin.png"; // logo VivuToday
+import logo from "../assets/img/icon_vivutoday.png"; // logo VivuToday
 
 const API_URL = "http://localhost:8080"; // đổi port nếu json-server chạy khác
 
