@@ -1,263 +1,152 @@
-import banner from "../assets/img/BannerPostStation.png";
-const PostStation = () => {
+import "../styles/PostStation.css";
+import banner from "../assets/img/PostStation/BannerPostStation.png";
+import img1 from "../assets/img/PostStation/BX-GIA-LAM-6-2-POST.jpg.png";
+import img2 from "../assets/img/PostStation/BX-GIA-LAM-POST.jpg.png";
+import img3 from "../assets/img/PostStation/Frame 50_POST.png";
+import img4 from "../assets/img/PostStation/Frame 53-POST.png";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
+export default function BenXeContent() {
   return (
     <div>
-      <div
-        style={{
-          textAlign: "center",
-          marginBottom: "30px",
-          maxWidth: "100%",
-        }}
-      >
-        <img
-          src={banner} // Thay bằng URL ảnh thực tế của bạn (ví dụ: ảnh bến xe Gia Lam)
-          style={{
-            maxWidth: "100%",
-            height: "auto",
-          }}
-        />
-        <p style={{ fontSize: "14px", margin: "10px 0 0 0", color: "#666" }}>
-          Bến xe Gia Lam
-        </p>
-      </div>
-      <div
-        style={{
-          fontFamily: "Arial, sans-serif",
-          maxWidth: "800px",
-          margin: "0 auto",
-          padding: "20px",
-          lineHeight: "1.6",
-          color: "#333",
-          backgroundColor: "#fff",
-        }}
-      >
-        {/* Main Title Section */}
-        <div style={{ textAlign: "center", marginBottom: "30px" }}>
-          <h1
-            style={{
-              fontSize: "28px",
-              color: "#d32f2f",
-              margin: "0 0 10px 0",
-              borderBottom: "3px solid #d32f2f",
-              paddingBottom: "10px",
-            }}
-          >
-            Bến xe Gia Lam
-          </h1>
-          <p style={{ fontSize: "16px", margin: "0" }}>
-            <strong>Địa chỉ:</strong> Quận Long Biên, Hà Nội
-            <br />
-            <strong>Điện thoại:</strong> 024.3827.1526
-          </p>
+      <Header />
+      <div className="poststation-page">
+        {/* HERO: first element after header should be the image */}
+        <div className="hero">
+          <img src={banner} alt="Bến xe Gia Lâm" className="hero-img" />
         </div>
 
-        {/* Introduction Paragraph */}
-        <div style={{ marginBottom: "30px" }}>
-          <p style={{ fontSize: "16px", textAlign: "justify" }}>
-            Bến xe Gia Lam là bến xe hạng 2, nằm ở phía Đông Hà Nội, chuyên các
-            tuyến xe khách đi các tỉnh phía Bắc và một số tỉnh phía Đông Bắc như
-            Quảng Ninh, Hải Phòng, Lạng Sơn, Cao Bằng...
-            <br />
-            Khuôn viên bến rộng, sạch sẽ, có đầy đủ các dịch vụ như nhà chờ, nhà
-            vệ sinh, khu ăn uống, gửi xe, wifi miễn phí... Hệ thống xe buýt nội
-            thành cũng kết nối thuận tiện với bến xe này.
+        <div className="container content-wrapper">
+          {/* THÔNG TIN */}
+          <p>
+            <strong>Điện thoại: 02433 271 529</strong>
           </p>
-        </div>
-
-        {/* Station Image Placeholder */}
-        <div
-          style={{
-            textAlign: "center",
-            marginBottom: "30px",
-            backgroundColor: "#f5f5f5",
-            padding: "10px",
-            borderRadius: "5px",
-          }}
-        >
-          <img
-            src="https://via.placeholder.com/600x400?text=Hinh+anh+Ben+xe+Gia+Lam"
-            alt="Bến xe Gia Lam"
-            style={{
-              maxWidth: "100%",
-              height: "auto",
-              borderRadius: "5px",
-            }}
-          />
-          <p style={{ fontSize: "14px", margin: "10px 0 0 0", color: "#666" }}>
-            Bến xe Gia Lam
-          </p>
-        </div>
-
-        {/* Routes to Quang Ninh Section */}
-        <div style={{ marginBottom: "40px" }}>
-          <h2
-            style={{
-              fontSize: "22px",
-              color: "#d32f2f",
-              margin: "0 0 15px 0",
-              borderLeft: "4px solid #d32f2f",
-              paddingLeft: "10px",
-            }}
-          >
-            Hành trình xe từ bến xe Gia Lam đi Quảng Ninh
-          </h2>
-          <p
-            style={{
-              fontSize: "16px",
-              textAlign: "justify",
-              marginBottom: "20px",
-            }}
-          >
-            Hiện nay có rất nhiều nhà xe điều hành tuyến Hà Nội - Quảng Ninh với
-            tần suất dày đặc. Các hãng xe uy tín, chất lượng cao, giá vé phải
-            chăng.
-          </p>
-          <p style={{ fontSize: "16px", textAlign: "justify" }}>
-            <strong>1. Bến xe Gia Lam - Hạ Long</strong>
-            <br />
-            Xe chạy suốt ngày, giờ đầu tiên lúc 5h30, giờ cuối cùng lúc 20h30.
-            Giá vé dao động từ 150.000 - 200.000đ/ve một chiều. Thời gian di
-            chuyển khoảng 3 - 4 tiếng tùy loại xe.
-          </p>
-          <p
-            style={{ fontSize: "16px", textAlign: "justify", margin: "20px 0" }}
-          >
-            <strong>2. Bến xe Gia Lam - Cẩm Pha</strong>
-            <br />
-            Xe chạy từ 6h00 - 18h00, giá vé từ 140.000đ. Thời gian di chuyển
-            khoảng 3 tiếng.
+          <p>
+            <strong>
+              Địa chỉ: Số 9 Phố Ngô Gia Khảm, Q. Long Biên, Hà Nội
+            </strong>
           </p>
 
-          {/* Buses Image Placeholder */}
-          <div
-            style={{
-              textAlign: "center",
-              margin: "20px 0",
-              backgroundColor: "#f5f5f5",
-              padding: "10px",
-              borderRadius: "5px",
-            }}
-          >
-            <img
-              src="https://via.placeholder.com/600x300?text=Hinh+anh+Xe+buyt+tai+Ben+xe+Gia+Lam"
-              alt="Xe buýt tại Bến xe Gia Lam"
-              style={{
-                maxWidth: "100%",
-                height: "auto",
-                borderRadius: "5px",
-              }}
-            />
+          <p>
+            Bến xe Gia Lâm thuộc quận Long Biên, nằm về phía đông bắc và cách
+            trung tâm thành phố hà Nội khoảng 1km, đây cũng là bến lâu đời cùng
+            trải qua năm tháng với thành phố. Tuy khuôn viên chỉ 1,45ha so với
+            các bến khác thì không quá rộng nhưng nơi đây vẫn tập trung rất
+            nhiều các hãng xe khách uy tín và chất lượng. Mỗi ngày đều có hàng
+            trăm lượt xe ra vào để vận chuyển khách đi các tỉnh, chủ yếu là di
+            chuyển về các tỉnh phía Bắc.
+          </p>
+
+          {/* ẢNH 2 */}
+          <div className="img-box">
+            <img src={img1} alt="ảnh 2" className="img-placeholder" />
           </div>
-        </div>
 
-        {/* Other Routes Section */}
-        <div style={{ marginBottom: "40px" }}>
-          <h2
-            style={{
-              fontSize: "22px",
-              color: "#d32f2f",
-              margin: "0 0 15px 0",
-              borderLeft: "4px solid #d32f2f",
-              paddingLeft: "10px",
-            }}
-          >
-            Xe từ bến xe Gia Lam đi các tỉnh khác
-          </h2>
-          <p
-            style={{
-              fontSize: "16px",
-              textAlign: "justify",
-              marginBottom: "20px",
-            }}
-          >
-            Ngoài tuyến Hà Nội đi Quảng Ninh thì bến xe Gia Lam còn có các tuyến
-            đi các tỉnh khác như sau:
+          <p>
+            Hệ thống giao thông xung quanh có đầy đủ cả đường bộ, đường sắt và
+            đường thủy, trong đó đường bộ có tuyến quốc lộ 1A, quốc lộ 5 và cao
+            tốc đi Hải Phòng, Lạng Sơn cũng khá tiện cho các phương tiện di
+            chuyển theo hướng quốc lộ đến các tỉnh thành lân cận. Trong bến xe
+            Gia Lâm có nhiều dịch vụ hạ tầng như sảnh chờ rộng, sang trọng với
+            các quầy bán vé khang trang có bảng chỉ dẫn màu sắc nổi bật dễ nhận
+            biết.
           </p>
-          <ul style={{ fontSize: "16px", paddingLeft: "20px" }}>
-            <li>Vinh - Gia Lam</li>
-            <li>Thanh Hóa - Gia Lam</li>
-            <li>Nghệ An - Gia Lam</li>
-            <li>Thái Nguyên - Gia Lam</li>
-            <li>Bắc Giang - Gia Lam</li>
-            <li>Bắc Ninh - Gia Lam</li>
-            <li>Lạng Sơn - Gia Lam</li>
-            <li>Cao Bằng - Gia Lam</li>
-          </ul>
-
-          {/* Truck/Bus Image Placeholder */}
-          <div
-            style={{
-              textAlign: "center",
-              margin: "20px 0",
-              backgroundColor: "#f5f5f5",
-              padding: "10px",
-              borderRadius: "5px",
-            }}
-          >
-            <img
-              src="https://via.placeholder.com/600x300?text=Hinh+anh+Xe+tai+Ben+xe+Gia+Lam"
-              alt="Xe tải tại Bến xe Gia Lam"
-              style={{
-                maxWidth: "100%",
-                height: "auto",
-                borderRadius: "5px",
-              }}
-            />
-          </div>
-        </div>
-
-        {/* Bus Lines Table-like List */}
-        <div style={{ marginBottom: "40px" }}>
-          <h3
-            style={{
-              fontSize: "20px",
-              color: "#d32f2f",
-              margin: "0 0 15px 0",
-            }}
-          >
-            Các tuyến xe buýt đi từ bến xe Gia Lam
-          </h3>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-              gap: "10px",
-              fontSize: "14px",
-            }}
-          >
-            <div>
-              <strong>Vin - Gia Lam</strong>
-            </div>
-            <div>
-              <strong>Xe - Long Thành</strong>
-            </div>
-            <div>
-              <strong>Xe - Hưng Yên</strong>
-            </div>
-            <div>
-              <strong>Xe - Bắc Ninh</strong>
-            </div>
-            <div>
-              <strong>Xe - Hải Dương</strong>
-            </div>
-            <div>
-              <strong>Xe - Thái Bình</strong>
-            </div>
-            <div>
-              <strong>Xe - Nam Định</strong>
-            </div>
-            <div>
-              <strong>Xe - Ninh Bình</strong>
-            </div>
-          </div>
-          <p style={{ fontSize: "14px", color: "#666", marginTop: "10px" }}>
-            Hotline: 1900 6067 | Chịu trách nhiệm: Công ty CP Vận tải Hà Nội |
-            Giấy phép DMCA
+          <p>
+            Khu vực các hàng quán phục vụ ăn uống, giải khát, được sắp xếp riêng
+            biệt tiện lợi và bảo đảm vệ sinh sạch sẽ. Bên cạnh đó là các lối ra
+            nơi đỗ xe dành cho hành khách được trang bị mái che và phân luồng
+            khoa học tránh được tình trạng lộn xộn. Ngoài ra, với sự kiểm soát
+            và công tác chặt chẽ của đội ngũ quản lý và an ninh mà dù lượt xe di
+            chuyển tại bến vô cùng đông đúc nhưng vẫn không có việc mất trật tự
+            xảy ra.
           </p>
+          {/* ẢNH 3 */}
+          <div className="img-box">
+            <img src={img2} alt="ảnh 3" className="img-placeholder" />
+          </div>
+
+          {/* DANH SÁCH NHÀ XE */}
+          <p>
+            <h3>
+              <strong>
+                *Các tuyến đường và nhà xe hoạt động chính tại bến
+              </strong>
+            </h3>
+          </p>
+          <p>
+            <h4>
+              <strong>+Bến xe Gia Lâm Hà Nội đi Hải Phòng</strong>
+            </h4>
+          </p>
+          <p>
+            <h5>
+              <strong>1. Nhà xe Ô Hô</strong>
+            </h5>
+          </p>
+          <p>
+            Hoạt động chuyên chở từ Xe Hà Nội đi Hải Phòng bằng xe ghế ngồi 29
+            chỗ đời mới được nhiều khách hàng cho đánh giá tốt là hãng xe Ô Hô.
+          </p>
+          <p>
+            Tại bến xe Gia Lâm - Hà Nội xe đi liên tục cách 20 phút đến 40 phút
+            sẽ chạy một chuyến từ 06:00 cho đến 18:30.Từ bến xe Tiên Lãng - Hải
+            Phòng chuyến đầu đi lúc 05:25 và cách 30 phút sẽ chạy một chuyến cho
+            đến chuyến cuối là 18:15, giá vé tham khảo cho cả hai đầu văn phòng
+            là 90.000 đồng/vé.
+          </p>
+          <p>
+            Tiêu chí phục vụ được chú trọng vào sự chuyên nghiệp trong cả phương
+            tiện và thái độ của nhân viên cùng sự di chuyển an toàn nên luôn
+            được nhiều quý khách lựa chọn đồng hành trong nhiều năm qua.
+          </p>
+          <p>Trụ sở chính: số 602 Trường Chinh, Q. Kiến An, Hải Phòng.</p>
+          {/* ẢNH 4 */}
+          <div className="img-box">
+            <img src={img3} alt="ảnh 4" className="img-placeholder" />
+          </div>
+          <p style={{ textAlign: "center" }}>Nhà xe Ô Hô Hà Nội Hải Phòng</p>
+
+          <p>
+            <h4>
+              <strong>+Bến xe Gia Lâm Hà Nội đi Lào Cai</strong>
+            </h4>
+          </p>
+          <p>
+            <h5>
+              <strong>2. Nhà xe Nam Thắng</strong>
+            </h5>
+          </p>
+          <p>
+            Hãng xe Nam Thắng Limousine chỉ mới được thành lập vài năm gần đây
+            trên tuyến từ Xe Hà Nội đi Lào Cai nhưng khá được khách yêu thích.
+          </p>
+          <p>
+            Đưa vào phục vụ khách bằng xe ghế ngồi Limousine 9 chỗ, hàng ngày sẽ
+            có chuyến xuất phát tại bến xe Gia Lâm Hà Nội vào 06:30 - 07:00,
+            chiều đi từ bến xe Lào Cai về xe khởi hành vào 14:30 - 15:00. Giá vé
+            cho khách tham khảo với ghế đầu+ghế cuối là 320.000 đồng/vé, ghế
+            giữa là 370.000 đồng/vé.
+          </p>
+          <p>
+            Trên xe được trang bị nhiều tiện nghi hiện đại như: tivi, wifi, cổng
+            sạc USB, khăn lạnh, nước khoáng và đồ ăn nhẹ miễn phí cho hành
+            khách.
+          </p>
+          <p>
+            Hiện tại xe có hỗ trợ trung chuyển khách tận nơi miễn phí tại một số
+            khu vực trong Hà Nội như quận Long Biên, Phố cổ, Nhà hát Lớn, Tòa
+            nhà Lotte,… và các khách sạn trong trung tâm thị trấn Sapa - Lào
+            Cai..
+          </p>
+
+          {/* ẢNH 5 */}
+          <div className="img-box">
+            <img src={img4} alt="ảnh 5" className="img-placeholder" />
+          </div>
+          <p style={{ textAlign: "center" }}>Nhà xe Nam Thắng Hà Nội Lào Cai</p>
         </div>
       </div>
+      <Footer />
     </div>
   );
-};
-
-export default PostStation;
+}
