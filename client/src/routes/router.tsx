@@ -8,6 +8,8 @@ import Ticket from "../pages/Ticket.tsx";
 import Introduce from "../pages/Introduce.tsx";
 import Information from "../pages/Information.tsx";
 import CheckTicket from "../pages/CheckTicket.tsx";
+import Auth from "../pages/Auth.tsx";
+import Profile from "../pages/Profile.tsx";
 
 const router = createBrowserRouter([
   {
@@ -47,7 +49,15 @@ const router = createBrowserRouter([
   {
     path: "/check-ticket",
     element: <CheckTicket />,
-  }
+  },
+  {
+    path: "/login",
+    element: <Auth />,
+  },
+  {
+    path: "/profile",
+    element: <Profile />,
+  },
 ]);
 
 export default router;

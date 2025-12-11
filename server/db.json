@@ -1,4 +1,70 @@
 {
+  "users": [
+    {
+      "id": 1,
+      "first_name": "Admin",
+      "last_name": "System",
+      "email": "admin@example.com",
+      "password": "admin",
+      "phone": "0123456789",
+      "status": "active",
+      "created_at": "2025-01-01",
+      "updated_at": "2025-01-01"
+    },
+    {
+      "id": "5bb0",
+      "first_name": "Đỗ Hoàng",
+      "last_name": "Anh",
+      "email": "dohoanganh.russia@gmail.com",
+      "password": "123456",
+      "phone": "0366687388",
+      "status": "active",
+      "created_at": "2025-12-10",
+      "updated_at": "2025-12-10"
+    },
+    {
+      "id": "b187",
+      "first_name": "Nguyễn Đình",
+      "last_name": "Sơn",
+      "email": "Son@gmail.com",
+      "password": "12",
+      "phone": "0213456789",
+      "status": "active",
+      "created_at": "2025-12-10",
+      "updated_at": "2025-12-10"
+    }
+  ],
+  "roles": [
+    {
+      "id": 1,
+      "role_name": "customer"
+    },
+    {
+      "id": 2,
+      "role_name": "admin"
+    },
+    {
+      "id": 3,
+      "role_name": "bus_company"
+    }
+  ],
+  "user_role": [
+    {
+      "id": 1,
+      "user_id": 1,
+      "role_id": 2
+    },
+    {
+      "id": "c707",
+      "user_id": "d0d1",
+      "role_id": 1
+    },
+    {
+      "id": "67c0",
+      "user_id": "b187",
+      "role_id": 1
+    }
+  ],
   "stations": [
     {
       "id": 1,
@@ -80,7 +146,7 @@
       "created_at": "2025-01-08",
       "updated_at": "2025-01-08"
     },
-      {
+    {
       "id": 9,
       "stations_name": "Bến xe Nước Ngầm",
       "image": "https://vivutoday.com/wp-content/uploads/2021/11/bx-nuoc-ngam-1.jpg",
