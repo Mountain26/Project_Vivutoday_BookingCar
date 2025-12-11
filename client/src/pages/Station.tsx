@@ -18,7 +18,8 @@ type Station = {
 // Use Vite's import.meta.glob to load images that exist under src/assets/img/Station
 const modules = import.meta.glob("../assets/img/Station/*", {
   eager: true,
-  as: "url",
+  query: "?url",
+  import: "default",
 }) as Record<string, string>;
 const availableImages: Record<string, string> = {};
 Object.keys(modules).forEach((p) => {
