@@ -1,7 +1,10 @@
 import styles from "../styles/Header.module.css";
 import logo from "../assets/img/logoxin.png";
+import { Link, useLocation } from "react-router-dom";
 
 function Header() {
+  const location = useLocation();
+
   return (
     <header>
       <input type="checkbox" id="menu-toggle" className={styles.menuToggle} />
@@ -48,14 +51,32 @@ function Header() {
               ></i>
             </div>
             <ul>
-              <li className={styles["this-page"]}>
-                <label htmlFor="menu-toggle">TRANG CHỦ</label>
+              <li
+                className={location.pathname === "/" ? styles["this-page"] : ""}
+              >
+                <Link to="/">
+                  <label htmlFor="menu-toggle">TRANG CHỦ</label>
+                </Link>
               </li>
-              <li>
-                <label htmlFor="menu-toggle">GIỚI THIỆU</label>
+              <li
+                className={
+                  location.pathname === "/introduce" ? styles["this-page"] : ""
+                }
+              >
+                <Link to="/introduce">
+                  <label htmlFor="menu-toggle">GIỚI THIỆU</label>
+                </Link>
               </li>
-              <li>
-                <label htmlFor="menu-toggle">THÔNG TIN NHÀ XE</label>
+              <li
+                className={
+                  location.pathname === "/information"
+                    ? styles["this-page"]
+                    : ""
+                }
+              >
+                <Link to="/information">
+                  <label htmlFor="menu-toggle">THÔNG TIN NHÀ XE</label>
+                </Link>
               </li>
               <li>
                 <label htmlFor="menu-toggle">BẾN XE</label>
@@ -63,8 +84,14 @@ function Header() {
               <li>
                 <label htmlFor="menu-toggle">TUYẾN ĐƯỜNG</label>
               </li>
-              <li>
-                <label htmlFor="menu-toggle">KIỂM TRA VÉ</label>
+              <li
+                className={
+                  location.pathname === "/check-ticket" ? styles["this-page"] : ""
+                }
+              >
+                <Link to="/check-ticket">
+                  <label htmlFor="menu-toggle">KIỂM TRA VÉ</label>
+                </Link>
               </li>
             </ul>
             <div

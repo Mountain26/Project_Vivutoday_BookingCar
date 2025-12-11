@@ -6,6 +6,8 @@ import Payment from "../pages/Payment";
 import SeatSelection from "../pages/SeatSelection";
 import Ticket from "../pages/Ticket.tsx";
 import Introduce from "../pages/Introduce.tsx";
+import Information from "../pages/Information.tsx";
+import CheckTicket from "../pages/CheckTicket.tsx";
 
 const router = createBrowserRouter([
   {
@@ -31,6 +33,7 @@ const router = createBrowserRouter([
     element: <Introduce />,
   },
   {
+<<<<<<< HEAD
     path: "/station",
     element: <Station />,
   },
@@ -38,6 +41,15 @@ const router = createBrowserRouter([
     path: "/post",
     element: <PostStation />,
   },
+=======
+    path: "/information",
+    element: <Information />,
+  },
+  {
+    path: "/check-ticket",
+    element: <CheckTicket />,
+  }
+>>>>>>> 1dfa6365aee05a38d7da90c449e19ca8a072dfb3
 ]);
 
 export default router;
