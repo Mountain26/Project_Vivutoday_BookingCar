@@ -6,8 +6,10 @@
 }
 
 header {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     background-color: #ffffff;
     z-index: 3;
+    border-bottom: 1px solid #e5e7eb;
 }
 
 .background {
@@ -61,6 +63,11 @@ header {
     font-weight: 700;
     color: #1295DB;
     flex-wrap: wrap;
+}
+
+.nav-links ul li a {
+    text-decoration: none;
+    color: inherit;
 }
 
 .nav-links ul li {
