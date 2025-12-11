@@ -18,7 +18,7 @@ function Ticket() {
       setExpandedTrip(null);
     } else {
       setExpandedTrip(tripId);
-      setActiveTab("cancel"); // Default to cancel policy tab
+      setActiveTab("cancel");
     }
   };
 
