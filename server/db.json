@@ -1,1 +1,176 @@
-{}
+{
+  "buses": [
+    {
+      "id": "1",
+      "name": "Nhà xe Thanh Nhung",
+      "address": "Trụ sở chính: 446 XươngGiang, P. Ngô Quyền, Tp. Bắc Giang, tỉnh Bắc Giang",
+      "imgKey": "Nhaxe"
+    },
+    {
+      "id": "2",
+      "name": "Nhà xe Xuân Quỳnh",
+      "address": "Trụ sở chính: 38 Bùi Thị Xuân, P. Lê Thanh Nghị, Hải Phòng",
+      "imgKey": "Nhaxe2"
+    },
+    {
+      "id": "3",
+      "name": "Nhà xe Quang Giang (Quang Tuyến)",
+      "address": "Trụ sở chính: 101 Nguyễn Trãi, P. Nguyễn Trãi, Tp. Hà Giang, Hà Giang",
+      "imgKey": "Nhaxe3"
+    },
+    {
+      "id": "4",
+      "name": "Nhà xe Văn Năm",
+      "address": "Trụ sở chính: X. Phượng Vĩ, H. Cẩm Khê, Phú Thọ",
+      "imgKey": "Nhaxe4"
+    },
+    {
+      "id": "5",
+      "name": "Nhà xe Chí Tâm",
+      "address": "Trụ sở chính: Thôn Tân Lập 4, X. Pong Drang, H. Krông Búk, Đắk Lắk",
+      "imgKey": "Nhaxe5"
+    },
+    {
+      "id": "6",
+      "name": "Nhà xe Hồng Thịnh",
+      "address": "Trụ sở chính: 62 Phạm Văn Động, Tổ 1, P. Hưng Thành, Tuyên Quang",
+      "imgKey": "Nhaxe6"
+    },
+    {
+      "id": "7",
+      "name": "Nhà xe Bình Hà",
+      "address": "Trụ sở chính: Quốc Lộ 21B, X. Hải Quang, H. Hải Hậu, Nam Định",
+      "imgKey": "Nhaxe7"
+    },
+    {
+      "id": "8",
+      "name": "Nhà xe Khang Phát",
+      "address": "Trụ sở chính: 238 Nguyễn Tất Thành, TT Krông Kmar, H. Krông Bông, Đắk Lắk",
+      "imgKey": "Nhaxe2"
+    },
+    {
+      "id": "9",
+      "name": "Nhà xe Phú Quý",
+      "address": "Trụ sở chính: 12 Lý Thường Kiệt, Q.10, TP.HCM",
+      "imgKey": "Nhaxe3"
+    },
+    {
+      "id": "10",
+      "name": "Nhà xe Hải Đăng",
+      "address": "Trụ sở chính: 45 Trần Phú, Nha Trang, Khánh Hòa",
+      "imgKey": "Nhaxe4"
+    },
+    {
+      "id": "11",
+      "name": "Nhà xe Minh Phát",
+      "address": "Trụ sở chính: 8 Nguyễn Huệ, Q.1, TP.HCM",
+      "imgKey": "Nhaxe5"
+    },
+    {
+      "id": "12",
+      "name": "Nhà xe Sơn Tùng",
+      "address": "Trụ sở chính: 210 Lê Duẩn, Đà Nẵng",
+      "imgKey": "Nhaxe6"
+    },
+    {
+      "id": "13",
+      "name": "Nhà xe Gia Hưng",
+      "address": "Trụ sở chính: 33 Phan Chu Trinh, Buôn Ma Thuột",
+      "imgKey": "Nhaxe7"
+    },
+    {
+      "id": "14",
+      "name": "Nhà xe Bắc Nam",
+      "address": "Trụ sở chính: 99 Hoàng Diệu, Hà Nội",
+      "imgKey": "Nhaxe"
+    },
+    {
+      "id": "15",
+      "name": "Nhà xe Thiên Ân",
+      "address": "Trụ sở chính: 77 Hai Bà Trưng, Vinh, Nghệ An",
+      "imgKey": "Nhaxe2"
+    },
+    {
+      "id": "16",
+      "name": "Nhà xe An Khang",
+      "address": "Trụ sở chính: 18 Phạm Văn Đồng, Quy Nhơn, Bình Định",
+      "imgKey": "Nhaxe3"
+    },
+    {
+      "id": "17",
+      "name": "Nhà xe Phương Đông",
+      "address": "Trụ sở chính: 150 Nguyễn Văn Cừ, Q.5, TP.HCM",
+      "imgKey": "Nhaxe4"
+    }
+  ],
+  "customerReviews": [
+    {
+      "id": "1",
+      "name": "Cristiano Ronaldo",
+      "country": "Bồ Đào Nha",
+      "rating": 5,
+      "comment": "Dịch vụ tốt, xe sạch sẽ, tài xế chạy an toàn. Đặt vé nhanh chóng và hỗ trợ tận tình. ",
+      "avatarKey": "avatar1",
+      "avatarUrl": "/src/assets/img/avatar1.jpg"
+    },
+    {
+      "id": "2",
+      "name": "Leonel Messi",
+      "country": "Việt Nam",
+      "rating": 5,
+      "comment": "Giá vé hợp lý, đúng giờ. Mình hài lòng với trải nghiệm đặt vé trên Vivutoday.",
+      "avatarKey": "avatar2"
+    },
+    {
+      "id": "3",
+      "name": "Neymar da Silva Santos Júnior",
+      "country": "USA",
+      "rating": 5,
+      "comment": "Easy booking, friendly staff. The bus was comfortable and the trip was smooth.",
+      "avatarKey": "avatar3"
+    },
+    {
+      "id": "4",
+      "name": "Ronaldo De Lima",
+      "country": "Japan",
+      "rating": 4,
+      "comment": "Booking process was simple. The support team responded quickly. Great experience!",
+      "avatarKey": "avatar4"
+    },
+    {
+      "id": "5",
+      "name": "Kilian Mbappe",
+      "country": "France",
+      "rating": 3,
+      "comment": "Service fiable, réservation rapide. Le voyage était très confortable.",
+      "avatarKey": "avatar5",
+      "avatarUrl": "/src/assets/img/avatar6.jpeg"
+    }
+  ],
+  "contacts": [
+    {
+      "id": "bce9",
+      "fullName": "Đức Anh",
+      "email": "ducanhashd@gmail.com",
+      "phone": "0393189244",
+      "subject": "HEllo",
+      "createdAt": "2025-12-12T01:14:22.765Z"
+    },
+    {
+      "id": "1c92",
+      "fullName": "ádasdasd",
+      "email": "admin@example.com",
+      "phone": "0393189244",
+      "subject": "Em yêu nhà xe",
+      "createdAt": "2025-12-12T02:02:01.837Z"
+    },
+    {
+      "id": "7c8c",
+      "fullName": "",
+      "email": "",
+      "phone": "",
+      "subject": "",
+      "createdAt": "2025-12-12T02:06:17.302Z"
+    }
+  ]
+}

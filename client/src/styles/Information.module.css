@@ -58,12 +58,16 @@
     background: #fff;
     overflow: hidden;
     line-height: 0;
+    height: 230px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .cardImage {
     width: 100%;
-    height: 230px;
-    object-fit: cover;
+    height: 100%;
+    object-fit: contain;
     display: block;
     padding: 0;
     margin: 0;
@@ -199,7 +203,7 @@
     }
 
     .cardImage {
-        height: 160px;
+        height: 100%;
     }
 
     .pagination {
