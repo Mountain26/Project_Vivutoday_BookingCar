@@ -1,1 +1,454 @@
-{}
+{
+  "buses": [
+    {
+      "id": "bus-29b-12345",
+      "name": "Giường nằm VIP",
+      "plate": "29B-123.45",
+      "floorCount": 1,
+      "seatLayoutMeta": {
+        "columnsPerSide": 3,
+        "aisleGap": true
+      }
+    }
+  ],
+  "trips": [
+    {
+      "id": "trip-hanoi-danang",
+      "route": "Hà Nội → Đà Nẵng",
+      "origin": "Hà Nội",
+      "destination": "Đà Nẵng",
+      "distanceKm": 765
+    }
+  ],
+  "schedules": [
+    {
+      "id": "schedule-hanoi-danang-20251212",
+      "tripId": "trip-hanoi-danang",
+      "busId": "bus-29b-12345",
+      "routeLabel": "Hà Nội → Đà Nẵng",
+      "departureLabel": "22:00 • 12/12/2025",
+      "arrivalLabel": "07:30 • 13/12/2025",
+      "busPlate": "29B-123.45",
+      "seatPrices": {
+        "normal": 250000,
+        "vip": 320000
+      },
+      "pickUpStations": [
+        {
+          "id": "vp_my_dinh",
+          "label": "VP Mỹ Đình",
+          "address": "Số 20 Phạm Hùng, Nam Từ Liêm, Hà Nội",
+          "time": "21:00"
+        },
+        {
+          "id": "ben_xe_gia_lam",
+          "label": "Bến xe Gia Lâm",
+          "address": "Số 9 Ngô Gia Khảm, quận Long Biên, Hà Nội",
+          "time": "21:20"
+        },
+        {
+          "id": "san_bay_noi_bai",
+          "label": "Sân bay Nội Bài",
+          "address": "Phú Minh, Sóc Sơn, Hà Nội",
+          "time": "21:50"
+        }
+      ],
+      "dropOffStations": [
+        {
+          "id": "ben_xe_da_nang",
+          "label": "Bến xe Đà Nẵng",
+          "address": "185 Tôn Đức Thắng, Liên Chiểu, Đà Nẵng",
+          "time": "07:30"
+        },
+        {
+          "id": "song_han",
+          "label": "Trung tâm Sông Hàn",
+          "address": "04 Trần Quý Cáp, Hải Châu, Đà Nẵng",
+          "time": "07:50"
+        },
+        {
+          "id": "san_bay_da_nang",
+          "label": "Sân bay Đà Nẵng",
+          "address": "Hòa Thuận Tây, Hải Châu, Đà Nẵng",
+          "time": "08:10"
+        }
+      ],
+      "defaultPickUpStationId": "vp_my_dinh",
+      "defaultDropOffStationId": "ben_xe_da_nang",
+      "seatMapId": "seatmap-schedule-hanoi-danang-20251212",
+      "paymentId": "payment-schedule-hanoi-danang-20251212"
+    }
+  ],
+  "seatMaps": [
+    {
+      "id": "seatmap-schedule-hanoi-danang-20251212",
+      "scheduleId": "schedule-hanoi-danang-20251212",
+      "seatLayout": [
+        [
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6"
+        ],
+        [
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6"
+        ],
+        [
+          "F1",
+          "F2",
+          "F3",
+          "F4",
+          "F5",
+          "F6"
+        ]
+      ],
+      "seatCatalog": [
+        {
+          "id": "B1",
+          "label": "B1",
+          "type": "normal",
+          "status": "booked"
+        },
+        {
+          "id": "B2",
+          "label": "B2",
+          "type": "normal",
+          "status": "available"
+        },
+        {
+          "id": "B3",
+          "label": "B3",
+          "type": "normal",
+          "status": "available"
+        },
+        {
+          "id": "B4",
+          "label": "B4",
+          "type": "normal",
+          "status": "available"
+        },
+        {
+          "id": "B5",
+          "label": "B5",
+          "type": "normal",
+          "status": "available"
+        },
+        {
+          "id": "B6",
+          "label": "B6",
+          "type": "normal",
+          "status": "available"
+        },
+        {
+          "id": "D1",
+          "label": "D1",
+          "type": "vip",
+          "status": "booked"
+        },
+        {
+          "id": "D2",
+          "label": "D2",
+          "type": "vip",
+          "status": "available"
+        },
+        {
+          "id": "D3",
+          "label": "D3",
+          "type": "vip",
+          "status": "available"
+        },
+        {
+          "id": "D4",
+          "label": "D4",
+          "type": "vip",
+          "status": "available"
+        },
+        {
+          "id": "D5",
+          "label": "D5",
+          "type": "vip",
+          "status": "available"
+        },
+        {
+          "id": "D6",
+          "label": "D6",
+          "type": "vip",
+          "status": "available"
+        },
+        {
+          "id": "F1",
+          "label": "F1",
+          "type": "vip",
+          "status": "available"
+        },
+        {
+          "id": "F2",
+          "label": "F2",
+          "type": "vip",
+          "status": "available"
+        },
+        {
+          "id": "F3",
+          "label": "F3",
+          "type": "vip",
+          "status": "available"
+        },
+        {
+          "id": "F4",
+          "label": "F4",
+          "type": "vip",
+          "status": "available"
+        },
+        {
+          "id": "F5",
+          "label": "F5",
+          "type": "normal",
+          "status": "available"
+        },
+        {
+          "id": "F6",
+          "label": "F6",
+          "type": "normal",
+          "status": "available"
+        }
+      ]
+    }
+  ],
+  "payments": [
+    {
+      "id": "payment-schedule-hanoi-danang-20251212",
+      "scheduleId": "schedule-hanoi-danang-20251212",
+      "provider": "MoMo",
+      "methodCode": "momo",
+      "description": "Ví điện tử MoMo hỗ trợ thanh toán nhanh chóng, quét mã và xác nhận trong vài giây.",
+      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanMoMo",
+      "pendingLabel": "Chờ thanh toán",
+      "reviewLabel": "Chờ nhà xe xác nhận",
+      "successLabel": "Đã thanh toán thành công"
+    },
+    {
+      "id": "payment-schedule-hanoi-danang-20251212-zalopay",
+      "scheduleId": "schedule-hanoi-danang-20251212",
+      "provider": "ZaloPay",
+      "methodCode": "zalopay",
+      "description": "Liên kết ZaloPay để quét mã QR hoặc thanh toán qua ứng dụng Zalo.",
+      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanZaloPay",
+      "pendingLabel": "Chờ thanh toán",
+      "reviewLabel": "Chờ nhà xe xác nhận",
+      "successLabel": "Đã thanh toán thành công"
+    },
+    {
+      "id": "payment-schedule-hanoi-danang-20251212-shopeepay",
+      "scheduleId": "schedule-hanoi-danang-20251212",
+      "provider": "ShopeePay",
+      "methodCode": "shopeepay",
+      "description": "Sử dụng ví ShopeePay để hoàn tất thanh toán và nhận ưu đãi.",
+      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanShopeePay",
+      "pendingLabel": "Chờ thanh toán",
+      "reviewLabel": "Chờ nhà xe xác nhận",
+      "successLabel": "Đã thanh toán thành công"
+    },
+    {
+      "id": "payment-schedule-hanoi-danang-20251212-paypal",
+      "scheduleId": "schedule-hanoi-danang-20251212",
+      "provider": "PayPal",
+      "methodCode": "paypal",
+      "description": "Thanh toán quốc tế thông qua tài khoản PayPal an toàn.",
+      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanPayPal",
+      "pendingLabel": "Chờ thanh toán",
+      "reviewLabel": "Chờ nhà xe xác nhận",
+      "successLabel": "Đã thanh toán thành công"
+    }
+  ],
+  "tickets": [
+    {
+      "id": "31ff",
+      "ticketCode": "VVT-1765509068767",
+      "scheduleId": "schedule-hanoi-danang-20251212",
+      "paymentId": "payment-schedule-hanoi-danang-20251212",
+      "seats": [
+        {
+          "id": "F1",
+          "label": "F1",
+          "type": "vip",
+          "status": "available"
+        }
+      ],
+      "totalAmount": 320000,
+      "passengerInfo": {
+        "phone": "0812013822",
+        "fullName": "Son ndinh",
+        "email": "sonseo15072006@gmail.coms",
+        "pickUpStation": "VP Mỹ Đình",
+        "dropOffStation": "Bến xe Đà Nẵng",
+        "pickUpStationId": "vp_my_dinh",
+        "dropOffStationId": "ben_xe_da_nang"
+      },
+      "status": "Chờ nhà xe xác nhận",
+      "createdAt": "2025-12-12T03:11:08.767Z"
+    },
+    {
+      "id": "85d3",
+      "ticketCode": "VVT-1765509088672",
+      "scheduleId": "schedule-hanoi-danang-20251212",
+      "paymentId": "payment-schedule-hanoi-danang-20251212",
+      "seats": [
+        {
+          "id": "F1",
+          "label": "F1",
+          "type": "vip",
+          "status": "available"
+        }
+      ],
+      "totalAmount": 320000,
+      "passengerInfo": {
+        "phone": "0812013822",
+        "fullName": "Son ndinh",
+        "email": "sonseo15072006@gmail.coms",
+        "pickUpStation": "VP Mỹ Đình",
+        "dropOffStation": "Bến xe Đà Nẵng",
+        "pickUpStationId": "vp_my_dinh",
+        "dropOffStationId": "ben_xe_da_nang"
+      },
+      "status": "Chờ nhà xe xác nhận",
+      "createdAt": "2025-12-12T03:11:28.672Z"
+    },
+    {
+      "id": "4c39",
+      "ticketCode": "VVT-1765509404840",
+      "scheduleId": "schedule-hanoi-danang-20251212",
+      "paymentId": "payment-schedule-hanoi-danang-20251212",
+      "seats": [
+        {
+          "id": "F1",
+          "label": "F1",
+          "type": "vip",
+          "status": "available"
+        }
+      ],
+      "totalAmount": 320000,
+      "passengerInfo": {
+        "phone": "0812013822",
+        "fullName": "Son ndinh",
+        "email": "sonseo15072006@gmail.coms",
+        "pickUpStation": "VP Mỹ Đình",
+        "dropOffStation": "Bến xe Đà Nẵng",
+        "pickUpStationId": "vp_my_dinh",
+        "dropOffStationId": "ben_xe_da_nang"
+      },
+      "status": "Chờ nhà xe xác nhận",
+      "createdAt": "2025-12-12T03:16:44.840Z"
+    },
+    {
+      "id": "dc39",
+      "ticketCode": "VVT-1765509444410",
+      "scheduleId": "schedule-hanoi-danang-20251212",
+      "paymentId": "payment-schedule-hanoi-danang-20251212",
+      "seats": [
+        {
+          "id": "F1",
+          "label": "F1",
+          "type": "vip",
+          "status": "available"
+        }
+      ],
+      "totalAmount": 320000,
+      "passengerInfo": {
+        "phone": "0812013822",
+        "fullName": "ssasd",
+        "email": "sonseo15072006@gmail.com",
+        "pickUpStation": "VP Mỹ Đình",
+        "dropOffStation": "Bến xe Đà Nẵng",
+        "pickUpStationId": "vp_my_dinh",
+        "dropOffStationId": "ben_xe_da_nang"
+      },
+      "status": "Chờ nhà xe xác nhận",
+      "createdAt": "2025-12-12T03:17:24.410Z"
+    },
+    {
+      "id": "83fc",
+      "ticketCode": "VVT-1765509730082",
+      "scheduleId": "schedule-hanoi-danang-20251212",
+      "paymentId": "payment-schedule-hanoi-danang-20251212",
+      "seats": [
+        {
+          "id": "F1",
+          "label": "F1",
+          "type": "vip",
+          "status": "available"
+        }
+      ],
+      "totalAmount": 320000,
+      "passengerInfo": {
+        "phone": "0812013822",
+        "fullName": "ssasd",
+        "email": "sonseo15072006@gmail.com",
+        "pickUpStation": "VP Mỹ Đình",
+        "dropOffStation": "Bến xe Đà Nẵng",
+        "pickUpStationId": "vp_my_dinh",
+        "dropOffStationId": "ben_xe_da_nang"
+      },
+      "status": "Chờ nhà xe xác nhận",
+      "createdAt": "2025-12-12T03:22:10.082Z"
+    },
+    {
+      "id": "2306",
+      "ticketCode": "VVT-1765509751863",
+      "scheduleId": "schedule-hanoi-danang-20251212",
+      "paymentId": "payment-schedule-hanoi-danang-20251212",
+      "seats": [
+        {
+          "id": "F1",
+          "label": "F1",
+          "type": "vip",
+          "status": "available"
+        }
+      ],
+      "totalAmount": 320000,
+      "passengerInfo": {
+        "phone": "0812013822",
+        "fullName": "ssasd",
+        "email": "sonseo15072006@gmail.com",
+        "pickUpStation": "VP Mỹ Đình",
+        "dropOffStation": "Bến xe Đà Nẵng",
+        "pickUpStationId": "vp_my_dinh",
+        "dropOffStationId": "ben_xe_da_nang"
+      },
+      "status": "Chờ nhà xe xác nhận",
+      "createdAt": "2025-12-12T03:22:31.863Z"
+    },
+    {
+      "id": "5b16",
+      "ticketCode": "VVT-1765510613125",
+      "scheduleId": "schedule-hanoi-danang-20251212",
+      "paymentId": "payment-schedule-hanoi-danang-20251212-zalopay",
+      "seats": [
+        {
+          "id": "F2",
+          "label": "F2",
+          "type": "vip",
+          "status": "available"
+        }
+      ],
+      "totalAmount": 320000,
+      "passengerInfo": {
+        "phone": "0812013822",
+        "fullName": "Nguyễn Đình Sơn",
+        "email": "sonseo15072006@gmail.com",
+        "pickUpStation": "VP Mỹ Đình",
+        "dropOffStation": "Bến xe Đà Nẵng",
+        "pickUpStationId": "vp_my_dinh",
+        "dropOffStationId": "ben_xe_da_nang"
+      },
+      "status": "Chờ nhà xe xác nhận",
+      "createdAt": "2025-12-12T03:36:53.125Z"
+    }
+  ]
+}

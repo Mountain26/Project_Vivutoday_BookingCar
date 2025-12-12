@@ -4,6 +4,7 @@ import Payment from "../pages/Payment";
 import SeatSelection from "../pages/SeatSelection";
 import Ticket from "../pages/Ticket.tsx";
 import Introduce from "../pages/Introduce.tsx";
+import BookingSuccess from "../pages/BookingSuccess";
 
 const router = createBrowserRouter([
   {
@@ -17,6 +18,10 @@ const router = createBrowserRouter([
       {
         path: "payment",
         element: <Payment />,
+      },
+      {
+        path: "booking-success",
+        element: <BookingSuccess />,
       },
     ],
   },
