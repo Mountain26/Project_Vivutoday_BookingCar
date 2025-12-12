@@ -163,6 +163,16 @@ header {
 }
 
 @media (max-width: 768px) {
+    .contact{
+        display: none;
+    }
+    .top-bar{
+        display: block;
+        text-align: center;
+    }
+    .slogan{
+        font-size: 18px;
+    }
     .navbar .logo {
         position: absolute;
         right: 0;
