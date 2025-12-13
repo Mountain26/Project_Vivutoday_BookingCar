@@ -1,0 +1,57 @@
+/* Styles scoped to Schedule Manager page */
+.schedule-manager { padding: 24px; display: grid; gap: 24px; }
+
+.schedule-manager__actions { display: flex; flex-direction: row; gap: 16px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+.sc-search { position: relative; flex: 1; max-width: 480px; }
+.sc-search__icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: #9CA3AF; }
+.sc-search__input { width: 100%; padding: 8px 16px 8px 40px; border: 1px solid #D1D5DB; border-radius: 8px; outline: none; }
+.sc-search__input:focus { border-color: #2563EB; box-shadow: 0 0 0 2px rgba(37,99,235,.2); }
+.sc-actions { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+
+.sc-table { background: #fff; border: 1px solid #E5E7EB; border-radius: 12px; overflow: hidden; }
+.sc-table__wrap { overflow-x: auto; }
+.sc-table__table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.sc-table__head { background: #F9FAFB; border-bottom: 1px solid #E5E7EB; }
+.sc-th { padding: 12px 24px; text-align: left; font-size: 12px; color: #6B7280; letter-spacing: .08em; text-transform: uppercase; }
+.sc-tbody { border-top: 1px solid #E5E7EB; }
+.sc-tr { transition: background-color .15s ease; }
+.sc-tr:hover { background: #F9FAFB; }
+.sc-td { padding: 12px 24px; color: #374151; vertical-align: middle; }
+.sc-date { display: flex; align-items: center; gap: 8px; }
+.sc-date__icon { width: 16px; height: 16px; color: #9CA3AF; }
+.sc-date__text { color: #111827; }
+.sc-time { display: flex; align-items: center; gap: 8px; }
+.sc-time__icon { width: 16px; height: 16px; color: #9CA3AF; }
+.sc-time__text { color: #111827; }
+.sc-cell { color: #111827; }
+.sc-price .price-row { font-size: 14px; color: #6B7280; }
+.sc-price .price { color: #111827; }
+.chip { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; }
+.chip--green { background: #D1FAE5; color: #047857; }
+.chip--red { background: #FECACA; color: #B91C1C; }
+.chip--gray { background: #E5E7EB; color: #374151; }
+.sc-actions-inline { display: flex; align-items: center; gap: 8px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; transition: background-color .15s ease, color .15s ease, border-color .15s ease; white-space: nowrap; flex-shrink: 0; }
+.btn-primary { background: #2563EB; color: #fff; }
+.btn-primary:hover { background: #1D4ED8; }
+.btn-secondary { background: #fff; color: #111827; border-color: #D1D5DB; }
+.btn-secondary:hover { background: #F9FAFB; }
+.btn-outline-primary { background: #fff; color: #2563EB; border-color: #2563EB; }
+.btn-outline-primary:hover { background: #EFF6FF; }
+.btn-outline-danger { background: #fff; color: #DC2626; border-color: #DC2626; }
+.btn-outline-danger:hover { background: #FEF2F2; }
+
+/* Scoped button classes to avoid global overrides */
+.sc-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+.sc-btn-primary { background: #2563EB; color: #fff; }
+.sc-btn-primary:hover { background: #1D4ED8; }
+
+.modal { position: fixed; inset: 0; background: rgba(17,24,39,.3); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; overflow-y: auto; }
+.modal__dialog { background: #fff; border-radius: 12px; max-width: 720px; width: 100%; padding: 24px; margin: 32px 0; }
+.form-grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 768px) { .form-grid-2 { grid-template-columns: repeat(2, 1fr); } }
+.form-label { display: block; font-size: 14px; color: #374151; margin-bottom: 4px; }
+.input, .select-ScheduleManager { width: 100%; padding: 8px 12px; border: 1px solid #D1D5DB; border-radius: 8px; outline: none; }
+.select-ScheduleManager { width: 49% !important; }
+.input:focus, .select-ScheduleManager:focus { border-color: #2563EB; box-shadow: 0 0 0 2px rgba(37,99,235,.2); }
+.modal__actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }

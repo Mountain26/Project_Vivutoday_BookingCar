@@ -1,0 +1,59 @@
+/* Styles scoped to Vehicle Manager page */
+.vehicle-manager { padding: 24px; display: grid; gap: 24px; }
+
+.vehicle-manager__actions { display: flex; flex-direction: column; gap: 16px; justify-content: space-between; }
+@media (min-width: 640px) { .vehicle-manager__actions { flex-direction: row; align-items: center; } }
+
+.vm-search { position: relative; flex: 1; max-width: 480px; }
+.vm-search__icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: #9CA3AF; }
+.vm-search__input { width: 100%; padding: 8px 16px 8px 40px; border: 1px solid #D1D5DB; border-radius: 8px; outline: none; }
+.vm-search__input:focus { border-color: #2563EB; box-shadow: 0 0 0 2px rgba(37,99,235,.2); }
+
+.vm-table { background: #fff; border: 1px solid #E5E7EB; border-radius: 12px; overflow: hidden; }
+.vm-table__wrap { overflow-x: auto; }
+.vm-table__table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.vm-table__head { background: #F9FAFB; border-bottom: 1px solid #E5E7EB; }
+.vm-th { padding: 12px 24px; text-align: left; font-size: 12px; color: #6B7280; letter-spacing: .08em; text-transform: uppercase; }
+.vm-tbody { border-top: 1px solid #E5E7EB; }
+.vm-tr { transition: background-color .15s ease; }
+.vm-tr:hover { background: #F9FAFB; }
+.vm-td { padding: 12px 24px; color: #374151; vertical-align: middle; }
+.vm-cell { display: flex; align-items: center; gap: 12px; }
+.vm-cell-icon { width: 40px; height: 40px; border-radius: 10px; background: #DBEAFE; color: #2563EB; display: flex; align-items: center; justify-content: center; }
+.vm-cell-title { color: #111827; }
+.vm-amenities { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; }
+.chip--blue { background: #EFF6FF; color: #1E40AF; }
+.chip--green { background: #D1FAE5; color: #047857; }
+.chip--yellow { background: #FEF3C7; color: #B45309; }
+.chip--gray { background: #E5E7EB; color: #374151; }
+.vm-actions { display: flex; align-items: center; gap: 8px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+.btn-primary { background: #2563EB; color: #fff; }
+.btn-primary:hover { background: #1D4ED8; }
+.btn-secondary { background: #fff; color: #111827; border-color: #D1D5DB; }
+.btn-secondary:hover { background: #F9FAFB; }
+.btn-outline-primary { background: #fff; color: #2563EB; border-color: #2563EB; }
+.btn-outline-primary:hover { background: #EFF6FF; }
+.btn-outline-danger { background: #fff; color: #DC2626; border-color: #DC2626; }
+.btn-outline-danger:hover { background: #FEF2F2; }
+
+.btn-outline-primary, .btn-outline-danger { border: none !important; }
+/* Scoped button classes to avoid global overrides */
+.vm-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+.vm-btn-primary { background: #2563EB; color: #fff; }
+.vm-btn-primary:hover { background: #1D4ED8; }
+
+.modal { position: fixed; inset: 0; background: rgba(17,24,39,.3); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; overflow-y: auto; }
+.modal__dialog { background: #fff; border-radius: 12px; max-width: 720px; width: 100%; padding: 24px; margin: 32px 0; }
+.form-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 768px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
+.form-label { display: block; font-size: 14px; color: #374151; margin-bottom: 4px; }
+.input, .select { width: 100%; padding: 8px 12px; border: 1px solid #D1D5DB; border-radius: 8px; outline: none; }
+.input:focus, .select:focus { border-color: #2563EB; box-shadow: 0 0 0 2px rgba(37,99,235,.2); }
+.amenities-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+@media (min-width: 768px) { .amenities-grid { grid-template-columns: repeat(3, 1fr); } }
+.amenity-item { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.checkbox { width: 16px; height: 16px; accent-color: #2563EB; }
+.amenity-label { font-size: 14px; color: #374151; }
+.modal__actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
