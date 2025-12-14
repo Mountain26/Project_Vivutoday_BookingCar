@@ -31,7 +31,7 @@ function Information() {
         const load = async () => {
             setLoading(true);
             try {
-                const apiUrl = (import.meta as unknown as { env?: { VITE_API_URL?: string } }).env?.VITE_API_URL || "http://localhost:3001";
+                const apiUrl = (import.meta as unknown as { env?: { VITE_API_URL?: string } }).env?.VITE_API_URL || "http://localhost:8080";
                 const res = await fetch(`${apiUrl}/buses`);
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 const data: Omit<Bus, "img">[] = await res.json();

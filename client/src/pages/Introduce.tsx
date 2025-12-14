@@ -44,7 +44,7 @@ function Introduce() {
     });
     const [isDeleteOpen, setIsDeleteOpen] = useState(false);
     const [deletingIndex, setDeletingIndex] = useState<number | null>(null);
-    const apiBase = import.meta.env.VITE_API_URL || "http://localhost:3000";
+    const apiBase = import.meta.env.VITE_API_URL || "http://localhost:8080";
     type Contact = { fullName: string; email: string; phone: string; subject: string; createdAt: string };
     const clampIndex = useCallback((i: number) => {
         const len = reviews.length;
@@ -59,7 +59,7 @@ function Introduce() {
 
     // Auto-play carousel
     useEffect(() => {
-        const api = import.meta.env.VITE_API_URL || "http://localhost:3000";
+        const api = import.meta.env.VITE_API_URL || "http://localhost:8080";
         const url = `${api}/customerReviews`;
         (async () => {
             try {
