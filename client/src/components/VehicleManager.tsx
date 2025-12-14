@@ -1,16 +1,24 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import "../styles/VehicleManager.css";
 import type { FormEvent } from "react";
 import { Search, Plus, Edit2, Trash2, Car } from "lucide-react";
+import axios from "axios";
 
 interface Vehicle {
-  id: string;
-  licensePlate: string;
-  companyName: string;
-  vehicleType: string;
+  id: number | string;
+  companyId: number | string;
+  name: string;
   seatCount: number;
+  vip?: boolean;
+  plate: string;
   amenities: string[];
   status: "active" | "maintenance" | "inactive";
+}
+
+interface Company {
+  id: number | string;
+  name: string;
+  status?: string;
 }
 
 const amenitiesList = [
@@ -24,68 +32,68 @@ const amenitiesList = [
 ];
 
 export function VehicleManager() {
-  const [vehicles, setVehicles] = useState<Vehicle[]>([
-    {
-      id: "1",
-      licensePlate: "51F-123.45",
-      companyName: "Phương Trang",
-      vehicleType: "Giường nằm",
-      seatCount: 40,
-      amenities: ["Wi-Fi", "Điều hòa", "TV", "Nước uống"],
-      status: "active",
-    },
-    {
-      id: "2",
-      licensePlate: "51G-678.90",
-      companyName: "Mai Linh",
-      vehicleType: "Ghế ngồi",
-      seatCount: 45,
-      amenities: ["Wi-Fi", "Điều hòa", "Nước uống"],
-      status: "active",
-    },
-    {
-      id: "3",
-      licensePlate: "51H-234.56",
-      companyName: "Thành Bưởi",
-      vehicleType: "Limousine",
-      seatCount: 24,
-      amenities: [
-        "Wi-Fi",
-        "Điều hòa",
-        "TV",
-        "Nước uống",
-        "Chăn gối",
-        "Sạc điện thoại",
-      ],
-      status: "maintenance",
-    },
-  ]);
+  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
+  const [companies, setCompanies] = useState<Company[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const [vehRes, compRes] = await Promise.all([
+          axios.get("http://localhost:8080/vehicles"),
+          axios.get("http://localhost:8080/companies"),
+        ]);
+        setVehicles(vehRes.data || []);
+        setCompanies(compRes.data || []);
+        setError(null);
+      } catch (e: any) {
+        setError(e?.message || "Không thể tải dữ liệu xe");
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchData();
+  }, []);
 
   const [searchTerm, setSearchTerm] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingVehicle, setEditingVehicle] = useState<Vehicle | null>(null);
 
   const [formData, setFormData] = useState({
-    licensePlate: "",
-    companyName: "",
-    vehicleType: "",
+    plate: "",
+    companyId: "",
+    name: "",
     seatCount: 40,
     amenities: [] as string[],
     status: "active" as "active" | "maintenance" | "inactive",
   });
 
-  const filteredVehicles = vehicles.filter(
-    (vehicle) =>
-      vehicle.licensePlate.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      vehicle.companyName.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const companyNameById = useMemo(() => {
+    const map = new Map<string, string>();
+    companies.forEach((c) => {
+      map.set(String(c.id), c.name);
+    });
+    return map;
+  }, [companies]);
+
+  const filteredVehicles = vehicles.filter((vehicle) => {
+    const plateMatch = vehicle.plate
+      ?.toLowerCase()
+      .includes(searchTerm.toLowerCase());
+    const companyName = companyNameById.get(String(vehicle.companyId)) || "";
+    const companyMatch = companyName
+      .toLowerCase()
+      .includes(searchTerm.toLowerCase());
+    return plateMatch || companyMatch;
+  });
 
   const handleAdd = () => {
     setEditingVehicle(null);
     setFormData({
-      licensePlate: "",
-      companyName: "",
-      vehicleType: "",
+      plate: "",
+      companyId: "",
+      name: "",
       seatCount: 40,
       amenities: [],
       status: "active",
@@ -96,9 +104,9 @@ export function VehicleManager() {
   const handleEdit = (vehicle: Vehicle) => {
     setEditingVehicle(vehicle);
     setFormData({
-      licensePlate: vehicle.licensePlate,
-      companyName: vehicle.companyName,
-      vehicleType: vehicle.vehicleType,
+      plate: vehicle.plate,
+      companyId: vehicle.companyId as any,
+      name: vehicle.name,
       seatCount: vehicle.seatCount,
       amenities: vehicle.amenities,
       status: vehicle.status,
@@ -106,46 +114,87 @@ export function VehicleManager() {
     setIsModalOpen(true);
   };
 
-  const handleDelete = (id: string) => {
+  const handleDelete = (id: string | number) => {
     if (confirm("Bạn có chắc chắn muốn xóa xe này?")) {
-      setVehicles(vehicles.filter((v) => v.id !== id));
+      axios
+        .delete(`http://localhost:8080/vehicles/${id}`)
+        .then(() => {
+          setVehicles(vehicles.filter((v) => v.id !== id));
+        })
+        .catch((e) => setError(e?.message || "Xóa xe thất bại"));
     }
   };
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (editingVehicle) {
-      setVehicles(
-        vehicles.map((v) =>
-          v.id === editingVehicle.id ? { ...v, ...formData } : v
-        )
-      );
+      axios
+        .patch(`http://localhost:8080/vehicles/${editingVehicle.id}`, formData)
+        .then((res) => {
+          const updated = res.data;
+          setVehicles(
+            vehicles.map((v) =>
+              v.id === editingVehicle.id ? { ...v, ...updated } : v
+            )
+          );
+        })
+        .catch((e) => setError(e?.message || "Cập nhật xe thất bại"));
     } else {
-      const newVehicle: Vehicle = {
-        id: Date.now().toString(),
-        ...formData,
-      };
-      setVehicles([...vehicles, newVehicle]);
+      axios
+        .post("http://localhost:8080/vehicles", formData)
+        .then((res) => {
+          const created: Vehicle = res.data;
+          setVehicles([...vehicles, created]);
+        })
+        .catch((e) => setError(e?.message || "Thêm xe thất bại"));
     }
     setIsModalOpen(false);
   };
 
   const toggleAmenity = (amenity: string) => {
-    if (formData.amenities.includes(amenity)) {
+    const normalize = (s: string) => {
+      const t = s
+        .toLowerCase()
+        .replace(/hoà/g, "hoa")
+        .replace(/hòa/g, "hoa")
+        .replace(/điều\s*hoa/g, "điều hòa")
+        .replace(/nước\s*suối/g, "nước uống")
+        .replace(/sạc\s*điện\s*thoại/g, "sạc usb")
+        .replace(/chăn\s*gối|chăn\s*mền/g, "chăn gối")
+        .trim();
+      return t;
+    };
+    const hasAmenity = (arr: string[], target: string) => {
+      const nTarget = normalize(target);
+      return arr.some((x) => normalize(x) === nTarget);
+    };
+    const removeAmenity = (arr: string[], target: string) => {
+      const nTarget = normalize(target);
+      return arr.filter((x) => normalize(x) !== nTarget);
+    };
+    const addAmenity = (arr: string[], target: string) => {
+      return [...arr, target];
+    };
+
+    if (hasAmenity(formData.amenities, amenity)) {
       setFormData({
         ...formData,
-        amenities: formData.amenities.filter((a) => a !== amenity),
+        amenities: removeAmenity(formData.amenities, amenity),
       });
     } else {
       setFormData({
         ...formData,
-        amenities: [...formData.amenities, amenity],
+        amenities: addAmenity(formData.amenities, amenity),
       });
     }
   };
 
   return (
     <div className="vehicle-manager">
+      {loading && (
+        <div className="vm-banner vm-banner--info">Đang tải dữ liệu xe…</div>
+      )}
+      {error && <div className="vm-banner vm-banner--error">{error}</div>}
       {/* Header Actions */}
       <div className="vehicle-manager__actions">
         <div className="vm-search">
@@ -187,15 +236,13 @@ export function VehicleManager() {
                       <div className="vm-cell-icon">
                         <Car className="w-5 h-5" />
                       </div>
-                      <span className="vm-cell-title">
-                        {vehicle.licensePlate}
-                      </span>
+                      <span className="vm-cell-title">{vehicle.plate}</span>
                     </div>
                   </td>
                   <td className="vm-td vm-td--company">
-                    {vehicle.companyName}
+                    {companyNameById.get(String(vehicle.companyId)) || "—"}
                   </td>
-                  <td className="vm-td vm-td--type">{vehicle.vehicleType}</td>
+                  <td className="vm-td vm-td--type">{vehicle.name}</td>
                   <td className="vm-td vm-td--seats">
                     {vehicle.seatCount} ghế
                   </td>
@@ -264,9 +311,9 @@ export function VehicleManager() {
                   <label className="form-label">Biển số xe</label>
                   <input
                     type="text"
-                    value={formData.licensePlate}
+                    value={formData.plate}
                     onChange={(e) =>
-                      setFormData({ ...formData, licensePlate: e.target.value })
+                      setFormData({ ...formData, plate: e.target.value })
                     }
                     className="input"
                     placeholder="51F-123.45"
@@ -275,32 +322,36 @@ export function VehicleManager() {
                 </div>
                 <div>
                   <label className="form-label">Nhà xe</label>
-                  <input
-                    type="text"
-                    value={formData.companyName}
-                    onChange={(e) =>
-                      setFormData({ ...formData, companyName: e.target.value })
-                    }
-                    className="input"
-                    required
-                  />
-                </div>
-                <div>
-                  <label className="form-label">Loại xe</label>
                   <select
-                    value={formData.vehicleType}
+                    value={formData.companyId}
                     onChange={(e) =>
-                      setFormData({ ...formData, vehicleType: e.target.value })
+                      setFormData({ ...formData, companyId: e.target.value })
                     }
                     className="select"
                     required
                   >
-                    <option value="">Chọn loại xe</option>
-                    <option value="Giường nằm">Giường nằm</option>
-                    <option value="Ghế ngồi">Ghế ngồi</option>
-                    <option value="Limousine">Limousine</option>
-                    <option value="Cabin">Cabin</option>
+                    <option value="">Chọn nhà xe</option>
+                    {companies
+                      .filter((c) => c.status !== "inactive")
+                      .map((c) => (
+                        <option key={c.id} value={String(c.id)}>
+                          {c.name}
+                        </option>
+                      ))}
                   </select>
+                </div>
+                <div>
+                  <label className="form-label">Loại xe</label>
+                  <input
+                    type="text"
+                    value={formData.name}
+                    onChange={(e) =>
+                      setFormData({ ...formData, name: e.target.value })
+                    }
+                    className="input"
+                    placeholder="Ví dụ: Limousine 9 chỗ"
+                    required
+                  />
                 </div>
                 <div>
                   <label className="form-label">Số ghế</label>
@@ -327,7 +378,24 @@ export function VehicleManager() {
                     <label key={amenity} className="amenity-item">
                       <input
                         type="checkbox"
-                        checked={formData.amenities.includes(amenity)}
+                        checked={(() => {
+                          const normalize = (s: string) => {
+                            const t = s
+                              .toLowerCase()
+                              .replace(/hoà/g, "hoa")
+                              .replace(/hòa/g, "hoa")
+                              .replace(/điều\s*hoa/g, "điều hòa")
+                              .replace(/nước\s*suối/g, "nước uống")
+                              .replace(/sạc\s*điện\s*thoại/g, "sạc usb")
+                              .replace(/chăn\s*gối|chăn\s*mền/g, "chăn gối")
+                              .trim();
+                            return t;
+                          };
+                          const set = new Set(
+                            formData.amenities.map((a) => normalize(a))
+                          );
+                          return set.has(normalize(amenity));
+                        })()}
                         onChange={() => toggleAmenity(amenity)}
                         className="checkbox"
                       />

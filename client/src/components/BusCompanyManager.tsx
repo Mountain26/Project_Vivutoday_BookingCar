@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import axios from "axios";
 import "../styles/BusCompanyManager.css";
 import type { FormEvent } from "react";
 import { Search, Plus, Edit2, Trash2, Bus, FileText } from "lucide-react";
@@ -15,38 +16,7 @@ interface BusCompany {
 }
 
 export function BusCompanyManager() {
-  const [companies, setCompanies] = useState<BusCompany[]>([
-    {
-      id: "1",
-      name: "Phương Trang",
-      email: "info@phuongtrang.vn",
-      phone: "1900 6067",
-      address: "272 Đề Thám, Q.1, TP.HCM",
-      licenseNumber: "GPKD-001234",
-      licenseExpiry: "2025-12-31",
-      status: "active",
-    },
-    {
-      id: "2",
-      name: "Mai Linh",
-      email: "contact@mailinh.vn",
-      phone: "1900 6181",
-      address: "234 Nam Kỳ Khởi Nghĩa, Q.3, TP.HCM",
-      licenseNumber: "GPKD-005678",
-      licenseExpiry: "2026-06-30",
-      status: "active",
-    },
-    {
-      id: "3",
-      name: "Thành Bưởi",
-      email: "info@thanhbuoi.vn",
-      phone: "028 3838 5858",
-      address: "186 Lê Hồng Phong, Q.10, TP.HCM",
-      licenseNumber: "GPKD-009012",
-      licenseExpiry: "2025-09-15",
-      status: "active",
-    },
-  ]);
+  const [companies, setCompanies] = useState<BusCompany[]>([]);
 
   const [searchTerm, setSearchTerm] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -99,27 +69,81 @@ export function BusCompanyManager() {
 
   const handleDelete = (id: string) => {
     if (confirm("Bạn có chắc chắn muốn xóa nhà xe này?")) {
-      setCompanies(companies.filter((c) => c.id !== id));
+      axios
+        .delete(`http://localhost:8080/companies/${id}`)
+        .then(() => setCompanies((prev) => prev.filter((c) => c.id !== id)))
+        .catch(() => {});
     }
   };
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (editingCompany) {
-      setCompanies(
-        companies.map((c) =>
-          c.id === editingCompany.id ? { ...c, ...formData } : c
+      const id = editingCompany.id;
+      const base = "http://localhost:8080";
+      // Verify resource exists to avoid 404
+      axios
+        .get(`${base}/companies/${id}`)
+        .then(() =>
+          axios.patch(`${base}/companies/${id}`, {
+            ...formData,
+          })
         )
-      );
+        .then(() => {
+          setCompanies((prev) =>
+            prev.map((c) => (c.id === id ? { ...c, ...formData } : c))
+          );
+        })
+        .catch(() => {
+          // If PATCH/GET fails (likely 404), try PUT with full object
+          axios
+            .put(`${base}/companies/${id}`, {
+              id,
+              ...formData,
+            })
+            .then((res) => {
+              setCompanies((prev) =>
+                prev.map((c) => (c.id === id ? res.data : c))
+              );
+            })
+            .catch((error) => {
+              console.error("Cập nhật nhà xe thất bại", error);
+              alert(
+                "Cập nhật thất bại: Không tìm thấy nhà xe trên server (404). Hãy kiểm tra ID và dữ liệu trên server."
+              );
+            });
+        });
     } else {
-      const newCompany: BusCompany = {
-        id: Date.now().toString(),
-        ...formData,
-      };
-      setCompanies([...companies, newCompany]);
+      const newCompany: Omit<BusCompany, "id"> = { ...formData };
+      axios
+        .post("http://localhost:8080/companies", newCompany)
+        .then((res) => setCompanies((prev) => [...prev, res.data]))
+        .catch(() => {});
     }
     setIsModalOpen(false);
   };
+
+  useEffect(() => {
+    axios
+      .get("http://localhost:8080/companies")
+      .then((res) =>
+        setCompanies(
+          (res.data || []).map((c: any) => ({
+            id: String(c.id),
+            name: c.name || "",
+            email: c.email || "",
+            phone: c.phone || "",
+            address: c.address || "",
+            licenseNumber: c.licenseNumber || "",
+            licenseExpiry: c.licenseExpiry || "",
+            status: (c.status === "inactive" ? "inactive" : "active") as
+              | "active"
+              | "inactive",
+          }))
+        )
+      )
+      .catch(() => setCompanies([]));
+  }, []);
 
   return (
     <div className="bus-company-manager">
@@ -170,15 +194,15 @@ export function BusCompanyManager() {
             <div className="bcm-card__body">
               <div className="bcm-row">
                 <span className="label">Email:</span>
-                <span className="text-strong-sm">{company.email}</span>
+                <span className="text-strong-sm">{company.email || "-"}</span>
               </div>
               <div className="bcm-row">
                 <span className="label">Điện thoại:</span>
-                <span className="text-strong-sm">{company.phone}</span>
+                <span className="text-strong-sm">{company.phone || "-"}</span>
               </div>
               <div className="bcm-row">
                 <span className="label">Địa chỉ:</span>
-                <span className="text-strong-sm">{company.address}</span>
+                <span className="text-strong-sm">{company.address || "-"}</span>
               </div>
             </div>
 
@@ -191,15 +215,17 @@ export function BusCompanyManager() {
                 <div className="bcm-row">
                   <span className="label">Số GP:</span>
                   <span className="text-strong-sm">
-                    {company.licenseNumber}
+                    {company.licenseNumber || "-"}
                   </span>
                 </div>
                 <div className="bcm-row">
                   <span className="label">Hết hạn:</span>
                   <span className="text-strong-sm">
-                    {new Date(company.licenseExpiry).toLocaleDateString(
-                      "vi-VN"
-                    )}
+                    {company.licenseExpiry
+                      ? new Date(company.licenseExpiry).toLocaleDateString(
+                          "vi-VN"
+                        )
+                      : "-"}
                   </span>
                 </div>
               </div>

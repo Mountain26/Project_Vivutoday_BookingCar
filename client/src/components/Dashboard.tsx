@@ -153,8 +153,8 @@ export function Dashboard() {
             <button
               key={range}
               onClick={() => setTimeRange(range)}
-              className={`btn ${
-                timeRange === range ? "btn-primary" : "btn-secondary"
+              className={`db-btn ${
+                timeRange === range ? "db-btn-primary" : "db-btn-secondary"
               }`}
             >
               {range === "day" && "Ngày"}
@@ -171,7 +171,7 @@ export function Dashboard() {
         {stats.map((stat, index) => {
           const Icon = stat.icon;
           return (
-            <div key={index} className="card">
+            <div key={index} className="db-card">
               <div className="card__row">
                 <div className="card__content">
                   <p className="muted-sm">{stat.title}</p>
@@ -193,8 +193,8 @@ export function Dashboard() {
                     </span>
                   </div>
                 </div>
-                <div className={`badge ${stat.color}`}>
-                  <Icon className="badge__icon" />
+                <div className={`db-badge ${stat.color}`}>
+                  <Icon className="db-badge__icon" />
                 </div>
               </div>
             </div>
@@ -203,8 +203,8 @@ export function Dashboard() {
       </div>
 
       {/* Revenue Chart */}
-      <div className="card">
-        <h3 className="card__title">Doanh thu theo thời gian</h3>
+      <div className="db-card">
+        <h3 className="db-card__title">Doanh thu theo thời gian</h3>
         <ResponsiveContainer width="100%" height={300}>
           <LineChart data={revenueData}>
             <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
@@ -255,8 +255,8 @@ export function Dashboard() {
       {/* Two Column Layout */}
       <div className="db-two">
         {/* Customer Statistics */}
-        <div className="card">
-          <h3 className="card__title">Thống kê khách hàng</h3>
+        <div className="db-card">
+          <h3 className="db-card__title">Thống kê khách hàng</h3>
           <ResponsiveContainer width="100%" height={250}>
             <PieChart>
               <Pie
@@ -277,18 +277,18 @@ export function Dashboard() {
               <Tooltip />
             </PieChart>
           </ResponsiveContainer>
-          <div className="legend">
+          <div className="db-legend">
             {customerData.map((item, index) => (
-              <div key={index} className="legend__row">
-                <div className="legend__left">
+              <div key={index} className="db-legend__row">
+                <div className="db-legend__left">
                   <div
-                    className={`dot ${
-                      index === 0 ? "dot--blue" : "dot--green"
+                    className={`db-dot ${
+                      index === 0 ? "db-dot--blue" : "db-dot--green"
                     }`}
                   ></div>
-                  <span className="legend__label">{item.name}</span>
+                  <span className="db-legend__label">{item.name}</span>
                 </div>
-                <span className="legend__value">
+                <span className="db-legend__value">
                   {item.value.toLocaleString()}
                 </span>
               </div>
@@ -297,8 +297,8 @@ export function Dashboard() {
         </div>
 
         {/* Payment Provider Statistics */}
-        <div className="card">
-          <h3 className="card__title">Thống kê nhà cung cấp thanh toán</h3>
+        <div className="db-card">
+          <h3 className="db-card__title">Thống kê nhà cung cấp thanh toán</h3>
           <ResponsiveContainer width="100%" height={250}>
             <PieChart>
               <Pie
@@ -320,17 +320,17 @@ export function Dashboard() {
               <Tooltip />
             </PieChart>
           </ResponsiveContainer>
-          <div className="legend">
+          <div className="db-legend">
             {paymentData.map((item, index) => (
-              <div key={index} className="legend__row">
-                <div className="legend__left">
+              <div key={index} className="db-legend__row">
+                <div className="db-legend__left">
                   <div
-                    className="dot"
+                    className="db-dot"
                     style={{ backgroundColor: item.color }}
                   ></div>
-                  <span className="legend__label">{item.name}</span>
+                  <span className="db-legend__label">{item.name}</span>
                 </div>
-                <span className="legend__value">{item.value}%</span>
+                <span className="db-legend__value">{item.value}%</span>
               </div>
             ))}
           </div>
@@ -338,8 +338,8 @@ export function Dashboard() {
       </div>
 
       {/* Rating Statistics */}
-      <div className="card">
-        <h3 className="card__title">Thống kê đánh giá theo nhà xe</h3>
+      <div className="db-card">
+        <h3 className="db-card__title">Thống kê đánh giá theo nhà xe</h3>
         <ResponsiveContainer width="100%" height={300}>
           <BarChart data={ratingData}>
             <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
@@ -359,8 +359,8 @@ export function Dashboard() {
       </div>
 
       {/* Station Activity */}
-      <div className="card">
-        <h3 className="card__title">Tần suất hoạt động bến xe</h3>
+      <div className="db-card">
+        <h3 className="db-card__title">Tần suất hoạt động bến xe</h3>
         <ResponsiveContainer width="100%" height={300}>
           <BarChart data={stationData}>
             <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />

@@ -1,13 +1,16 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "../styles/RouteManager.css";
 import type { FormEvent } from "react";
 import { Search, Plus, Edit2, Trash2, Route, MapPin } from "lucide-react";
+import axios from "axios";
 
 interface RouteItem {
   id: string;
   name: string;
-  fromStation: string;
-  toStation: string;
+  fromStationId?: string;
+  toStationId?: string;
+  fromStation?: string;
+  toStation?: string;
   distance: number;
   estimatedTime: string;
   price: number;
@@ -15,28 +18,11 @@ interface RouteItem {
 }
 
 export function RouteManager() {
-  const [routes, setRoutes] = useState<RouteItem[]>([
-    {
-      id: "1",
-      name: "TP.HCM - Đà Lạt",
-      fromStation: "Bến xe Miền Đông",
-      toStation: "Bến xe Đà Lạt",
-      distance: 308,
-      estimatedTime: "6 giờ",
-      price: 250000,
-      status: "active",
-    },
-    {
-      id: "3",
-      name: "TP.HCM - Nha Trang",
-      fromStation: "Bến xe Miền Đông",
-      toStation: "Bến xe Nha Trang",
-      distance: 450,
-      estimatedTime: "8 giờ",
-      price: 350000,
-      status: "active",
-    },
-  ]);
+  const base = "http://localhost:8080";
+  const [routes, setRoutes] = useState<RouteItem[]>([]);
+  const [stations, setStations] = useState<Record<string, any>>({});
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const [searchTerm, setSearchTerm] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -44,27 +30,80 @@ export function RouteManager() {
 
   const [formData, setFormData] = useState({
     name: "",
-    fromStation: "",
-    toStation: "",
+    fromStationId: "",
+    toStationId: "",
     distance: 0,
     estimatedTime: "",
     price: 0,
     status: "active" as "active" | "inactive",
   });
 
-  const filteredRoutes = routes.filter(
-    (route) =>
-      route.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      route.fromStation.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      route.toStation.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  // sample distance matrix (km) keyed by `${fromId}-${toId}`
+  const distanceMatrix: Record<string, number> = {
+    // Hà Nội - Hải Phòng (example ids: 1 - 15)
+    "1-15": 120,
+    "15-1": 120,
+    // Hà Nội - Vũng Tàu (1 - 14)
+    "1-14": 1600,
+    "14-1": 1600,
+    // Hà Nội - Quy Nhơn (1 - 13)
+    "1-13": 1060,
+    "13-1": 1060,
+    // TP.HCM - Đà Lạt (example ids: 2 - 3)
+    "2-3": 308,
+    "3-2": 308,
+    // TP.HCM - Nha Trang (2 - 4)
+    "2-4": 450,
+    "4-2": 450,
+  };
+
+  useEffect(() => {
+    setLoading(true);
+    Promise.all([axios.get(base + "/routes"), axios.get(base + "/stations")])
+      .then(([rRes, sRes]) => {
+        const sMap: Record<string, any> = {};
+        (sRes.data || []).forEach((s: any) => (sMap[String(s.id)] = s));
+        setStations(sMap);
+        const data: RouteItem[] = (rRes.data || []).map((r: any) => ({
+          id: String(r.id),
+          name: r.name || "",
+          fromStationId: r.fromStationId ? String(r.fromStationId) : undefined,
+          toStationId: r.toStationId ? String(r.toStationId) : undefined,
+          fromStation:
+            sMap[String(r.fromStationId)]?.stations_name ||
+            sMap[String(r.fromStationId)]?.location ||
+            r.fromStation ||
+            "",
+          toStation:
+            sMap[String(r.toStationId)]?.stations_name ||
+            sMap[String(r.toStationId)]?.location ||
+            r.toStation ||
+            "",
+          distance: Number(r.distance ?? 0),
+          estimatedTime: r.estimatedTime || "",
+          price: Number(r.price ?? 0),
+          status: (r.status as any) || "active",
+        }));
+        setRoutes(data);
+      })
+      .catch(() => setError("Không tải được danh sách tuyến đường"))
+      .finally(() => setLoading(false));
+  }, []);
+
+  const filteredRoutes = routes.filter((route) => {
+    const from = (route.fromStation || "").toLowerCase();
+    const to = (route.toStation || "").toLowerCase();
+    const name = (route.name || "").toLowerCase();
+    const term = searchTerm.toLowerCase();
+    return name.includes(term) || from.includes(term) || to.includes(term);
+  });
 
   const handleAdd = () => {
     setEditingRoute(null);
     setFormData({
       name: "",
-      fromStation: "",
-      toStation: "",
+      fromStationId: "",
+      toStationId: "",
       distance: 0,
       estimatedTime: "",
       price: 0,
@@ -77,8 +116,8 @@ export function RouteManager() {
     setEditingRoute(route);
     setFormData({
       name: route.name,
-      fromStation: route.fromStation,
-      toStation: route.toStation,
+      fromStationId: String(route.fromStationId ?? ""),
+      toStationId: String(route.toStationId ?? ""),
       distance: route.distance,
       estimatedTime: route.estimatedTime,
       price: route.price,
@@ -87,32 +126,93 @@ export function RouteManager() {
     setIsModalOpen(true);
   };
 
-  const handleDelete = (id: string) => {
-    if (confirm("Bạn có chắc chắn muốn xóa tuyến đường này?")) {
-      setRoutes(routes.filter((r) => r.id !== id));
+  const handleDelete = async (id: string) => {
+    if (!confirm("Bạn có chắc chắn muốn xóa tuyến đường này?")) return;
+    try {
+      await axios.delete(base + "/routes/" + id);
+      setRoutes((prev) => prev.filter((r) => r.id !== id));
+    } catch {
+      setError("Xóa tuyến đường thất bại");
     }
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (editingRoute) {
-      setRoutes(
-        routes.map((r) =>
-          r.id === editingRoute.id ? { ...r, ...formData } : r
-        )
-      );
-    } else {
-      const newRoute: RouteItem = {
-        id: Date.now().toString(),
-        ...formData,
-      };
-      setRoutes([...routes, newRoute]);
+    if (!formData.fromStationId || !formData.toStationId) {
+      setError("Vui lòng chọn bến đi và bến đến");
+      return;
     }
-    setIsModalOpen(false);
+    if (String(formData.fromStationId) === String(formData.toStationId)) {
+      setError("Bến đi và bến đến không được trùng nhau");
+      return;
+    }
+    // auto-calc estimated time: assume avg speed 60 km/h
+    const hours =
+      formData.distance > 0 ? Math.round(formData.distance / 60) : 0;
+    const estimatedTime = hours > 0 ? `${hours} giờ` : "";
+    try {
+      if (editingRoute) {
+        await axios.patch(base + "/routes/" + editingRoute.id, {
+          ...formData,
+          estimatedTime,
+        });
+        setRoutes((prev) =>
+          prev.map((r) =>
+            r.id === editingRoute.id
+              ? {
+                  ...r,
+                  ...formData,
+                  estimatedTime,
+                  fromStation:
+                    stations[String(formData.fromStationId)]?.stations_name ||
+                    stations[String(formData.fromStationId)]?.location ||
+                    r.fromStation,
+                  toStation:
+                    stations[String(formData.toStationId)]?.stations_name ||
+                    stations[String(formData.toStationId)]?.location ||
+                    r.toStation,
+                }
+              : r
+          )
+        );
+      } else {
+        const res = await axios.post(base + "/routes", {
+          ...formData,
+          estimatedTime,
+        });
+        const created: RouteItem = {
+          id: String(res.data?.id ?? Date.now()),
+          name: formData.name,
+          fromStationId: formData.fromStationId,
+          toStationId: formData.toStationId,
+          fromStation:
+            stations[String(formData.fromStationId)]?.stations_name ||
+            stations[String(formData.fromStationId)]?.location ||
+            "",
+          toStation:
+            stations[String(formData.toStationId)]?.stations_name ||
+            stations[String(formData.toStationId)]?.location ||
+            "",
+          distance: formData.distance,
+          estimatedTime,
+          price: formData.price,
+          status: formData.status as any,
+        };
+        setRoutes((prev) => [created, ...prev]);
+      }
+      setIsModalOpen(false);
+      setError(null);
+    } catch {
+      setError("Lưu tuyến đường thất bại");
+    }
   };
 
   return (
     <div className="route-manager">
+      {loading && (
+        <div className="rm-loading">Đang tải tuyến đường và bến xe...</div>
+      )}
+      {error && <div className="rm-error">{error}</div>}
       {/* Header Actions */}
       <div className="route-manager__actions">
         <div className="rm-search">
@@ -229,27 +329,87 @@ export function RouteManager() {
               <div className="form-grid">
                 <div>
                   <label className="form-label">Bến xe đi</label>
-                  <input
-                    type="text"
-                    value={formData.fromStation}
-                    onChange={(e) =>
-                      setFormData({ ...formData, fromStation: e.target.value })
-                    }
-                    className="input"
+                  <select
+                    value={formData.fromStationId}
+                    onChange={(e) => {
+                      const fromId = e.target.value;
+                      const toId = formData.toStationId;
+                      const key = `${fromId}-${toId}`;
+                      const distance = distanceMatrix[key] || formData.distance;
+                      const est =
+                        distance > 0 ? `${Math.round(distance / 60)} giờ` : "";
+                      const name =
+                        fromId && toId
+                          ? `${
+                              stations[String(fromId)]?.stations_name ||
+                              stations[String(fromId)]?.location
+                            } - ${
+                              stations[String(toId)]?.stations_name ||
+                              stations[String(toId)]?.location
+                            }`
+                          : formData.name;
+                      setFormData({
+                        ...formData,
+                        fromStationId: fromId,
+                        distance,
+                        estimatedTime: est,
+                        name,
+                      });
+                    }}
+                    className="select"
                     required
-                  />
+                  >
+                    <option value="">Chọn bến xe</option>
+                    {Object.values(stations)
+                      .filter((s: any) => (s.status || "active") === "active")
+                      .map((s: any) => (
+                        <option key={s.id} value={String(s.id)}>
+                          {s.stations_name || s.location}
+                        </option>
+                      ))}
+                  </select>
                 </div>
                 <div>
                   <label className="form-label">Bến xe đến</label>
-                  <input
-                    type="text"
-                    value={formData.toStation}
-                    onChange={(e) =>
-                      setFormData({ ...formData, toStation: e.target.value })
-                    }
-                    className="input"
+                  <select
+                    value={formData.toStationId}
+                    onChange={(e) => {
+                      const toId = e.target.value;
+                      const fromId = formData.fromStationId;
+                      const key = `${fromId}-${toId}`;
+                      const distance = distanceMatrix[key] || formData.distance;
+                      const est =
+                        distance > 0 ? `${Math.round(distance / 60)} giờ` : "";
+                      const name =
+                        fromId && toId
+                          ? `${
+                              stations[String(fromId)]?.stations_name ||
+                              stations[String(fromId)]?.location
+                            } - ${
+                              stations[String(toId)]?.stations_name ||
+                              stations[String(toId)]?.location
+                            }`
+                          : formData.name;
+                      setFormData({
+                        ...formData,
+                        toStationId: toId,
+                        distance,
+                        estimatedTime: est,
+                        name,
+                      });
+                    }}
+                    className="select"
                     required
-                  />
+                  >
+                    <option value="">Chọn bến xe</option>
+                    {Object.values(stations)
+                      .filter((s: any) => (s.status || "active") === "active")
+                      .map((s: any) => (
+                        <option key={s.id} value={String(s.id)}>
+                          {s.stations_name || s.location}
+                        </option>
+                      ))}
+                  </select>
                 </div>
               </div>
               <div className="form-grid">
@@ -262,6 +422,13 @@ export function RouteManager() {
                       setFormData({
                         ...formData,
                         distance: parseFloat(e.target.value),
+                        // update estimated time live based on distance
+                        estimatedTime:
+                          parseFloat(e.target.value) > 0
+                            ? `${Math.round(
+                                parseFloat(e.target.value) / 60
+                              )} giờ`
+                            : "",
                       })
                     }
                     className="input"
@@ -275,15 +442,9 @@ export function RouteManager() {
                   <input
                     type="text"
                     value={formData.estimatedTime}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        estimatedTime: e.target.value,
-                      })
-                    }
+                    readOnly
                     className="input"
-                    placeholder="VD: 6 giờ"
-                    required
+                    placeholder="Tự động theo quãng đường"
                   />
                 </div>
                 <div>

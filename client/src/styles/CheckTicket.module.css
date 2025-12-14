@@ -20,6 +20,11 @@ main p {
     line-height: 1.5;
 }
 
+.Reminder-text {
+    margin-bottom: 30px !important;
+    padding: 10px 20px;
+}
+
 main h3,
 h4,
 h5 {
