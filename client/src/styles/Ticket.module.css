@@ -25,6 +25,7 @@
   border-radius: 10px;
   padding: 16px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  text-align: center;
 }
 
 .card {
@@ -53,7 +54,7 @@
   outline: none;
   font-size: 14px;
   color: #596b7a;
-  text-align: center;
+  text-align: center !important;
 }
 .cardSelect {
   padding: 8px 0 0 0;
@@ -91,7 +92,7 @@
     justify-content: space-between;
     gap: 12px;
     margin: 20px auto;
-    max-width: 450px;
+    max-width: 480px;
 }
 
 .resultsNote {
@@ -116,6 +117,7 @@
   border: 1px solid #e6e8eb;
   border-radius: 10px;
   padding: 16px;
+  height: 40%;
 }
 
 
@@ -165,6 +167,18 @@
   border-radius: 8px;
   padding: 10px 12px;
   cursor: pointer;
+}
+.clearBtn:not(:disabled) {
+  background: #1e88e5;
+  color: #fff;
+}
+.clearBtn:not(:disabled):hover {
+  filter: brightness(0.95);
+}
+.clearBtn:disabled {
+  background: #f3f4f6;
+  color: #7a8a99;
+  cursor: not-allowed;
 }
 
 .tripCard {
@@ -266,12 +280,13 @@
 
 .arrowIcon {
   color: #bbb;
-  font-size: 16px;
+  font-size: 36px;
 }
 
 .stations {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
   margin-bottom: 8px;
 }
@@ -350,6 +365,7 @@
   border-radius: 8px;
   max-height: 400px;
   object-fit: cover;
+  margin: auto;
 }
 
 .cancelPolicy {
@@ -394,6 +410,59 @@
   color: #666;
   line-height: 1.6;
   text-align: left !important;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  margin: 16px 0;
+}
+.pageBtn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.pageBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.pageBtnCircle {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e6e8eb;
+  color: #2c3e50;
+  background: #fff;
+}
+.pageInactive:hover { background: #f9fafb; }
+.pageActive {
+  background: #1e88e5;
+  color: #fff;
+  border-color: #1e88e5;
+}
+.pageDots {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #7a8a99;
+}
+
+/* Empty state */
+.emptyState {
+  background: #fff;
+  border: 1px solid #e6e8eb;
+  border-radius: 10px;
+  padding: 24px;
+  text-align: center;
+  color: #7a8a99;
 }
 
 .priceSection {

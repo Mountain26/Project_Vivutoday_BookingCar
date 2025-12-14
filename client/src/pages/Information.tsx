@@ -9,7 +9,7 @@ import Nhaxe4 from "../assets/img/93c1f21d885da003d5f06c883d0a6343a17197a2.png";
 import Nhaxe5 from "../assets/img/7d0cf16d1032aebc18385e95431ec03293340a7c.png";
 import Nhaxe6 from "../assets/img/5531ac18db42674dbb82de5b616e6931d9598fcf.png";
 import Nhaxe7 from "../assets/img/5a26e37db8883d9d769ca961b989885d521a57b7.png";
-type Bus = { id: number; name: string; address: string; imgKey: keyof typeof imgMap } & { img?: string };
+type Bus = { id: string | number; name: string; address: string; imgKey: keyof typeof imgMap } & { img?: string };
 const imgMap = {
     Nhaxe,
     Nhaxe2,

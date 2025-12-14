@@ -1,0 +1,77 @@
+/* Styles scoped to Payment Provider Manager page */
+.payment-provider-manager { padding: 24px; display: grid; gap: 24px; }
+
+.ppm-actions { display: flex; flex-direction: column; gap: 16px; justify-content: space-between; }
+@media (min-width: 640px) { .ppm-actions { flex-direction: row; } }
+.ppm-search { position: relative; flex: 1; max-width: 480px; }
+.search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: #9CA3AF; }
+.input { width: 100%; padding: 8px 12px; border: 1px solid #D1D5DB; border-radius: 10px; outline: none; background: #fff; }
+.input:focus { border-color: #3B82F6; box-shadow: 0 0 0 2px rgba(59,130,246,.12); }
+.input.search { padding-left: 40px; background-color: transparent; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+.btn-primary { background: #2563EB; color: #fff; }
+.btn-primary:hover { background: #1D4ED8; }
+.btn-secondary { background: #fff; color: #111827; border-color: #E5E7EB; }
+.btn-secondary:hover { background: #F9FAFB; }
+.btn-outline-primary { background: #fff; color: #2563EB; border-color: #2563EB; }
+.btn-outline-primary:hover { background: #EFF6FF; }
+.btn-outline-success { background: #fff; color: #047857; border-color: #047857; }
+.btn-outline-success:hover { background: #ECFDF5; }
+.btn-outline-warning { background: #fff; color: #C2410C; border-color: #C2410C; }
+.btn-outline-warning:hover { background: #FFF7ED; }
+.btn-outline-danger { background: #fff; color: #DC2626; border-color: #DC2626; }
+.btn-outline-danger:hover { background: #FEF2F2; }
+.btn-block { flex: 1; display: inline-flex; justify-content: center; }
+.icon { width: 20px; height: 20px; }
+.icon-sm { width: 16px; height: 16px; }
+
+.ppm-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+@media (min-width: 768px) { .ppm-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .ppm-grid { grid-template-columns: repeat(3, 1fr); } }
+.ppm-card { background: #fff; border: 1px solid #E5E7EB; border-radius: 12px; padding: 24px; transition: box-shadow .2s ease; }
+.ppm-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+.ppm-card__header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; }
+.ppm-card__title { display: flex; align-items: center; gap: 12px; flex: 1; }
+.ppm-logo { width: 64px; height: 64px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 32px; background: linear-gradient(135deg, #3B82F6, #8B5CF6); }
+.ppm-titlewrap { flex: 1; min-width: 0; }
+.ppm-name { color: #111827; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chip { display: inline-flex; align-items: center; padding: 4px 8px; border-radius: 999px; font-size: 12px; margin-top: 4px; }
+.chip--success { background: #D1FAE5; color: #047857; }
+.chip--neutral { background: #F3F4F6; color: #374151; }
+
+.ppm-card__body { display: grid; gap: 12px; margin-bottom: 16px; }
+.label-xs { font-size: 12px; color: #6B7280; margin-bottom: 4px; }
+.text-strong { color: #111827; font-weight: 600; }
+.muted { color: #6B7280; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+.clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-clamp: 2; }
+
+.ppm-card__actions { display: flex; gap: 8px; padding-top: 16px; border-top: 1px solid #E5E7EB; }
+
+.modal { position: fixed; inset: 0; background: rgba(17,24,39,.3); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; overflow-y: auto; }
+.modal__dialog { background: #fff; border-radius: 16px; max-width: 640px; width: 100%; padding: 20px; margin: 24px 0; box-shadow: 0 20px 40px rgba(2,6,23,.16), 0 2px 6px rgba(2,6,23,.08); }
+.card__title { color: #111827; margin-bottom: 20px; font-weight: 600; }
+.form { display: grid; gap: 16px; }
+.form-row { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.form-row--two { grid-template-columns: 1fr; }
+@media (min-width: 768px) { .form-row--two { grid-template-columns: repeat(2, 1fr); } }
+.form-label { display: block; font-size: 14px; color: #374151; margin-bottom: 4px; }
+.form-label-inline { font-size: 14px; color: #374151; }
+.form-check { display: flex; align-items: center; gap: 8px; }
+.checkbox { width: 16px; height: 16px; accent-color: #3B82F6; }
+.modal__actions { display: flex; gap: 12px; padding-top: 16px; justify-content: flex-end; }
+.modal__actions .btn { min-width: 160px; border-radius: 10px; flex: 1; justify-content: center; }
+
+/* Scoped button classes to avoid global overrides */
+.ppm-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+.ppm-btn-primary { background: #2563EB; color: #fff; }
+.ppm-btn-primary:hover { background: #1D4ED8; }
+.ppm-btn-outline-primary { background: #fff; color: #2563EB; border: none; }
+.ppm-btn-outline-primary:hover { background: #EFF6FF; }
+.ppm-btn-outline-success { background: #fff; color: #047857; border: none; }
+.ppm-btn-outline-success:hover { background: #ECFDF5; }
+.ppm-btn-outline-warning { background: #fff; color: #C2410C; border: none; }
+.ppm-btn-outline-warning:hover { background: #FFF7ED; }
+.ppm-btn-outline-danger { background: #fff; color: #DC2626; border: none; }
+.ppm-btn-outline-danger:hover { background: #FEF2F2; }
+.ppm-btn-block { flex: 1; display: inline-flex; justify-content: center; }
