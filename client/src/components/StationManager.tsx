@@ -1,60 +1,26 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "../styles/StationManager.css";
 import type { FormEvent } from "react";
 import { Search, Plus, Edit2, Trash2, MapPin } from "lucide-react";
+import axios from "axios";
 
 interface Station {
   id: string;
   name: string;
-  address: string;
   city: string;
-  phone: string;
   status: "active" | "inactive";
+  address?: string;
+  phone?: string;
+  image?: string;
+  wallpaper?: string;
+  descriptions?: string;
 }
 
 export function StationManager() {
-  const [stations, setStations] = useState<Station[]>([
-    {
-      id: "1",
-      name: "Bến xe Miền Đông",
-      address: "292 Đinh Bộ Lĩnh, P.26",
-      city: "TP. Hồ Chí Minh",
-      phone: "028 3829 4056",
-      status: "active",
-    },
-    {
-      id: "2",
-      name: "Bến xe Miền Tây",
-      address: "395 Kinh Dương Vương, An Lạc",
-      city: "TP. Hồ Chí Minh",
-      phone: "028 3877 5953",
-      status: "active",
-    },
-    {
-      id: "3",
-      name: "Bến xe An Sương",
-      address: "QL22, Hương lộ 2, Bình Trị Đông",
-      city: "TP. Hồ Chí Minh",
-      phone: "028 3875 4552",
-      status: "active",
-    },
-    {
-      id: "4",
-      name: "Bến xe Nước Ngầm",
-      address: "Giải Phóng, Kim Đồng",
-      city: "Hà Nội",
-      phone: "024 3864 1467",
-      status: "active",
-    },
-    {
-      id: "5",
-      name: "Bến xe Giáp Bát",
-      address: "Ngã tư Sở, Giáp Bát",
-      city: "Hà Nội",
-      phone: "024 3864 5020",
-      status: "inactive",
-    },
-  ]);
+  const base = "http://localhost:8080";
+  const [stations, setStations] = useState<Station[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const [searchTerm, setSearchTerm] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
@@ -64,18 +30,45 @@ export function StationManager() {
 
   const [formData, setFormData] = useState({
     name: "",
-    address: "",
     city: "",
-    phone: "",
     status: "active" as "active" | "inactive",
+    address: "",
+    phone: "",
+    image: "",
+    wallpaper: "",
+    descriptions: "",
   });
 
-  const filteredStations = stations.filter(
-    (station) =>
-      station.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      station.city.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      station.address.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  useEffect(() => {
+    setLoading(true);
+    axios
+      .get(base + "/stations")
+      .then((res) => {
+        const data: Station[] = (res.data || []).map((s: any) => ({
+          id: String(s.id),
+          name: s.stations_name || s.name || "",
+          city: s.location || s.city || "",
+          status: (s.status as any) || "active",
+          address: s.address || "",
+          phone: s.phone || "",
+          image: s.image || "",
+          wallpaper: s.wallpaper || "",
+          descriptions: s.descriptions || "",
+        }));
+        setStations(data);
+      })
+      .catch(() => setError("Không tải được bến xe"))
+      .finally(() => setLoading(false));
+  }, []);
+
+  const filteredStations = stations.filter((station) => {
+    if ((station.status || "active") !== "active") return false;
+    const term = searchTerm.toLowerCase();
+    const name = (station.name || "").toLowerCase();
+    const city = (station.city || "").toLowerCase();
+    const address = (station.address || "").toLowerCase();
+    return name.includes(term) || city.includes(term) || address.includes(term);
+  });
 
   const totalPages = Math.ceil(filteredStations.length / itemsPerPage);
   const paginatedStations = filteredStations.slice(
@@ -91,6 +84,9 @@ export function StationManager() {
       city: "",
       phone: "",
       status: "active",
+      image: "",
+      wallpaper: "",
+      descriptions: "",
     });
     setIsModalOpen(true);
   };
@@ -99,40 +95,74 @@ export function StationManager() {
     setEditingStation(station);
     setFormData({
       name: station.name,
-      address: station.address,
       city: station.city,
-      phone: station.phone,
       status: station.status,
+      address: station.address || "",
+      phone: station.phone || "",
+      image: station.image || "",
+      wallpaper: station.wallpaper || "",
+      descriptions: station.descriptions || "",
     });
     setIsModalOpen(true);
   };
 
-  const handleDelete = (id: string) => {
-    if (confirm("Bạn có chắc chắn muốn xóa bến xe này?")) {
-      setStations(stations.filter((s) => s.id !== id));
+  const handleDelete = async (id: string) => {
+    if (!confirm("Bạn có chắc chắn muốn xóa bến xe này?")) return;
+    try {
+      await axios.delete(base + "/stations/" + id);
+      setStations((prev) => prev.filter((s) => s.id !== id));
+    } catch {
+      setError("Xóa bến xe thất bại");
     }
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (editingStation) {
-      setStations(
-        stations.map((s) =>
-          s.id === editingStation.id ? { ...s, ...formData } : s
-        )
-      );
-    } else {
-      const newStation: Station = {
-        id: Date.now().toString(),
-        ...formData,
-      };
-      setStations([...stations, newStation]);
+    try {
+      if (editingStation) {
+        await axios.patch(base + "/stations/" + editingStation.id, {
+          stations_name: formData.name,
+          location: formData.city,
+          status: formData.status,
+          address: formData.address,
+          phone: formData.phone,
+          image: formData.image,
+          wallpaper: formData.wallpaper,
+          descriptions: formData.descriptions,
+        });
+        setStations((prev) =>
+          prev.map((s) =>
+            s.id === editingStation.id ? { ...s, ...formData } : s
+          )
+        );
+      } else {
+        const res = await axios.post(base + "/stations", {
+          stations_name: formData.name,
+          location: formData.city,
+          status: formData.status,
+          address: formData.address,
+          phone: formData.phone,
+          image: formData.image,
+          wallpaper: formData.wallpaper,
+          descriptions: formData.descriptions,
+        });
+        const created: Station = {
+          id: String(res.data?.id ?? Date.now()),
+          ...formData,
+        };
+        setStations((prev) => [created, ...prev]);
+      }
+      setIsModalOpen(false);
+      setError(null);
+    } catch {
+      setError("Lưu bến xe thất bại");
     }
-    setIsModalOpen(false);
   };
 
   return (
     <div className="station-manager">
+      {loading && <div className="sm-loading">Đang tải bến xe...</div>}
+      {error && <div className="sm-error">{error}</div>}
       {/* Header Actions */}
       <div className="station-manager__actions">
         <div className="sm-search">
@@ -161,9 +191,9 @@ export function StationManager() {
             <thead className="sm-table__head">
               <tr>
                 <th className="sm-th">Tên bến xe</th>
-                <th className="sm-th">Địa chỉ</th>
-                <th className="sm-th">Thành phố</th>
                 <th className="sm-th">Số điện thoại</th>
+                <th className="sm-th">Thành phố</th>
+                <th className="sm-th">Địa chỉ</th>
                 <th className="sm-th">Trạng thái</th>
                 <th className="sm-th">Thao tác</th>
               </tr>
@@ -179,9 +209,11 @@ export function StationManager() {
                       <span className="sm-cell-title">{station.name}</span>
                     </div>
                   </td>
-                  <td className="sm-td sm-td--address">{station.address}</td>
+                  <td className="sm-td sm-td--phone">{station.phone || "-"}</td>
                   <td className="sm-td sm-td--city">{station.city}</td>
-                  <td className="sm-td sm-td--phone">{station.phone}</td>
+                  <td className="sm-td sm-td--address">
+                    {station.address || "-"}
+                  </td>
                   <td className="sm-td sm-td--status">
                     <span
                       className={`chip ${
@@ -258,8 +290,8 @@ export function StationManager() {
 
       {/* Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 bg-gray-900/30 flex items-center justify-center p-4 z-50 overflow-y-auto">
-          <div className="bg-white rounded-xl max-w-xl w-full p-6 my-8">
+        <div className="fixed inset-0 bg-gray-900/30 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-xl max-w-xl w-full p-6 my-8 sm-modal">
             <h3 className="text-gray-900 mb-4">
               {editingStation ? "Chỉnh sửa bến xe" : "Thêm bến xe mới"}
             </h3>
@@ -318,6 +350,47 @@ export function StationManager() {
                   }
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   required
+                />
+              </div>
+              <div>
+                <label className="block text-sm text-gray-700 mb-1">
+                  Link ảnh (image URL)
+                </label>
+                <input
+                  type="url"
+                  value={formData.image}
+                  onChange={(e) =>
+                    setFormData({ ...formData, image: e.target.value })
+                  }
+                  placeholder="https://..."
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                />
+              </div>
+              <div>
+                <label className="block text-sm text-gray-700 mb-1">
+                  Ảnh nền (wallpaper)
+                </label>
+                <input
+                  type="text"
+                  value={formData.wallpaper}
+                  onChange={(e) =>
+                    setFormData({ ...formData, wallpaper: e.target.value })
+                  }
+                  placeholder="ví dụ: haiphong_wall.jpg"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                />
+              </div>
+              <div>
+                <label className="block text-sm text-gray-700 mb-1">
+                  Mô tả
+                </label>
+                <textarea
+                  value={formData.descriptions}
+                  onChange={(e) =>
+                    setFormData({ ...formData, descriptions: e.target.value })
+                  }
+                  rows={3}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 />
               </div>
               <div>

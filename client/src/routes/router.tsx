@@ -15,16 +15,14 @@ const router = createBrowserRouter([
   {
     path: "/",
     element: <Auth />,
-    children: [
-      {
-        path: "seat-selection",
-        element: <SeatSelection />,
-      },
-      {
-        path: "payment",
-        element: <Payment />,
-      },
-    ],
+  },
+  {
+    path: "seat-selection",
+    element: <SeatSelection />,
+  },
+  {
+    path: "payment",
+    element: <Payment />,
   },
   {
     path: "/ticket",
@@ -61,7 +59,7 @@ const router = createBrowserRouter([
   {
     path: "/admin",
     element: <AdminPage />,
-  }
+  },
 ]);
 
 export default router;

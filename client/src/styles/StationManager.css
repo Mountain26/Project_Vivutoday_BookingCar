@@ -50,7 +50,12 @@
 .sm-pagination { display: flex; align-items: center; gap: 8px; }
 
 .modal { position: fixed; inset: 0; background: rgba(17,24,39,.3); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
-.modal__dialog { background: #fff; border-radius: 12px; max-width: 560px; width: 100%; padding: 24px; }
+.modal__dialog { background: #fff; border-radius: 12px; max-width: 560px; width: 100%; padding: 24px; max-height: 80vh; overflow-y: auto; }
+.sm-modal { max-height: 80vh; overflow-y: auto; }
+.sm-modal::-webkit-scrollbar { width: 8px; }
+.sm-modal::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 8px; }
+.sm-modal::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 8px; }
+.sm-modal::-webkit-scrollbar-thumb:hover { background: #64748b; }
 .form-label { display: block; font-size: 14px; color: #374151; margin-bottom: 4px; }
 .input, .select { width: 100%; padding: 8px 12px; border: 1px solid #D1D5DB; border-radius: 8px; outline: none; }
 .input:focus, .select:focus { border-color: #2563EB; box-shadow: 0 0 0 2px rgba(37,99,235,.2); }
