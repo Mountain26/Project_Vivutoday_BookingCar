@@ -1,93 +1,413 @@
-import { useState, useEffect } from "react";
-import "../styles/SeatManager.css";
+import { useEffect, useMemo, useState } from "react";
 import { Armchair, Save } from "lucide-react";
+import "../styles/SeatManager.css";
 
-interface Seat {
-  id: string;
+type SeatType = "normal" | "vip" | "empty";
+
+type SeatStatus = "available" | "booked";
+
+type SeatCell = {
+  key: string;
   row: number;
   col: number;
-  type: "standard" | "vip" | "empty";
+  type: SeatType;
   label: string;
-}
+  persistedId?: string;
+  status: SeatStatus;
+};
 
-interface Vehicle {
+type ScheduleOption = {
   id: string;
-  name: string;
-  licensePlate: string;
-}
+  label: string;
+  seatMapId?: string;
+};
+
+type SchedulePayload = {
+  id: string | number;
+  routeName?: string;
+  vehiclePlate?: string;
+  departureTime?: string;
+  seatMapId?: string;
+};
+
+type SeatCatalogEntry = {
+  id: string;
+  label: string;
+  type: "normal" | "vip";
+  status?: SeatStatus;
+  heldByTicketId?: string | null;
+  holdExpiresAt?: string | null;
+};
+
+type SeatMapPayload = {
+  id: string;
+  scheduleId: string;
+  seatLayout: Array<Array<string | null>>;
+  seatCatalog: SeatCatalogEntry[];
+};
+
+const API_BASE_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8080";
+const DEFAULT_ROWS = 10;
+const DEFAULT_COLS = 4;
+
+const buildSeatKey = (row: number, col: number) => `${row}-${col}`;
+
+const buildSeatLabel = (row: number, col: number) => `S${row + 1}-${col + 1}`;
+
+const computeAisleColumns = (seatList: SeatCell[], columnCount: number) => {
+  const aisle = new Set<number>();
+  for (let column = 0; column < columnCount; column++) {
+    const cells = seatList.filter((seat) => seat.col === column);
+    if (cells.length && cells.every((seat) => seat.type === "empty")) {
+      aisle.add(column);
+    }
+  }
+  return aisle;
+};
+
+const normalizeSeatLayout = (seatLayout: SeatMapPayload["seatLayout"]) => {
+  if (!Array.isArray(seatLayout)) {
+    return [] as Array<Array<string | null>>;
+  }
+  return seatLayout.map((column) => {
+    if (!Array.isArray(column)) {
+      return [] as Array<string | null>;
+    }
+    return column.map((seatId) => (seatId === undefined ? null : seatId));
+  });
+};
 
 export function SeatManager() {
-  const [vehicles] = useState<Vehicle[]>([
-    { id: "1", name: "Giường nằm 40 chỗ", licensePlate: "51F-123.45" },
-    { id: "2", name: "Ghế ngồi 45 chỗ", licensePlate: "51G-678.90" },
-    { id: "3", name: "Limousine 24 chỗ", licensePlate: "51H-234.56" },
-  ]);
+  const [scheduleOptions, setScheduleOptions] = useState<ScheduleOption[]>([]);
+  const [selectedScheduleId, setSelectedScheduleId] = useState<string>("");
+  const [seatMapId, setSeatMapId] = useState<string | null>(null);
+  const [rows, setRows] = useState<number>(DEFAULT_ROWS);
+  const [cols, setCols] = useState<number>(DEFAULT_COLS);
+  const [seats, setSeats] = useState<SeatCell[]>([]);
+  const [loadingOptions, setLoadingOptions] = useState<boolean>(false);
+  const [loadingSeatMap, setLoadingSeatMap] = useState<boolean>(false);
+  const [saving, setSaving] = useState<boolean>(false);
+  const [errorMessage, setErrorMessage] = useState<string>("");
+  const [successMessage, setSuccessMessage] = useState<string>("");
 
-  const [selectedVehicle, setSelectedVehicle] = useState<string>("1");
-  const [rows, setRows] = useState(10);
-  const [cols, setCols] = useState(4);
-  const [seats, setSeats] = useState<Seat[]>([]);
-
-  // Generate initial seat layout when vehicle or dimensions change
   useEffect(() => {
-    generateSeats();
-  }, [selectedVehicle, rows, cols]);
-
-  const generateSeats = () => {
-    const newSeats: Seat[] = [];
-    let seatNumber = 1;
-    for (let row = 0; row < rows; row++) {
-      for (let col = 0; col < cols; col++) {
-        // Skip middle aisle for buses
-        if (col === 2) {
-          newSeats.push({
-            id: `${row}-${col}`,
-            row,
-            col,
-            type: "empty",
-            label: "",
-          });
-        } else {
-          newSeats.push({
-            id: `${row}-${col}`,
-            row,
-            col,
-            type: "standard",
-            label: `A${seatNumber}`,
-          });
-          seatNumber++;
+    const fetchSchedules = async () => {
+      try {
+        setLoadingOptions(true);
+        setErrorMessage("");
+        const response = await fetch(`${API_BASE_URL}/schedules`);
+        if (!response.ok) {
+          throw new Error(`Failed to load schedules (${response.status})`);
         }
+        const data = (await response.json()) as SchedulePayload[];
+        const options = data.map((schedule) => {
+          const id = String(schedule.id);
+          const labelParts = [schedule.vehiclePlate, schedule.routeName, schedule.departureTime].filter(
+            (value): value is string => Boolean(value)
+          );
+          const labelText = labelParts.length ? labelParts.join(" | ") : `Lịch trình ${id}`;
+          return {
+            id,
+            label: labelText,
+            seatMapId: schedule.seatMapId,
+          } as ScheduleOption;
+        });
+        setScheduleOptions(options);
+        if (options.length) {
+          setSelectedScheduleId(options[0].id);
+        }
+      } catch (error) {
+        console.error("SeatManager load schedules", error);
+        setErrorMessage("Không thể tải danh sách lịch trình.");
+      } finally {
+        setLoadingOptions(false);
       }
-    }
-    setSeats(newSeats);
-  };
+    };
 
-  const toggleSeatType = (id: string) => {
-    setSeats(
-      seats.map((seat) => {
-        if (seat.id === id) {
-          if (seat.type === "empty") return seat;
-          const types: ("standard" | "vip" | "empty")[] = [
-            "standard",
-            "vip",
-            "empty",
-          ];
-          const currentIndex = types.indexOf(seat.type);
-          const nextType = types[(currentIndex + 1) % types.length];
-          return { ...seat, type: nextType };
+    void fetchSchedules();
+  }, []);
+
+  useEffect(() => {
+    if (!selectedScheduleId) {
+      return;
+    }
+
+    const scheduleOption = scheduleOptions.find((option) => option.id === selectedScheduleId);
+    const loadSeatMap = async () => {
+      try {
+        setLoadingSeatMap(true);
+        setErrorMessage("");
+        setSuccessMessage("");
+
+        let seatMap: SeatMapPayload | null = null;
+
+        if (scheduleOption?.seatMapId) {
+          const response = await fetch(`${API_BASE_URL}/seatMaps/${scheduleOption.seatMapId}`);
+          if (response.ok) {
+            seatMap = (await response.json()) as SeatMapPayload;
+          }
         }
-        return seat;
+
+        if (!seatMap) {
+          const response = await fetch(
+            `${API_BASE_URL}/seatMaps?scheduleId=${encodeURIComponent(selectedScheduleId)}`
+          );
+          if (response.ok) {
+            const results = (await response.json()) as SeatMapPayload[];
+            seatMap = results[0] ?? null;
+          }
+        }
+
+        if (!seatMap) {
+          setSeatMapId(null);
+          const defaultSeats = generateDefaultSeats(DEFAULT_ROWS, DEFAULT_COLS);
+          setRows(DEFAULT_ROWS);
+          setCols(DEFAULT_COLS);
+          setSeats(defaultSeats);
+          return;
+        }
+
+        const normalizedColumns = normalizeSeatLayout(seatMap.seatLayout);
+        const derivedCols = normalizedColumns.length || DEFAULT_COLS;
+        const derivedRows = normalizedColumns.reduce((max, column) => {
+          return column.length > max ? column.length : max;
+        }, 0);
+        const safeRows = derivedRows || DEFAULT_ROWS;
+
+        const catalogMap = seatMap.seatCatalog.reduce<Record<string, SeatCatalogEntry>>(
+          (accumulator, catalogSeat) => {
+            accumulator[String(catalogSeat.id)] = catalogSeat;
+            return accumulator;
+          },
+          {}
+        );
+
+        const cells: SeatCell[] = [];
+        for (let columnIndex = 0; columnIndex < derivedCols; columnIndex++) {
+          const column = normalizedColumns[columnIndex] ?? [];
+          for (let rowIndex = 0; rowIndex < safeRows; rowIndex++) {
+            const seatId = column[rowIndex] ?? null;
+            if (!seatId) {
+              cells.push({
+                key: buildSeatKey(rowIndex, columnIndex),
+                row: rowIndex,
+                col: columnIndex,
+                type: "empty",
+                label: "",
+                status: "available",
+              });
+              continue;
+            }
+
+            const catalogSeat = catalogMap[String(seatId)];
+            const label = catalogSeat?.label ?? String(seatId);
+            cells.push({
+              key: buildSeatKey(rowIndex, columnIndex),
+              row: rowIndex,
+              col: columnIndex,
+              type: catalogSeat?.type === "vip" ? "vip" : "normal",
+              label,
+              persistedId: String(seatId),
+              status: catalogSeat?.status === "booked" ? "booked" : "available",
+            });
+          }
+        }
+
+        setSeatMapId(seatMap.id);
+        setRows(safeRows);
+        setCols(derivedCols);
+        setSeats(cells);
+      } catch (error) {
+        console.error("SeatManager load seat map", error);
+        setErrorMessage("Không thể tải sơ đồ ghế.");
+      } finally {
+        setLoadingSeatMap(false);
+      }
+    };
+
+    void loadSeatMap();
+  }, [selectedScheduleId, scheduleOptions]);
+
+  const seatCounts = useMemo(() => {
+    return seats.reduce(
+      (accumulator, seat) => {
+        if (seat.type === "normal") {
+          accumulator.normal += 1;
+        }
+        if (seat.type === "vip") {
+          accumulator.vip += 1;
+        }
+        if (seat.type !== "empty") {
+          accumulator.total += 1;
+        }
+        return accumulator;
+      },
+      { normal: 0, vip: 0, total: 0 }
+    );
+  }, [seats]);
+
+  const toggleSeatType = (key: string) => {
+    setSeats((prevSeats) =>
+      prevSeats.map((seat) => {
+        if (seat.key !== key) {
+          return seat;
+        }
+
+        if (seat.type === "normal") {
+          return { ...seat, type: "vip" };
+        }
+
+        if (seat.type === "vip") {
+          return { ...seat, type: "empty", status: "available" };
+        }
+
+        const fallbackLabel = seat.label.trim().length ? seat.label : buildSeatLabel(seat.row, seat.col);
+        return {
+          ...seat,
+          type: "normal",
+          label: fallbackLabel,
+          persistedId: seat.persistedId ?? fallbackLabel,
+          status: "available",
+        };
       })
     );
   };
 
-  const handleSave = () => {
-    alert("Sơ đồ ghế đã được lưu thành công!");
+  const resizeSeatGrid = (nextRows: number, nextCols: number) => {
+    setSeats((prevSeats) => {
+      const aisleColumns = computeAisleColumns(prevSeats, cols);
+      const nextSeatList: SeatCell[] = [];
+
+      for (let rowIndex = 0; rowIndex < nextRows; rowIndex++) {
+        for (let columnIndex = 0; columnIndex < nextCols; columnIndex++) {
+          const existing = prevSeats.find((seat) => seat.row === rowIndex && seat.col === columnIndex);
+          if (existing) {
+            nextSeatList.push({
+              ...existing,
+              key: buildSeatKey(rowIndex, columnIndex),
+              row: rowIndex,
+              col: columnIndex,
+            });
+            continue;
+          }
+
+          const isAisleColumn = aisleColumns.has(columnIndex);
+          const fallbackLabel = buildSeatLabel(rowIndex, columnIndex);
+          nextSeatList.push({
+            key: buildSeatKey(rowIndex, columnIndex),
+            row: rowIndex,
+            col: columnIndex,
+            type: isAisleColumn ? "empty" : "normal",
+            label: isAisleColumn ? "" : fallbackLabel,
+            persistedId: isAisleColumn ? undefined : fallbackLabel,
+            status: "available",
+          });
+        }
+      }
+
+      return nextSeatList;
+    });
+
+    setRows(nextRows);
+    setCols(nextCols);
   };
 
-  const getSeatColor = (type: string) => {
+  const handleRowsChange = (value: number) => {
+    const nextRows = Math.max(1, Math.min(40, value));
+    resizeSeatGrid(nextRows, cols);
+  };
+
+  const handleColsChange = (value: number) => {
+    const nextCols = Math.max(1, Math.min(8, value));
+    resizeSeatGrid(rows, nextCols);
+  };
+
+  const serializeSeatMap = () => {
+    const layout: Array<Array<string | null>> = Array.from({ length: cols }, () => Array(rows).fill(null));
+    const catalogMap = new Map<string, SeatCatalogEntry>();
+
+    seats.forEach((seat) => {
+      if (seat.row >= rows || seat.col >= cols) {
+        return;
+      }
+
+      if (seat.type === "empty") {
+        layout[seat.col][seat.row] = null;
+        return;
+      }
+
+      const seatId = seat.persistedId ?? seat.label ?? buildSeatLabel(seat.row, seat.col);
+      const label = seat.label.trim().length ? seat.label : seatId;
+
+      layout[seat.col][seat.row] = seatId;
+      catalogMap.set(seatId, {
+        id: seatId,
+        label,
+        type: seat.type,
+        status: seat.status ?? "available",
+        heldByTicketId: null,
+        holdExpiresAt: null,
+      });
+    });
+
+    return {
+      seatLayout: layout,
+      seatCatalog: Array.from(catalogMap.values()),
+    };
+  };
+
+  const handleSave = async () => {
+    if (!selectedScheduleId) {
+      return;
+    }
+
+    try {
+      setSaving(true);
+      setErrorMessage("");
+      setSuccessMessage("");
+
+      const serialized = serializeSeatMap();
+      const payload: SeatMapPayload = {
+        id: seatMapId ?? `seatmap-schedule-${selectedScheduleId}`,
+        scheduleId: selectedScheduleId,
+        seatLayout: serialized.seatLayout,
+        seatCatalog: serialized.seatCatalog,
+      };
+
+      const endpoint = seatMapId
+        ? `${API_BASE_URL}/seatMaps/${payload.id}`
+        : `${API_BASE_URL}/seatMaps`;
+
+      const method = seatMapId ? "PUT" : "POST";
+      const response = await fetch(endpoint, {
+        method,
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Failed to save seat map (${response.status})`);
+      }
+
+      if (!seatMapId) {
+        const saved = (await response.json()) as SeatMapPayload;
+        setSeatMapId(saved.id);
+      }
+
+      setSuccessMessage("Sơ đồ ghế đã được lưu thành công!");
+    } catch (error) {
+      console.error("SeatManager save", error);
+      setErrorMessage("Không thể lưu sơ đồ ghế. Vui lòng thử lại.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const getSeatColor = (type: SeatType) => {
     switch (type) {
-      case "standard":
+      case "normal":
         return "bg-blue-500 hover:bg-blue-600";
       case "vip":
         return "bg-purple-500 hover:bg-purple-600";
@@ -98,29 +418,28 @@ export function SeatManager() {
     }
   };
 
-  const seatCounts = {
-    standard: seats.filter((s) => s.type === "standard").length,
-    vip: seats.filter((s) => s.type === "vip").length,
-    total: seats.filter((s) => s.type !== "empty").length,
-  };
+  const scheduleDisabled = loadingOptions || loadingSeatMap || saving;
 
   return (
     <div className="seat-manager">
-      {/* Controls */}
       <div className="sm-config">
         <h3 className="sm-title">Cấu hình sơ đồ ghế</h3>
 
+        {errorMessage && <div className="sm-alert sm-alert--error">{errorMessage}</div>}
+        {successMessage && <div className="sm-alert sm-alert--success">{successMessage}</div>}
+
         <div className="sm-controls">
           <div>
-            <label className="form-label">Chọn xe</label>
+            <label className="form-label">Chọn chuyến</label>
             <select
-              value={selectedVehicle}
-              onChange={(e) => setSelectedVehicle(e.target.value)}
               className="select"
+              value={selectedScheduleId}
+              onChange={(event) => setSelectedScheduleId(event.target.value)}
+              disabled={scheduleDisabled || !scheduleOptions.length}
             >
-              {vehicles.map((vehicle) => (
-                <option key={vehicle.id} value={vehicle.id}>
-                  {vehicle.licensePlate} - {vehicle.name}
+              {scheduleOptions.map((option) => (
+                <option key={option.id} value={option.id}>
+                  {option.label}
                 </option>
               ))}
             </select>
@@ -130,13 +449,12 @@ export function SeatManager() {
             <label className="form-label">Số hàng</label>
             <input
               type="number"
-              value={rows}
-              onChange={(e) =>
-                setRows(Math.max(1, parseInt(e.target.value) || 1))
-              }
               className="input"
-              min="1"
-              max="20"
+              value={rows}
+              min={1}
+              max={40}
+              disabled={loadingSeatMap || saving}
+              onChange={(event) => handleRowsChange(parseInt(event.target.value, 10) || 1)}
             />
           </div>
 
@@ -144,13 +462,12 @@ export function SeatManager() {
             <label className="form-label">Số cột</label>
             <input
               type="number"
-              value={cols}
-              onChange={(e) =>
-                setCols(Math.max(1, parseInt(e.target.value) || 1))
-              }
               className="input"
-              min="1"
-              max="6"
+              value={cols}
+              min={1}
+              max={8}
+              disabled={loadingSeatMap || saving}
+              onChange={(event) => handleColsChange(parseInt(event.target.value, 10) || 1)}
             />
           </div>
         </div>
@@ -158,9 +475,7 @@ export function SeatManager() {
         <div className="sm-legend">
           <div className="flex items-center gap-2">
             <div className="legend-box legend-box--blue"></div>
-            <span className="legend-text">
-              Ghế thường ({seatCounts.standard})
-            </span>
+            <span className="legend-text">Ghế thường ({seatCounts.normal})</span>
           </div>
           <div className="flex items-center gap-2">
             <div className="legend-box legend-box--purple"></div>
@@ -170,61 +485,70 @@ export function SeatManager() {
             <div className="legend-box legend-box--aisle"></div>
             <span className="legend-text">Lối đi</span>
           </div>
-          <div className="legend-total">
-            <p className="legend-text">
-              Tổng số ghế:{" "}
-              <span className="text-primary">{seatCounts.total}</span>
-            </p>
-          </div>
+            <div className="legend-total">
+              <p className="legend-text">
+                Tổng số ghế: <span className="text-primary">{seatCounts.total}</span>
+              </p>
+            </div>
         </div>
       </div>
 
-      {/* Seat Layout */}
       <div className="sm-layout">
         <div className="flex justify-between items-center mb-6">
           <div>
             <h3 className="sm-title">Sơ đồ ghế</h3>
-            <p className="muted-xs">Nhấp vào ghế để thay đổi loại ghế</p>
+            <p className="muted-xs">
+              {loadingSeatMap
+                ? "Đang tải sơ đồ ghế..."
+                : "Nhấp vào ghế để thay đổi loại ghế"}
+            </p>
           </div>
-          <button onClick={handleSave} className="btn btn-success">
+          <button
+            onClick={handleSave}
+            className="btn btn-success"
+            disabled={loadingSeatMap || saving}
+          >
             <Save className="w-5 h-5" />
-            Lưu sơ đồ
+            {saving ? "Đang lưu..." : "Lưu sơ đồ"}
           </button>
         </div>
 
-        {/* Driver indicator */}
         <div className="sm-driver">
           <div className="sm-driver__badge">🚗 Tài xế</div>
         </div>
 
-        {/* Seat Grid */}
         <div className="sm-grid">
           <div className="sm-grid__inner">
             <div className="sm-grid__rows">
               {Array.from({ length: rows }, (_, rowIndex) => (
                 <div key={rowIndex} className="sm-row">
-                  {Array.from({ length: cols }, (_, colIndex) => {
+                  {Array.from({ length: cols }, (_, columnIndex) => {
                     const seat = seats.find(
-                      (s) => s.row === rowIndex && s.col === colIndex
+                      (cell) => cell.row === rowIndex && cell.col === columnIndex
                     );
-                    if (!seat) return null;
 
-                    if (seat.type === "empty") {
+                    if (!seat) {
                       return (
-                        <div key={seat.id} className="sm-cell sm-cell--aisle">
-                          {/* Empty space for aisle */}
-                        </div>
+                        <div key={buildSeatKey(rowIndex, columnIndex)} className="sm-cell sm-cell--aisle" />
                       );
                     }
 
+                    if (seat.type === "empty") {
+                      return (
+                        <div key={seat.key} className="sm-cell sm-cell--aisle" />
+                      );
+                    }
+
+                    const seatTitle = `${seat.label} - ${seat.type === "vip" ? "Ghế VIP" : "Ghế thường"}`;
+
                     return (
                       <button
-                        key={seat.id}
-                        onClick={() => toggleSeatType(seat.id)}
+                        key={seat.key}
+                        type="button"
+                        onClick={() => toggleSeatType(seat.key)}
                         className={`sm-seat ${getSeatColor(seat.type)}`}
-                        title={`${seat.label} - ${
-                          seat.type === "standard" ? "Ghế thường" : "Ghế VIP"
-                        }`}
+                        title={seatTitle}
+                        disabled={loadingSeatMap || saving}
                       >
                         <Armchair className="w-5 h-5" />
                         <span className="seat-label">{seat.label}</span>
@@ -239,35 +563,25 @@ export function SeatManager() {
 
         <div className="sm-tip">
           <p className="muted-xs text-primary">
-            💡 Mẹo: Nhấp vào ghế để chuyển đổi giữa Ghế thường → Ghế VIP → Lối
-            đi → Ghế thường
+            💡 Mẹo: Nhấp để chuyển giữa Ghế thường → Ghế VIP → Lối đi → Ghế thường
           </p>
         </div>
       </div>
 
-      {/* Seat List */}
       <div className="sm-list">
         <h3 className="sm-title mb-4">Danh sách ghế</h3>
         <div className="sm-list__grid">
           {seats
-            .filter((s) => s.type !== "empty")
+            .filter((seat) => seat.type !== "empty")
             .map((seat) => (
               <div
-                key={seat.id}
-                className={`sm-list__item ${
-                  seat.type === "standard" ? "item--standard" : "item--vip"
-                }`}
+                key={seat.key}
+                className={`sm-list__item ${seat.type === "vip" ? "item--vip" : "item--standard"}`}
               >
-                <Armchair
-                  className={`item__icon ${
-                    seat.type === "standard" ? "icon--blue" : "icon--purple"
-                  }`}
-                />
+                <Armchair className={`item__icon ${seat.type === "vip" ? "icon--purple" : "icon--blue"}`} />
                 <div>
                   <p className="item__label">{seat.label}</p>
-                  <p className="item__sub">
-                    {seat.type === "standard" ? "Thường" : "VIP"}
-                  </p>
+                  <p className="item__sub">{seat.type === "vip" ? "VIP" : "Thường"}</p>
                 </div>
               </div>
             ))}
@@ -275,4 +589,23 @@ export function SeatManager() {
       </div>
     </div>
   );
+}
+
+function generateDefaultSeats(rowCount: number, columnCount: number): SeatCell[] {
+  const seats: SeatCell[] = [];
+  for (let rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+    for (let columnIndex = 0; columnIndex < columnCount; columnIndex++) {
+      const label = buildSeatLabel(rowIndex, columnIndex);
+      seats.push({
+        key: buildSeatKey(rowIndex, columnIndex),
+        row: rowIndex,
+        col: columnIndex,
+        type: columnCount === 4 && columnIndex === 2 ? "empty" : "normal",
+        label: columnCount === 4 && columnIndex === 2 ? "" : label,
+        persistedId: columnCount === 4 && columnIndex === 2 ? undefined : label,
+        status: "available",
+      });
+    }
+  }
+  return seats;
 }

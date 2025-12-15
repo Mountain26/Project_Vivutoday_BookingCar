@@ -74,6 +74,13 @@
   color: #0f172a;
 }
 
+.staticField {
+  flex: 1;
+  padding: 12px 0;
+  font-size: 14px;
+  color: #0f172a;
+}
+
 .inputField::placeholder {
   color: #94a3b8;
 }
