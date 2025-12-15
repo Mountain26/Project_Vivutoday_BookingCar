@@ -5,8 +5,12 @@ import Payment from "../pages/Payment";
 import SeatSelection from "../pages/SeatSelection";
 import Ticket from "../pages/Ticket.tsx";
 import Introduce from "../pages/Introduce.tsx";
+import BookingSuccess from "../pages/BookingSuccess";
 import Information from "../pages/Information.tsx";
 import CheckTicket from "../pages/CheckTicket.tsx";
+
+import RoutePage from "../pages/Route.tsx";
+
 import Auth from "../pages/Auth.tsx";
 import Profile from "../pages/Profile.tsx";
 import AdminPage from "../pages/AdminPage.tsx";
@@ -17,13 +21,17 @@ const router = createBrowserRouter([
     element: <Auth />,
   },
   {
-    path: "seat-selection",
-    element: <SeatSelection />,
-  },
-  {
-    path: "payment",
-    element: <Payment />,
-  },
+        path: "seat-selection",
+        element: <SeatSelection />,
+      },
+      {
+        path: "payment",
+        element: <Payment />,
+      },
+      {
+        path: "booking-success",
+        element: <BookingSuccess />,
+      },
   {
     path: "/ticket",
     element: <Ticket />,
@@ -48,6 +56,11 @@ const router = createBrowserRouter([
     path: "/check-ticket",
     element: <CheckTicket />,
   },
+  {
+    path: "/routes",
+    element: <RoutePage />,
+  },
+
   {
     path: "/login",
     element: <Auth />,

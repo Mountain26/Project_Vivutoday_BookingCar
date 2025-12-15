@@ -1,0 +1,211 @@
+.wrapper {
+  min-height: calc(100vh - 120px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  background: linear-gradient(135deg, #f3f8ff 0%, #ffffff 60%);
+}
+
+.card {
+  width: 100%;
+  max-width: 720px;
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.header h1 {
+  font-size: 28px;
+  color: #0f172a;
+}
+
+.header p {
+  color: #475569;
+  font-size: 16px;
+}
+
+.ticketCode {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  background: #1d4ed8;
+  color: #ffffff;
+  display: inline-block;
+  margin: 0 auto;
+}
+
+.section {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.section h2 {
+  font-size: 18px;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.infoRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 15px;
+  color: #0f172a;
+}
+
+.infoRow span {
+  color: #475569;
+}
+
+.infoRowDetail {
+  font-size: 14px;
+  color: #64748b;
+  padding-left: 8px;
+}
+
+.seatList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.seatList li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border-radius: 12px;
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.seatBadge {
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: #1d4ed8;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.totalBox {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 16px;
+}
+
+.totalBox strong {
+  font-size: 20px;
+  color: #0f172a;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.actions button {
+  padding: 12px 20px;
+  border-radius: 10px;
+  border: none;
+  background: #1d4ed8;
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.actions button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(29, 78, 216, 0.2);
+}
+
+.actions button:nth-child(1) {
+  background: #0f172a;
+}
+
+.missingState {
+  min-height: calc(100vh - 120px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.missingCard {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.missingCard button {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  background: #1d4ed8;
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 24px;
+  }
+
+  .ticketCode {
+    font-size: 26px;
+  }
+
+  .infoRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .actions button {
+    width: 100%;
+    text-align: center;
+  }
+}

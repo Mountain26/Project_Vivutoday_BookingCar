@@ -11,6 +11,7 @@ p {
 .form-label { display: block; font-size: 14px; color: #374151; margin-bottom: 4px; }
 .input, .select { width: 100%; padding: 8px 12px; border: 1px solid #D1D5DB; border-radius: 8px; outline: none; }
 .input:focus, .select:focus { border-color: #2563EB; box-shadow: 0 0 0 2px rgba(37,99,235,.2); }
+.input:disabled, .select:disabled { background: #F3F4F6; cursor: not-allowed; color: #6B7280; }
 
 .sm-legend { display: flex; align-items: center; gap: 16px; padding-top: 8px; }
 .legend-box { width: 24px; height: 24px; border-radius: 6px; }
@@ -24,6 +25,7 @@ p {
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
 .btn-success { background: #16A34A; color: #fff; }
 .btn-success:hover { background: #15803D; }
+.btn[disabled] { opacity: .6; cursor: not-allowed; }
 
 .muted-xs { font-size: 12px; color: #6B7280; }
 
@@ -53,3 +55,7 @@ p {
 .icon--purple { color: #7C3AED; }
 .item__label { font-size: 14px; color: #111827; }
 .item__sub { font-size: 12px; color: #6B7280; }
+
+.sm-alert { margin-bottom: 16px; padding: 12px 16px; border-radius: 10px; border: 1px solid transparent; font-size: 14px; }
+.sm-alert--error { background: #FEE2E2; border-color: #F87171; color: #B91C1C; }
+.sm-alert--success { background: #DCFCE7; border-color: #34D399; color: #047857; }
