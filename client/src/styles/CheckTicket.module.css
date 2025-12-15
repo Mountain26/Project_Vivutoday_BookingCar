@@ -11,11 +11,6 @@ header {
     z-index: 3;
 }
 
-main {
-    width: 50%;
-    margin: auto;
-}
-
 main img {
     width: 100%;
 }
@@ -23,6 +18,11 @@ main img {
 main p {
     margin: 20px 0px;
     line-height: 1.5;
+}
+
+.Reminder-text {
+    margin-bottom: 30px !important;
+    padding: 10px 20px;
 }
 
 main h3,
@@ -252,15 +252,6 @@ h5 {
 .info-column a:hover {
     color: #1295DB;
 }
-
-
-
-
-
-
-
-
-
 
 footer {
     width: 100%;
