@@ -7,11 +7,17 @@ import mascotCenter from "../assets/img/fbb546e6d246960afda6640bef5e86ebac2a73e0
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { useEffect, useState, useCallback } from "react";
+import VanNAm from "../assets/img/VanNam.png";
+import ThanhNhung from "../assets/img/ThanhNhung.png";
+import XuanQuynh from "../assets/img/XuanQuynh.png";
+import HongThinh from "../assets/img/HongThinh.png";
+import ChiTam from "../assets/img/ChiTam.png";
+import QuangGiang from "../assets/img/QuangGiang.jpg";
 import avatar1 from "../assets/img/avatar1.jpg";
 import avatar2 from "../assets/img/avatar2.jpg";
 import avatar3 from "../assets/img/avatar3.jpg";
 import avatar4 from "../assets/img/avatar4.jpg";
-import avatar5 from "../assets/img/avatar6.jpeg";
+import avatar6 from "../assets/img/avatar6.jpeg";
 type Review = {
     id: number;
     name: string;
@@ -22,11 +28,20 @@ type Review = {
     avatarUrl?: string;
 };
 const AVATAR_MAP: Record<string, string> = {
-    avatar1,
-    avatar2,
-    avatar3,
-    avatar4,
-    avatar5,
+    // Keys khớp với dữ liệu server (customerReviews.avatarKey)
+    avatar1: avatar1,
+    avatar2: avatar2,
+    avatar3: avatar3,
+    avatar4: avatar4,
+    // Server đang dùng avatar5 nhưng đường dẫn là avatar6.jpeg
+    avatar5: avatar6,
+    // Các key bổ sung nếu muốn dùng logo nhà xe làm avatar
+    VanNAm,
+    ThanhNhung,
+    XuanQuynh,
+    HongThinh,
+    ChiTam,
+    QuangGiang,
 };
 function Introduce() {
     const [activeIndex, setActiveIndex] = useState(0);
@@ -69,7 +84,8 @@ function Introduce() {
                 const data: Review[] = await res.json();
                 const withAvatars = data.map((r) => ({
                     ...r,
-                    avatarUrl: r.avatarKey ? AVATAR_MAP[r.avatarKey] : undefined,
+                    // Ưu tiên avatarUrl từ server; nếu không có thì tra theo avatarKey
+                    avatarUrl: r.avatarUrl || (r.avatarKey ? AVATAR_MAP[r.avatarKey] : undefined),
                 }));
                 setReviews(withAvatars);
                 setActiveIndex(0);
@@ -131,7 +147,7 @@ function Introduce() {
             {/* Section: Hệ thống đặt vé xe toàn quốc Vivutoday.com */}
             <section className={styles.systemSection}>
                 <div className={styles.systemContainer}>
-                    <header className={styles.systemHeader}>
+                    <div className={styles.systemHeader}>
                         <h2>
                             Hệ thống đặt vé xe toàn quốc <span className={styles.brand}>Vivutoday.com</span>
                         </h2>
@@ -140,7 +156,7 @@ function Introduce() {
                             quen thuộc. Khi bạn cần tìm một trang web đáng tin cậy để đặt vé xe, VivuToday.com sẽ là người bạn đáng tin
                             để giúp bạn di chuyển một cách an toàn và tiện lợi.
                         </p>
-                    </header>
+                    </div>
 
                     <div className={styles.systemCards}>
                         <div className={styles.systemCardBlue}>
@@ -363,7 +379,7 @@ function Introduce() {
                         </label>
                         <label>
                             <span>Email:</span>
-                            <input type="email" name="email" placeholder="Nhập ema il" />
+                            <input type="email" name="email" placeholder="Nhập email" />
                         </label>
                         <label>
                             <span>Số Điện Thoại:</span>

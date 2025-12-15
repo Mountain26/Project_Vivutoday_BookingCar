@@ -2,28 +2,33 @@ import styles from "../styles/Information.module.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { useState, useMemo, useEffect } from "react";
-import Nhaxe from "../assets/img/5531ac18db42674dbb82de5b616e6931d9598fcf (1).png";
-import Nhaxe2 from "../assets/img/b45ba0705ecc8a2fd14cb926cb61ee259ec22262.png";
-import Nhaxe3 from "../assets/img/95a432c6605d9c8d935c89e5cd4e1965abca561d.png";
-import Nhaxe4 from "../assets/img/93c1f21d885da003d5f06c883d0a6343a17197a2.png";
-import Nhaxe5 from "../assets/img/7d0cf16d1032aebc18385e95431ec03293340a7c.png";
-import Nhaxe6 from "../assets/img/5531ac18db42674dbb82de5b616e6931d9598fcf.png";
-import Nhaxe7 from "../assets/img/5a26e37db8883d9d769ca961b989885d521a57b7.png";
-type Bus = { id: string | number; name: string; address: string; imgKey: keyof typeof imgMap } & { img?: string };
+// Sử dụng các ảnh có sẵn trong thư mục assets/img để tránh lỗi import
+import ThanhNhung from "../assets/img/ThanhNhung.png";
+import VanNam from "../assets/img/VanNam.png";
+import XuanQuynh from "../assets/img/XuanQuynh.png";
+import HongThinh from "../assets/img/HongThinh.png";
+import ChiTam from "../assets/img/ChiTam.png";
+import QuangGiang from "../assets/img/QuangGiang.jpg";
+import Logo from "../assets/img/logoxin.png";
+import BinhHa from "../assets/img/BinhHa.jpg";
+import KhangPhat from "../assets/img/KhangPhat.jpg";
+type Company = { id: string | number; name: string; address: string; imgKey?: keyof typeof imgMap; phone?: string; description?: string; email?: string; licenseNumber?: string; licenseExpiry?: string; status?: string; } & { img?: string };
 const imgMap = {
-    Nhaxe,
-    Nhaxe2,
-    Nhaxe3,
-    Nhaxe4,
-    Nhaxe5,
-    Nhaxe6,
-    Nhaxe7,
+    ThanhNhung,
+    VanNam,
+    XuanQuynh,
+    HongThinh,
+    ChiTam,
+    QuangGiang,
+    Logo,
+    BinhHa,
+    KhangPhat,
 };
 
 function Information() {
     const pageSize = 8;
     const [page, setPage] = useState(1);
-    const [buses, setBuses] = useState<Bus[]>([]);
+    const [companies, setCompanies] = useState<Company[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
@@ -32,11 +37,16 @@ function Information() {
             setLoading(true);
             try {
                 const apiUrl = (import.meta as unknown as { env?: { VITE_API_URL?: string } }).env?.VITE_API_URL || "http://localhost:8080";
-                const res = await fetch(`${apiUrl}/buses`);
+                const res = await fetch(`${apiUrl}/companies`);
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                const data: Omit<Bus, "img">[] = await res.json();
-                const withImg = data.map((b) => ({ ...b, img: imgMap[b.imgKey] }));
-                setBuses(withImg);
+                const data: Omit<Company, "img">[] = await res.json();
+                const fallbackList = ["ThanhNhung", "VanNam", "XuanQuynh", "HongThinh", "ChiTam", "QuangGiang", "BinhHa", "KhangPhat"] as const;
+                const withImg = data.map((c, idx) => {
+                    const img = c.imgKey ? imgMap[c.imgKey] : undefined;
+                    const fallbackKey = fallbackList[idx % fallbackList.length];
+                    return { ...c, img: img || imgMap[fallbackKey] || imgMap.Logo };
+                });
+                setCompanies(withImg);
                 setError(null);
             } catch (e) {
                 console.error("Failed to load buses", e);
@@ -48,11 +58,11 @@ function Information() {
         load();
     }, []);
 
-    const totalPages = Math.ceil(buses.length / pageSize);
+    const totalPages = Math.ceil(companies.length / pageSize);
     const pageData = useMemo(() => {
         const start = (page - 1) * pageSize;
-        return buses.slice(start, start + pageSize);
-    }, [page, buses]);
+        return companies.slice(start, start + pageSize);
+    }, [page, companies]);
 
     const goToPage = (p: number) => {
         if (p < 1 || p > totalPages) return;
@@ -76,24 +86,41 @@ function Information() {
                         {error} — chạy `json-server` ở thư mục server.
                     </p>
                 )}
-                {!loading && !error && buses.length === 0 && (
+                {!loading && !error && companies.length === 0 && (
                     <p style={{ textAlign: "center", marginTop: 24 }}>Không có nhà xe để hiển thị.</p>
                 )}
 
                 <div className={styles.grid}>
-                    {pageData.map((bus) => (
-                        <article key={bus.id} className={styles.card}>
+                    {pageData.map((company) => (
+                        <article key={company.id} className={styles.card}>
                             <div className={styles.cardImageWrap}>
-                                <img className={styles.cardImage} src={bus.img} alt={bus.name} />
+                                <img className={styles.cardImage} src={company.img} alt={company.name} />
                             </div>
                             <div className={styles.cardBody}>
-                                <h3 className={styles.cardTitle}>{bus.name}</h3>
+                                <h3 className={styles.cardTitle}>{company.name}</h3>
                                 <p className={styles.cardAddress}>
                                     <span className={styles.addressIcon}>📍</span>
-                                    {bus.address}
+                                    {company.address}
                                 </p>
+                                {company.phone && (
+                                    <p className={styles.cardAddress}>
+                                        <span className={styles.addressIcon}>📞</span>
+                                        {company.phone}
+                                    </p>
+                                )}
+                                {company.description && (
+                                    <p className={styles.cardAddress}>
+                                        <span className={styles.addressIcon}>ℹ️</span>
+                                        {company.description}
+                                    </p>
+                                )}
+                                {company.email && (
+                                    <p className={styles.cardAddress}>
+                                        <span className={styles.addressIcon}>✉️</span>
+                                        {company.email}
+                                    </p>
+                                )}
                             </div>
-                            <div className={styles.cardFooter}></div>
                         </article>
                     ))}
                 </div>

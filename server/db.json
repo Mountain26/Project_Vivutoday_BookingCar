@@ -1,108 +1,5 @@
 {
-  "buses": [
-    {
-      "id": "1",
-      "name": "Nhà xe Thanh Nhung",
-      "address": "Trụ sở chính: 446 XươngGiang, P. Ngô Quyền, Tp. Bắc Giang, tỉnh Bắc Giang",
-      "imgKey": "Nhaxe"
-    },
-    {
-      "id": "2",
-      "name": "Nhà xe Xuân Quỳnh",
-      "address": "Trụ sở chính: 38 Bùi Thị Xuân, P. Lê Thanh Nghị, Hải Phòng",
-      "imgKey": "Nhaxe2"
-    },
-    {
-      "id": "3",
-      "name": "Nhà xe Quang Giang (Quang Tuyến)",
-      "address": "Trụ sở chính: 101 Nguyễn Trãi, P. Nguyễn Trãi, Tp. Hà Giang, Hà Giang",
-      "imgKey": "Nhaxe3"
-    },
-    {
-      "id": "4",
-      "name": "Nhà xe Văn Năm",
-      "address": "Trụ sở chính: X. Phượng Vĩ, H. Cẩm Khê, Phú Thọ",
-      "imgKey": "Nhaxe4"
-    },
-    {
-      "id": "5",
-      "name": "Nhà xe Chí Tâm",
-      "address": "Trụ sở chính: Thôn Tân Lập 4, X. Pong Drang, H. Krông Búk, Đắk Lắk",
-      "imgKey": "Nhaxe5"
-    },
-    {
-      "id": "6",
-      "name": "Nhà xe Hồng Thịnh",
-      "address": "Trụ sở chính: 62 Phạm Văn Động, Tổ 1, P. Hưng Thành, Tuyên Quang",
-      "imgKey": "Nhaxe6"
-    },
-    {
-      "id": "7",
-      "name": "Nhà xe Bình Hà",
-      "address": "Trụ sở chính: Quốc Lộ 21B, X. Hải Quang, H. Hải Hậu, Nam Định",
-      "imgKey": "Nhaxe7"
-    },
-    {
-      "id": "8",
-      "name": "Nhà xe Khang Phát",
-      "address": "Trụ sở chính: 238 Nguyễn Tất Thành, TT Krông Kmar, H. Krông Bông, Đắk Lắk",
-      "imgKey": "Nhaxe2"
-    },
-    {
-      "id": "9",
-      "name": "Nhà xe Phú Quý",
-      "address": "Trụ sở chính: 12 Lý Thường Kiệt, Q.10, TP.HCM",
-      "imgKey": "Nhaxe3"
-    },
-    {
-      "id": "10",
-      "name": "Nhà xe Hải Đăng",
-      "address": "Trụ sở chính: 45 Trần Phú, Nha Trang, Khánh Hòa",
-      "imgKey": "Nhaxe4"
-    },
-    {
-      "id": "11",
-      "name": "Nhà xe Minh Phát",
-      "address": "Trụ sở chính: 8 Nguyễn Huệ, Q.1, TP.HCM",
-      "imgKey": "Nhaxe5"
-    },
-    {
-      "id": "12",
-      "name": "Nhà xe Sơn Tùng",
-      "address": "Trụ sở chính: 210 Lê Duẩn, Đà Nẵng",
-      "imgKey": "Nhaxe6"
-    },
-    {
-      "id": "13",
-      "name": "Nhà xe Gia Hưng",
-      "address": "Trụ sở chính: 33 Phan Chu Trinh, Buôn Ma Thuột",
-      "imgKey": "Nhaxe7"
-    },
-    {
-      "id": "14",
-      "name": "Nhà xe Bắc Nam",
-      "address": "Trụ sở chính: 99 Hoàng Diệu, Hà Nội",
-      "imgKey": "Nhaxe"
-    },
-    {
-      "id": "15",
-      "name": "Nhà xe Thiên Ân",
-      "address": "Trụ sở chính: 77 Hai Bà Trưng, Vinh, Nghệ An",
-      "imgKey": "Nhaxe2"
-    },
-    {
-      "id": "16",
-      "name": "Nhà xe An Khang",
-      "address": "Trụ sở chính: 18 Phạm Văn Đồng, Quy Nhơn, Bình Định",
-      "imgKey": "Nhaxe3"
-    },
-    {
-      "id": "17",
-      "name": "Nhà xe Phương Đông",
-      "address": "Trụ sở chính: 150 Nguyễn Văn Cừ, Q.5, TP.HCM",
-      "imgKey": "Nhaxe4"
-    }
-  ],
+  "buses": [],
   "customerReviews": [
     {
       "id": "1",
@@ -149,34 +46,19 @@
   ],
   "contacts": [
     {
-      "id": "bce9",
+      "id": 1,
       "fullName": "Đức Anh",
-      "email": "ducanhashd@gmail.com",
-      "phone": "0393189244",
-      "subject": "HEllo",
-      "createdAt": "2025-12-12T01:14:22.765Z"
-    },
-    {
-      "id": "1c92",
-      "fullName": "ádasdasd",
-      "email": "admin@example.com",
+      "email": "ducanhcualo2402@gmail.com",
       "phone": "0393189244",
       "subject": "Em yêu nhà xe",
-      "createdAt": "2025-12-12T02:02:01.837Z"
-    },
-    {
-      "id": "7c8c",
-      "fullName": "",
-      "email": "",
-      "phone": "",
-      "subject": "",
-      "createdAt": "2025-12-12T02:06:17.302Z"
+      "createdAt": "2025-12-15T00:11:52.225Z"
     }
   ],
   "users": [
     {
-      "id": 1,
+      "id": "1",
       "first_name": "Admin",
+      "description": "Hãng xe chất lượng cao, phục vụ tuyến Hà Nội – Quy Nhơn với đội ngũ lái xe chuyên nghiệp, đúng giờ và an toàn.",
       "last_name": "System",
       "email": "admin@example.com",
       "password": "admin",
@@ -188,6 +70,7 @@
     {
       "id": "5bb0",
       "first_name": "Đỗ Hoàng",
+      "description": "Nhà xe uy tín tại Hải Phòng, nổi bật với dòng xe limousine hiện đại, hỗ trợ khách hàng tận tâm.",
       "last_name": "Anh",
       "email": "dohoanganh.russia@gmail.com",
       "password": "123456",
@@ -199,6 +82,7 @@
     {
       "id": "b187",
       "first_name": "Nguyễn Đình",
+      "description": "Kinh nghiệm lâu năm, lịch chạy dày đặc, phù hợp nhu cầu di chuyển liên tỉnh nhanh chóng.",
       "last_name": "Sơn",
       "email": "Son@gmail.com",
       "password": "12",
@@ -210,21 +94,21 @@
   ],
   "roles": [
     {
-      "id": 1,
+      "id": "1",
       "role_name": "customer"
     },
     {
-      "id": 2,
+      "id": "2",
       "role_name": "admin"
     },
     {
-      "id": 3,
+      "id": "3",
       "role_name": "bus_company"
     }
   ],
   "user_role": [
     {
-      "id": 1,
+      "id": "1",
       "user_id": 1,
       "role_id": 2
     },
@@ -348,10 +232,12 @@
   "companies": [
     {
       "id": "1",
-      "name": "Phương Huy",
+      "name": "Thanh Nhung",
+      "description": "Nhà xe uy tín với đội ngũ lái xe thân thiện, đúng giờ; phục vụ tuyến nội thành và liên tỉnh với chất lượng ổn định.",
       "email": "info@phuonghuy.vn",
       "phone": "0900 000 001",
       "address": "Hà Nội",
+      "imgKey": "ThanhNhung",
       "licenseNumber": "GPKD-001234",
       "licenseExpiry": "2026-12-31",
       "status": "active"
@@ -359,9 +245,11 @@
     {
       "id": "2",
       "name": "Hoàng Anh",
+      "description": "Chuyên tuyến Hà Nội – Hải Phòng, xe limousine hiện đại, hỗ trợ khách hàng tận tâm và cam kết xuất bến đúng giờ.",
       "email": "contact@hoanganh.vn",
       "phone": "0900 000 002",
       "address": "Hải Phòng",
+      "imgKey": "VanNam",
       "licenseNumber": "GPKD-001235",
       "licenseExpiry": "2026-11-30",
       "status": "active"
@@ -369,9 +257,11 @@
     {
       "id": "3",
       "name": "Anh Huy",
+      "description": "Kinh nghiệm lâu năm, lịch chạy dày đặc; phù hợp nhu cầu di chuyển liên tỉnh nhanh chóng và an toàn.",
       "email": "support@anhhuy.vn",
       "phone": "0900 000 003",
       "address": "Hải Phòng",
+      "imgKey": "XuanQuynh",
       "licenseNumber": "GPKD-001236",
       "licenseExpiry": "2025-10-15",
       "status": "active"
@@ -379,9 +269,11 @@
     {
       "id": "4",
       "name": "Cát Bà Express",
+      "description": "Kết nối du lịch Cát Bà – Hải Phòng, đội xe chất lượng cao; chú trọng trải nghiệm và an toàn cho hành khách.",
       "email": "info@catbaexpress.vn",
       "phone": "0900 000 004",
       "address": "Hải Phòng",
+      "imgKey": "QuangGiang",
       "licenseNumber": "GPKD-001237",
       "licenseExpiry": "2025-09-01",
       "status": "inactive"
@@ -389,9 +281,11 @@
     {
       "id": "5",
       "name": "Bằng Phấn",
+      "description": "Dịch vụ đa dạng từ ghế ngồi đến giường nằm; giá vé hợp lý, phù hợp nhu cầu di chuyển đường dài.",
       "email": "info@bangphan.vn",
       "phone": "0900 000 005",
       "address": "Hà Nội",
+      "imgKey": "HongThinh",
       "licenseNumber": "GPKD-001238",
       "licenseExpiry": "2025-08-20",
       "status": "active"
@@ -399,9 +293,11 @@
     {
       "id": "6",
       "name": "Hoàng Long",
+      "description": "Thương hiệu lớn tại miền Bắc, nhiều loại xe và lịch chạy; cam kết chất lượng dịch vụ ổn định.",
       "email": "info@hoanglong.vn",
       "phone": "0900 000 006",
       "address": "Hà Nội",
+      "imgKey": "ChiTam",
       "licenseNumber": "GPKD-001239",
       "licenseExpiry": "2026-01-31",
       "status": "active"

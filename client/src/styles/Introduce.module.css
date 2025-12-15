@@ -27,13 +27,13 @@
 
 h1 {
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 72px;
-    line-height: 1.04;
+    font-size: 84px;
+    line-height: 1.02;
     /* tighter lines so phrases sit closer */
     margin: 6px 0 18px;
     /* reduce overall vertical spacing */
-    font-weight: 700;
-    /* slightly lighter than 800 */
+    font-weight: 800;
+    letter-spacing: 0.5px;
 }
 
 /* Keep each phrase on a single line */
@@ -46,10 +46,12 @@ h1 {
 
 .orange {
     color: #ff9900;
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.04), 0 6px 18px rgba(246, 168, 10, 0.25);
 }
 
 .blue {
     color: #1295DB;
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.04), 0 6px 18px rgba(18, 149, 219, 0.25);
 }
 
 .follow {
@@ -69,6 +71,22 @@ h1 {
 
 .brands img {
     height: 36px;
+    transition: transform 160ms ease;
+}
+
+.brands img:hover {
+    transform: scale(1.06);
+}
+
+/* Hover effect specifically for bus company/brand images */
+.brandLogo {
+    height: 36px;
+    transition: transform 160ms ease, filter 160ms ease;
+}
+
+.brandLogo:hover {
+    transform: scale(1.08);
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
 }
 
 .image {
@@ -78,7 +96,7 @@ h1 {
 
 @media (max-width: 992px) {
     h1 {
-        font-size: 56px;
+        font-size: 64px;
     }
 
     .container {
@@ -100,7 +118,7 @@ h1 {
     }
 
     h1 {
-        font-size: 42px;
+        font-size: 48px;
     }
 
     .brands img {

@@ -71,6 +71,12 @@
     display: block;
     padding: 0;
     margin: 0;
+    transition: transform 160ms ease, filter 160ms ease;
+}
+
+.cardImageWrap:hover .cardImage {
+    transform: scale(1.06);
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.12));
 }
 
 .ribbon {
@@ -125,7 +131,6 @@
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    border-top: 1px solid var(--border);
     margin-top: auto;
 }
 
