@@ -1,9 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Swal from "sweetalert2";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import "../styles/profile.css";
-import logo from "../assets/img/logoxin.png";
 
 const API_URL = "http://localhost:8080";
 
@@ -17,6 +16,7 @@ type User = {
   status: string;
   created_at: string;
   updated_at: string;
+  avatar?: string;
 };
 
 function showError(message: string) {
@@ -78,6 +78,13 @@ function Profile() {
     status: "",
   });
 
+  // Avatar states
+  const [avatarUrl, setAvatarUrl] = useState<string>("");
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const previousObjectUrlRef = useRef<string | null>(null);
+
   const [passwordForm, setPasswordForm] = useState({
     oldPassword: "",
     newPassword: "",
@@ -136,6 +143,10 @@ function Profile() {
         const data = (await res.json()) as User;
 
         setUserData(data);
+        // set avatar if có
+        if (data.avatar) {
+          setAvatarUrl(data.avatar);
+        }
         setInfoForm({
           first_name: data.first_name || "",
           last_name: data.last_name || "",
@@ -164,6 +175,156 @@ function Profile() {
       ...prev,
       [name]: value,
     }));
+  }
+
+  function handleFileChange(e: any) {
+    const f = e.target.files && e.target.files[0];
+    if (f) {
+      // revoke previous object URL if any
+      if (previousObjectUrlRef.current) {
+        try {
+          URL.revokeObjectURL(previousObjectUrlRef.current);
+        } catch {}
+        previousObjectUrlRef.current = null;
+      }
+
+      setSelectedFile(f);
+      // preview locally
+      const url = URL.createObjectURL(f);
+      previousObjectUrlRef.current = url;
+      setAvatarUrl(url);
+    }
+  }
+
+  async function uploadToCloudinary(file: File) {
+    setIsUploading(true);
+    try {
+      const form = new FormData();
+      form.append("file", file);
+      form.append(
+        "upload_preset",
+        import.meta.env.VITE_CLOUD_UPLOAD_PRESET || ""
+      );
+
+      const cloudUrl = import.meta.env.VITE_CLOUD_API || "";
+      const res = await fetch(cloudUrl, {
+        method: "POST",
+        body: form,
+      });
+
+      if (!res.ok) {
+        throw new Error("Upload thất bại");
+      }
+
+      const json = await res.json();
+      return json.secure_url as string;
+    } finally {
+      setIsUploading(false);
+    }
+  }
+
+  async function handleSaveAvatar() {
+    if (!userData) return;
+
+    try {
+      let finalUrl = avatarUrl;
+
+      if (selectedFile) {
+        const uploaded = await uploadToCloudinary(selectedFile);
+        if (!uploaded) {
+          showError("Không upload được ảnh lên server");
+          return;
+        }
+        finalUrl = uploaded;
+      }
+
+      const bodyToSend: User = {
+        ...userData,
+        avatar: finalUrl,
+        updated_at: getTodayString(),
+      };
+
+      const res = await fetch(`${API_URL}/users/${userData.id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(bodyToSend),
+      });
+
+      if (!res.ok) {
+        showError("Lưu ảnh đại diện thất bại");
+        return;
+      }
+
+      setUserData(bodyToSend);
+      // if we used a local object URL for preview, revoke it now
+      if (previousObjectUrlRef.current) {
+        try {
+          URL.revokeObjectURL(previousObjectUrlRef.current);
+        } catch {}
+        previousObjectUrlRef.current = null;
+      }
+      setSelectedFile(null);
+
+      const raw = localStorage.getItem("currentUser");
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          const updated = { ...parsed, avatar: finalUrl };
+          localStorage.setItem("currentUser", JSON.stringify(updated));
+        } catch {}
+      }
+
+      showSuccess("Ảnh đại diện đã được cập nhật");
+    } catch (error) {
+      console.error("Lỗi avatar", error);
+      showError("Có lỗi xảy ra khi cập nhật ảnh đại diện");
+    }
+  }
+
+  async function handleRemoveAvatar() {
+    if (!userData) return;
+    try {
+      const bodyToSend: User = {
+        ...userData,
+        avatar: "",
+        updated_at: getTodayString(),
+      };
+
+      const res = await fetch(`${API_URL}/users/${userData.id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(bodyToSend),
+      });
+
+      if (!res.ok) {
+        showError("Xóa ảnh thất bại");
+        return;
+      }
+
+      setUserData(bodyToSend);
+      setAvatarUrl("");
+      if (previousObjectUrlRef.current) {
+        try {
+          URL.revokeObjectURL(previousObjectUrlRef.current);
+        } catch {}
+        previousObjectUrlRef.current = null;
+      }
+      setSelectedFile(null);
+
+      const raw = localStorage.getItem("currentUser");
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          const updated = { ...parsed, avatar: "" };
+          localStorage.setItem("currentUser", JSON.stringify(updated));
+        } catch {}
+      }
+
+      showSuccess("Ảnh đại diện đã được xóa");
+    } catch (error) {
+      console.error("Lỗi xóa avatar", error);
+      showError("Có lỗi xảy ra khi xóa ảnh đại diện");
+    }
   }
 
   function handlePasswordChange(e: any) {
@@ -334,6 +495,60 @@ function Profile() {
       <Header />
       <main className="profile-page">
         <div className="profile-card">
+          {/* ẢNH ĐẠI DIỆN */}
+          <section>
+            <h3 className="profile-section-title">Ảnh đại diện</h3>
+            <div className="avatar-section">
+              <div className="avatar-preview">
+                <img
+                  src={
+                    avatarUrl && avatarUrl !== ""
+                      ? avatarUrl
+                      : "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><rect width='120' height='120' fill='%23f3f4f6' rx='8'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23737482' font-size='14'>No avatar</text></svg>"
+                  }
+                  alt="Ảnh đại diện"
+                  style={{
+                    width: 120,
+                    height: 120,
+                    borderRadius: 8,
+                    objectFit: "cover",
+                    cursor: "pointer",
+                  }}
+                  onClick={() =>
+                    fileInputRef.current && fileInputRef.current.click()
+                  }
+                />
+              </div>
+
+              <div className="avatar-controls">
+                <input
+                  ref={(el) => (fileInputRef.current = el)}
+                  type="file"
+                  accept="image/*"
+                  onChange={handleFileChange}
+                  style={{ display: "none" }}
+                />
+                <div style={{ marginTop: 8 }}>
+                  <button
+                    type="button"
+                    className="profile-button-primary"
+                    onClick={handleSaveAvatar}
+                    disabled={isUploading}
+                  >
+                    {isUploading ? "Đang upload..." : "Lưu ảnh"}
+                  </button>
+                  <button
+                    type="button"
+                    className="profile-button-secondary"
+                    onClick={handleRemoveAvatar}
+                    style={{ marginLeft: 8 }}
+                  >
+                    Xóa ảnh
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
           {/* CẬP NHẬT THÔNG TIN */}
           <section>
             <h2 className="profile-header">Hồ sơ cá nhân</h2>
@@ -469,7 +684,6 @@ function Profile() {
               <button type="submit" className="profile-button-secondary">
                 Đổi mật khẩu
               </button>
-              <img src={logo} alt="VivuToday" className="auth-logo" />
             </form>
           </section>
         </div>

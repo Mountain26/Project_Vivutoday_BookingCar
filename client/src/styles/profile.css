@@ -103,6 +103,30 @@
   max-width: 100%;
 }
 
+.avatar-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.avatar-preview img {
+  display: block;
+  border-radius: 8px;
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border: 1px solid #e5e7eb;
+}
+
+.avatar-preview img {
+  cursor: pointer;
+}
+
+.avatar-controls input[type="file"] {
+  display: block;
+}
+
 @media (max-width: 768px) {
   .profile-card {
     grid-template-columns: 1fr;
