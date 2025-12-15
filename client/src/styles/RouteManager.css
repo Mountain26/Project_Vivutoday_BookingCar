@@ -1,0 +1,66 @@
+/* Styles scoped to Route Manager page */
+.route-manager { padding: 24px; display: grid; gap: 24px; }
+
+.route-manager__actions { display: flex; flex-direction: column; gap: 16px; justify-content: space-between; }
+@media (min-width: 640px) { .route-manager__actions { flex-direction: row; align-items: center; } }
+
+.rm-search { position: relative; flex: 1; max-width: 480px; }
+.rm-search__icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: #9CA3AF; }
+.rm-search__input { width: 100%; padding: 8px 16px 8px 40px; border: 1px solid #D1D5DB; border-radius: 8px; outline: none; }
+.rm-search__input:focus { border-color: #2563EB; box-shadow: 0 0 0 2px rgba(37,99,235,.2); }
+
+.route-manager__grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 24px; }
+@media (min-width: 768px) { .route-manager__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .route-manager__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.route-card { background: #fff; border: 1px solid #E5E7EB; border-radius: 12px; padding: 24px; transition: box-shadow .2s ease; }
+.route-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+.route-card__header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; gap: 12px; }
+.route-card__icon { width: 48px; height: 48px; border-radius: 10px; background: #DBEAFE; color: #2563EB; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.route-card__titlewrap { min-width: 0; flex: 1; }
+.route-card__title { color: #111827; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.status { display: inline-block; margin-top: 4px; padding: 4px 8px; border-radius: 999px; font-size: 12px; }
+.status--green { background: #D1FAE5; color: #047857; }
+.status--gray { background: #E5E7EB; color: #374151; }
+
+.route-card__stations { display: grid; gap: 12px; margin-bottom: 16px; }
+.route-card__station { display: flex; align-items: flex-start; gap: 8px; }
+.station__icon { width: 16px; height: 16px; margin-top: 2px; }
+.station__icon--from { color: #059669; }
+.station__icon--to { color: #DC2626; }
+.muted-xs { font-size: 12px; color: #6B7280; }
+.text-sm { font-size: 14px; color: #111827; }
+
+.route-card__meta { border-top: 1px solid #E5E7EB; padding-top: 16px; margin-bottom: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.route-card__price { grid-column: 1 / -1; }
+.text-primary { color: #2563EB; }
+
+.route-card__controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+.btn-primary { background: #2563EB; color: #fff; }
+.btn-primary:hover { background: #1D4ED8; }
+.btn-secondary { background: #fff; color: #111827; border-color: #D1D5DB; }
+.btn-secondary:hover { background: #F9FAFB; }
+.btn-outline-primary { background: #fff; color: #2563EB; border-color: #2563EB; }
+.btn-outline-primary:hover { background: #EFF6FF; }
+.btn-outline-danger { background: #fff; color: #DC2626; border-color: #DC2626; }
+.btn-outline-danger:hover { background: #FEF2F2; }
+
+/* Scoped button classes to avoid global overrides */
+.rm-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+.rm-btn-primary { background: #2563EB; color: #fff; }
+.rm-btn-primary:hover { background: #1D4ED8; }
+.rm-btn-outline-primary { background: #fff; color: #2563EB; border: none; }
+.rm-btn-outline-primary:hover { background: #EFF6FF; }
+.rm-btn-outline-danger { background: #fff; color: #DC2626; border: none; }
+.rm-btn-outline-danger:hover { background: #FEF2F2; }
+
+.modal { position: fixed; inset: 0; background: rgba(17,24,39,.3); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; overflow-y: auto; }
+.modal__dialog { background: #fff; border-radius: 12px; max-width: 720px; width: 100%; padding: 24px; margin: 32px 0; }
+.form-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 640px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
+.form-label { display: block; font-size: 14px; color: #374151; margin-bottom: 4px; }
+.input, .select { width: 100%; padding: 8px 12px; border: 1px solid #D1D5DB; border-radius: 8px; outline: none; }
+.input:focus, .select:focus { border-color: #2563EB; box-shadow: 0 0 0 2px rgba(37,99,235,.2); }
+.modal__actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }

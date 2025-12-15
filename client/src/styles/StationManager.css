@@ -1,0 +1,62 @@
+/* Styles scoped to Station Manager page */
+.station-manager { padding: 24px; display: grid; gap: 24px; }
+
+.station-manager__actions { display: flex; flex-direction: column; gap: 16px; justify-content: space-between; }
+@media (min-width: 640px) { .station-manager__actions { flex-direction: row; align-items: center; } }
+
+.sm-search { position: relative; flex: 1; max-width: 480px; }
+.sm-search__icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: #9CA3AF; }
+.sm-search__input { width: 100%; padding: 8px 16px 8px 40px; border: 1px solid #D1D5DB; border-radius: 8px; outline: none; }
+.sm-search__input:focus { border-color: #2563EB; box-shadow: 0 0 0 2px rgba(37,99,235,.2); }
+
+.sm-table { background: #fff; border: 1px solid #E5E7EB; border-radius: 12px; overflow: hidden; }
+.sm-table__wrap { overflow-x: auto; }
+.sm-table__table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.sm-table__head { background: #F9FAFB; border-bottom: 1px solid #E5E7EB; }
+.sm-th { padding: 12px 24px; text-align: left; font-size: 12px; color: #6B7280; letter-spacing: .08em; text-transform: uppercase; }
+.sm-tbody { border-top: 1px solid #E5E7EB; }
+.sm-tr { transition: background-color .15s ease; }
+.sm-tr:hover { background: #F9FAFB; }
+.sm-td { padding: 12px 24px; color: #374151; vertical-align: middle; }
+.sm-cell-name { display: flex; align-items: center; gap: 12px; }
+.sm-cell-icon { width: 40px; height: 40px; border-radius: 10px; background: #DBEAFE; color: #2563EB; display: flex; align-items: center; justify-content: center; }
+.sm-cell-title { color: #111827; }
+
+.chip { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; }
+.chip--green { background: #D1FAE5; color: #047857; }
+.chip--gray { background: #E5E7EB; color: #374151; }
+
+.sm-actions { display: flex; align-items: center; gap: 8px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+.btn-primary { background: #2563EB; color: #fff; }
+.btn-primary:hover { background: #1D4ED8; }
+.btn-secondary { background: #fff; color: #111827; border-color: #D1D5DB; }
+.btn-secondary:hover { background: #F9FAFB; }
+.btn-outline-primary { background: #fff; color: #2563EB; border: none; }
+.btn-outline-primary:hover { background: #EFF6FF; }
+.btn-outline-danger { background: #fff; color: #DC2626; border: none; }
+.btn-outline-danger:hover { background: #FEF2F2; }
+/* Ensure outline buttons in StationManager never show borders */
+.station-manager .btn-outline-primary,
+.station-manager .btn-outline-danger { border: none !important; }
+
+/* Scoped button classes to avoid global overrides */
+.sm-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+.sm-btn-primary { background: #2563EB; color: #fff; }
+.sm-btn-primary:hover { background: #1D4ED8; }
+
+.sm-table__footer { padding: 16px 24px; border-top: 1px solid #E5E7EB; display: flex; align-items: center; justify-content: space-between; }
+.sm-table__summary { font-size: 14px; color: #6B7280; }
+.sm-pagination { display: flex; align-items: center; gap: 8px; }
+
+.modal { position: fixed; inset: 0; background: rgba(17,24,39,.3); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+.modal__dialog { background: #fff; border-radius: 12px; max-width: 560px; width: 100%; padding: 24px; max-height: 80vh; overflow-y: auto; }
+.sm-modal { max-height: 80vh; overflow-y: auto; }
+.sm-modal::-webkit-scrollbar { width: 8px; }
+.sm-modal::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 8px; }
+.sm-modal::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 8px; }
+.sm-modal::-webkit-scrollbar-thumb:hover { background: #64748b; }
+.form-label { display: block; font-size: 14px; color: #374151; margin-bottom: 4px; }
+.input, .select { width: 100%; padding: 8px 12px; border: 1px solid #D1D5DB; border-radius: 8px; outline: none; }
+.input:focus, .select:focus { border-color: #2563EB; box-shadow: 0 0 0 2px rgba(37,99,235,.2); }
+.modal__actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
