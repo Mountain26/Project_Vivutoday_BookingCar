@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import styles from "../styles/Ticket.module.css";
 import Header from "../components/Header";
@@ -6,6 +7,7 @@ import Footer from "../components/Footer";
 import banner from "../assets/img/vivu-phone-banner.png.png";
 
 function Ticket() {
+  const navigate = useNavigate();
   const [from, setFrom] = useState<string>("");
   const [to, setTo] = useState<string>("");
   const [date, setDate] = useState<string>("");
@@ -96,6 +98,7 @@ function Ticket() {
     }
   };
 
+  // eslint-disable-next-line react-hooks/preserve-manual-memoization
   const trips = useMemo(() => {
     const toMinutes = (hhmm: string) => {
       const [h, m] = hhmm.split(":").map(Number);
@@ -192,21 +195,7 @@ function Ticket() {
     }));
     const start = (page - 1) * pageSize;
     return mapped.slice(start, start + pageSize);
-  }, [
-    allTickets,
-    from,
-    to,
-    date,
-    sortTime,
-    sortPrice,
-    brandFilter,
-    vipOnly,
-    timeRange,
-    priceRange,
-    selectedBrands,
-    page,
-    pageSize,
-  ]);
+  }, [allTickets, from, to, date, vipOnly, brandFilter, selectedBrands, sortPrice, sortTime, page, companies, vehicles, routes, schedules, stations, timeRange, priceRange]);
 
   const totalItems = useMemo(() => {
     const toMinutes = (hhmm?: string) => {
@@ -668,7 +657,14 @@ function Ticket() {
                       {trip.seatsLeft} Còn trống
                     </div>
                   </div>
-                  <button className={styles.bookButton}>
+                  <button
+                    className={styles.bookButton}
+                    onClick={() =>
+                      navigate("/seat-selection", {
+                        state: { scheduleId: String(trip.scheduleId ?? "") },
+                      })
+                    }
+                  >
                     <i className="fa-solid fa-bus-simple"></i>
                     Chọn xe
                   </button>

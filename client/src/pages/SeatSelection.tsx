@@ -1,5 +1,5 @@
 import { type FormEvent, useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import styles from "../styles/SeatSelection.module.css";
 import { Phone, User, Mail, MapPin } from "lucide-react";
 
@@ -25,18 +25,35 @@ type StationOption = {
 
 type SchedulePayload = {
   id: string;
-  tripId: string;
-  busId: string;
-  routeLabel: string;
-  departureLabel: string;
+  tripId?: string;
+  busId?: string;
+  routeId?: string | number;
+  routeLabel?: string;
+  departureLabel?: string;
   arrivalLabel?: string;
-  busPlate: string;
-  seatPrices: Record<SeatType, number>;
-  pickUpStations: StationOption[];
-  dropOffStations: StationOption[];
+  busPlate?: string;
+  seatPrices?: Record<SeatType, number>;
+  pickUpStations?: StationOption[];
+  dropOffStations?: StationOption[];
   defaultPickUpStationId?: string;
   defaultDropOffStationId?: string;
-  seatMapId: string;
+  seatMapId?: string;
+  standardPrice?: number;
+  vipPrice?: number;
+};
+
+type RoutePayload = {
+  id: string;
+  fromStationId?: string | number;
+  toStationId?: string | number;
+  name?: string;
+};
+
+type StationPayload = {
+  id: string;
+  stations_name?: string;
+  address?: string;
+  location?: string;
 };
 
 type SeatMapPayload = {
@@ -46,11 +63,12 @@ type SeatMapPayload = {
   seatCatalog: Seat[];
 };
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8080";
-const SCHEDULE_ID = "schedule-hanoi-danang-20251212";
+const API_BASE_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8080";
+const DEFAULT_SCHEDULE_ID = "1";
 
 const SeatSelection = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [scheduleData, setScheduleData] = useState<SchedulePayload | null>(null);
   const [seatMapData, setSeatMapData] = useState<SeatMapPayload | null>(null);
   const [loading, setLoading] = useState(true);
@@ -61,6 +79,8 @@ const SeatSelection = () => {
   const [email, setEmail] = useState("");
   const [pickUpStation, setPickUpStation] = useState("");
   const [dropOffStation, setDropOffStation] = useState("");
+  const [pickUpOptions, setPickUpOptions] = useState<StationOption[]>([]);
+  const [dropOffOptions, setDropOffOptions] = useState<StationOption[]>([]);
   const [touchedFields, setTouchedFields] = useState<{
     phone: boolean;
     fullName: boolean;
@@ -72,13 +92,29 @@ const SeatSelection = () => {
   });
   const [formError, setFormError] = useState("");
 
+  const scheduleId = useMemo(() => {
+    const stateData = (location.state as { scheduleId?: string } | null) ?? null;
+    const stateId = stateData?.scheduleId;
+    const queryId = new URLSearchParams(location.search).get("scheduleId");
+    return stateId ?? queryId ?? DEFAULT_SCHEDULE_ID;
+  }, [location.search, location.state]);
+
   useEffect(() => {
     const fetchSchedule = async () => {
       try {
         setLoading(true);
+
+        if (!scheduleId) {
+          setFetchError("Không xác định được lịch trình. Vui lòng thử lại sau.");
+          return;
+        }
+
+        setPickUpOptions([]);
+        setDropOffOptions([]);
+
         const [scheduleResponse, seatMapResponse] = await Promise.all([
-          fetch(`${API_BASE_URL}/schedules/${SCHEDULE_ID}`),
-          fetch(`${API_BASE_URL}/seatMaps?scheduleId=${SCHEDULE_ID}`),
+          fetch(`${API_BASE_URL}/schedules/${scheduleId}`),
+          fetch(`${API_BASE_URL}/seatMaps?scheduleId=${scheduleId}`),
         ]);
 
         if (!scheduleResponse.ok) {
@@ -90,32 +126,151 @@ const SeatSelection = () => {
         }
 
         const schedule = (await scheduleResponse.json()) as SchedulePayload;
-        const seatMaps = (await seatMapResponse.json()) as SeatMapPayload[];
-        const seatMap = seatMaps[0];
+        let seatMaps = (await seatMapResponse.json()) as SeatMapPayload[];
+
+        if ((!seatMaps || seatMaps.length === 0) && schedule.seatMapId) {
+          const fallbackResponse = await fetch(`${API_BASE_URL}/seatMaps/${schedule.seatMapId}`);
+          if (fallbackResponse.ok) {
+            const fallbackSeatMap = (await fallbackResponse.json()) as SeatMapPayload | null;
+            seatMaps = fallbackSeatMap ? [fallbackSeatMap] : [];
+          }
+        }
+
+        if ((!seatMaps || seatMaps.length === 0) && schedule.id) {
+          const secondaryResponse = await fetch(
+            `${API_BASE_URL}/seatMaps?scheduleId=${encodeURIComponent(String(schedule.id))}`
+          );
+          if (secondaryResponse.ok) {
+            const secondarySeatMaps = (await secondaryResponse.json()) as SeatMapPayload[];
+            if (secondarySeatMaps.length) {
+              seatMaps = secondarySeatMaps;
+            }
+          }
+        }
+
+        const seatMap = seatMaps?.[0];
 
         if (!seatMap) {
           throw new Error("No seat map found for schedule");
         }
 
+        const normalizeScheduleOption = (option: StationOption): StationOption => {
+          return {
+            id: String(option.id),
+            label:
+              option.label ?? option.address ?? (option.time ? `Thời gian ${option.time}` : String(option.id)),
+            address: option.address,
+            time: option.time,
+          };
+        };
+
+        const safeFetchJson = async <T,>(endpoint: string): Promise<T | null> => {
+          try {
+            const response = await fetch(endpoint);
+            if (!response.ok) {
+              return null;
+            }
+            return (await response.json()) as T;
+          } catch {
+            return null;
+          }
+        };
+
+        const fromStationRecord = (station: StationPayload | null | undefined): StationOption | null => {
+          if (!station) {
+            return null;
+          }
+          return {
+            id: String(station.id),
+            label:
+              station.stations_name ?? station.address ?? station.location ?? `Bến xe ${station.id}`,
+            address: station.address,
+          };
+        };
+
+        let computedPickUps = Array.isArray(schedule.pickUpStations)
+          ? schedule.pickUpStations.map((station) => normalizeScheduleOption(station)).filter((station) => Boolean(station.label && station.id))
+          : [];
+
+        let computedDropOffs = Array.isArray(schedule.dropOffStations)
+          ? schedule.dropOffStations
+              .map((station) => normalizeScheduleOption(station))
+              .filter((station) => Boolean(station.label && station.id))
+          : [];
+
+        if ((!computedPickUps.length || !computedDropOffs.length) && schedule.routeId) {
+          const encodedRouteId = encodeURIComponent(String(schedule.routeId));
+          const route = await safeFetchJson<RoutePayload>(`${API_BASE_URL}/routes/${encodedRouteId}`);
+
+          if (route) {
+            if (!computedPickUps.length && route.fromStationId) {
+              const fromStation = await safeFetchJson<StationPayload>(
+                `${API_BASE_URL}/stations/${encodeURIComponent(String(route.fromStationId))}`
+              );
+              const option = fromStationRecord(fromStation);
+              if (option) {
+                computedPickUps = [option];
+              }
+            }
+
+            if (!computedDropOffs.length && route.toStationId) {
+              const toStation = await safeFetchJson<StationPayload>(
+                `${API_BASE_URL}/stations/${encodeURIComponent(String(route.toStationId))}`
+              );
+              const option = fromStationRecord(toStation);
+              if (option) {
+                computedDropOffs = [option];
+              }
+            }
+          }
+        }
+
+        if (!computedPickUps.length) {
+          computedPickUps = [
+            {
+              id: schedule.defaultPickUpStationId ? String(schedule.defaultPickUpStationId) : "pickup",
+              label: schedule.departureLabel ?? schedule.routeLabel ?? "Điểm đón",
+            },
+          ];
+        }
+
+        if (!computedDropOffs.length) {
+          computedDropOffs = [
+            {
+              id: schedule.defaultDropOffStationId ? String(schedule.defaultDropOffStationId) : "dropoff",
+              label: schedule.arrivalLabel ?? schedule.routeLabel ?? "Điểm trả",
+            },
+          ];
+        }
+
+        const defaultPickUpId = schedule.defaultPickUpStationId
+          ? String(schedule.defaultPickUpStationId)
+          : computedPickUps[0]?.id ?? "";
+        const defaultDropOffId = schedule.defaultDropOffStationId
+          ? String(schedule.defaultDropOffStationId)
+          : computedDropOffs[0]?.id ?? "";
+
         setScheduleData(schedule);
         setSeatMapData(seatMap);
-        setPickUpStation(
-          schedule.defaultPickUpStationId ?? schedule.pickUpStations[0]?.id ?? ""
-        );
-        setDropOffStation(
-          schedule.defaultDropOffStationId ?? schedule.dropOffStations[0]?.id ?? ""
-        );
+        setPickUpOptions(computedPickUps);
+        setDropOffOptions(computedDropOffs);
+        setPickUpStation(defaultPickUpId);
+        setDropOffStation(defaultDropOffId);
         setFetchError("");
       } catch (error) {
         console.error("SeatSelection load error", error);
-        setFetchError("Không thể tải dữ liệu lịch trình. Vui lòng thử lại sau.");
+        if (error instanceof Error && error.message.toLowerCase().includes("seat map")) {
+          setFetchError("Không tìm thấy sơ đồ ghế cho lịch trình này.");
+        } else {
+          setFetchError("Không thể tải dữ liệu lịch trình. Vui lòng thử lại sau.");
+        }
       } finally {
         setLoading(false);
       }
     };
 
     void fetchSchedule();
-  }, []);
+  }, [scheduleId]);
 
   const trimmedPhone = phone.trim();
   const trimmedFullName = fullName.trim();
@@ -133,10 +288,31 @@ const SeatSelection = () => {
     }, {} as Record<string, Seat>);
   }, [seatMapData]);
 
-  const seatPrices = scheduleData?.seatPrices ?? { normal: 0, vip: 0 };
+  const seatPrices = useMemo(() => {
+    if (!scheduleData) {
+      return { normal: 0, vip: 0 } as Record<SeatType, number>;
+    }
+
+    if (scheduleData.seatPrices) {
+      return scheduleData.seatPrices;
+    }
+
+    const normalPrice = scheduleData.standardPrice ?? 0;
+    const vipPrice = scheduleData.vipPrice ?? normalPrice;
+
+    return {
+      normal: normalPrice,
+      vip: vipPrice,
+    } as Record<SeatType, number>;
+  }, [scheduleData]);
   const seatColumns = seatMapData?.seatLayout ?? [];
-  const pickUpStations = scheduleData?.pickUpStations ?? [];
-  const dropOffStations = scheduleData?.dropOffStations ?? [];
+  const selectedPickUpOption = pickUpOptions.find((station) => station.id === pickUpStation) ?? null;
+  const selectedDropOffOption =
+    dropOffOptions.find((station) => station.id === dropOffStation) ?? null;
+  const pickUpDisplayLabel = selectedPickUpOption?.label ?? "Không tìm thấy điểm đón";
+  const dropOffDisplayLabel = selectedDropOffOption?.label ?? "Không tìm thấy điểm trả";
+  const hasMultiplePickUps = pickUpOptions.length > 1;
+  const hasMultipleDropOffs = dropOffOptions.length > 1;
 
   const selectedSeats = useMemo(
     () =>
@@ -260,10 +436,8 @@ const SeatSelection = () => {
     const sanitizedFullName = trimmedFullName;
     const sanitizedEmail = trimmedEmail;
 
-    const pickUpStationLabel =
-      pickUpStations.find((station) => station.id === pickUpStation)?.label ?? pickUpStation;
-    const dropOffStationLabel =
-      dropOffStations.find((station) => station.id === dropOffStation)?.label ?? dropOffStation;
+    const pickUpStationLabel = pickUpDisplayLabel;
+    const dropOffStationLabel = dropOffDisplayLabel;
 
     navigate("/payment", {
       state: {
@@ -444,17 +618,22 @@ const SeatSelection = () => {
             <span>Điểm đón</span>
             <div className={styles.inputWrapper}>
               <MapPin className={styles.inputIcon} size={18} aria-hidden="true" />
-              <select
-                className={styles.selectField}
-                value={pickUpStation}
-                onChange={(event) => setPickUpStation(event.target.value)}
-              >
-                {pickUpStations.map((station) => (
-                  <option key={station.id} value={station.id}>
-                    {station.label}
-                  </option>
-                ))}
-              </select>
+              {hasMultiplePickUps ? (
+                <select
+                  className={styles.selectField}
+                  value={pickUpStation}
+                  onChange={(event) => setPickUpStation(event.target.value)}
+                  disabled={!pickUpOptions.length}
+                >
+                  {pickUpOptions.map((station) => (
+                    <option key={station.id} value={station.id}>
+                      {station.label}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <div className={styles.staticField}>{pickUpDisplayLabel}</div>
+              )}
             </div>
           </label>
 
@@ -462,17 +641,22 @@ const SeatSelection = () => {
             <span>Điểm trả</span>
             <div className={styles.inputWrapper}>
               <MapPin className={styles.inputIcon} size={18} aria-hidden="true" />
-              <select
-                className={styles.selectField}
-                value={dropOffStation}
-                onChange={(event) => setDropOffStation(event.target.value)}
-              >
-                {dropOffStations.map((station) => (
-                  <option key={station.id} value={station.id}>
-                    {station.label}
-                  </option>
-                ))}
-              </select>
+              {hasMultipleDropOffs ? (
+                <select
+                  className={styles.selectField}
+                  value={dropOffStation}
+                  onChange={(event) => setDropOffStation(event.target.value)}
+                  disabled={!dropOffOptions.length}
+                >
+                  {dropOffOptions.map((station) => (
+                    <option key={station.id} value={station.id}>
+                      {station.label}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <div className={styles.staticField}>{dropOffDisplayLabel}</div>
+              )}
             </div>
           </label>
 

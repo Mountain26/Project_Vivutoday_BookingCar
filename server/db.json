@@ -34,6 +34,7 @@
       "arrivalTime": "08:00",
       "standardPrice": 220000,
       "vipPrice": 300000,
+      "seatMapId": "seatmap-schedule-1",
       "status": "active"
     },
     {
@@ -293,6 +294,1667 @@
     }
   ],
   "seatMaps": [
+    {
+      "id": "seatmap-schedule-1",
+      "scheduleId": "1",
+      "seatLayout": [
+        [
+          "A1",
+          "A2",
+          "A3",
+          "S4-1",
+          "S5-1"
+        ],
+        [
+          "B1",
+          "B2",
+          "B3",
+          "S4-2",
+          "S5-2"
+        ],
+        [
+          "S1-3",
+          "S2-3",
+          "S3-3",
+          "S4-3",
+          "S5-3"
+        ]
+      ],
+      "seatCatalog": [
+        {
+          "id": "A1",
+          "label": "A1",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B1",
+          "label": "B1",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "S1-3",
+          "label": "S1-3",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A2",
+          "label": "A2",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B2",
+          "label": "B2",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "S2-3",
+          "label": "S2-3",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A3",
+          "label": "A3",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B3",
+          "label": "B3",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "S3-3",
+          "label": "S3-3",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "S4-1",
+          "label": "S4-1",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "S4-2",
+          "label": "S4-2",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "S4-3",
+          "label": "S4-3",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "S5-1",
+          "label": "S5-1",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "S5-2",
+          "label": "S5-2",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "S5-3",
+          "label": "S5-3",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        }
+      ]
+    },
+    {
+      "id": "seatmap-schedule-2",
+      "scheduleId": "2",
+      "seatLayout": [
+        [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        [
+          "B1",
+          "B2",
+          "B3",
+          "B4"
+        ]
+      ],
+      "seatCatalog": [
+        {
+          "id": "A1",
+          "label": "A1",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A2",
+          "label": "A2",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A3",
+          "label": "A3",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A4",
+          "label": "A4",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B1",
+          "label": "B1",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B2",
+          "label": "B2",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B3",
+          "label": "B3",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B4",
+          "label": "B4",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        }
+      ]
+    },
+    {
+      "id": "seatmap-schedule-3",
+      "scheduleId": "3",
+      "seatLayout": [
+        [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        [
+          "B1",
+          "B2",
+          "B3",
+          "B4"
+        ]
+      ],
+      "seatCatalog": [
+        {
+          "id": "A1",
+          "label": "A1",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A2",
+          "label": "A2",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A3",
+          "label": "A3",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A4",
+          "label": "A4",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B1",
+          "label": "B1",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B2",
+          "label": "B2",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B3",
+          "label": "B3",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B4",
+          "label": "B4",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        }
+      ]
+    },
+    {
+      "id": "seatmap-schedule-4",
+      "scheduleId": "4",
+      "seatLayout": [
+        [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        [
+          "B1",
+          "B2",
+          "B3",
+          "B4"
+        ]
+      ],
+      "seatCatalog": [
+        {
+          "id": "A1",
+          "label": "A1",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A2",
+          "label": "A2",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A3",
+          "label": "A3",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A4",
+          "label": "A4",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B1",
+          "label": "B1",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B2",
+          "label": "B2",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B3",
+          "label": "B3",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B4",
+          "label": "B4",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        }
+      ]
+    },
+    {
+      "id": "seatmap-schedule-5",
+      "scheduleId": "5",
+      "seatLayout": [
+        [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        [
+          "B1",
+          "B2",
+          "B3",
+          "B4"
+        ]
+      ],
+      "seatCatalog": [
+        {
+          "id": "A1",
+          "label": "A1",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A2",
+          "label": "A2",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A3",
+          "label": "A3",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A4",
+          "label": "A4",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B1",
+          "label": "B1",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B2",
+          "label": "B2",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B3",
+          "label": "B3",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B4",
+          "label": "B4",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        }
+      ]
+    },
+    {
+      "id": "seatmap-schedule-6",
+      "scheduleId": "6",
+      "seatLayout": [
+        [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        [
+          "B1",
+          "B2",
+          "B3",
+          "B4"
+        ]
+      ],
+      "seatCatalog": [
+        {
+          "id": "A1",
+          "label": "A1",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A2",
+          "label": "A2",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A3",
+          "label": "A3",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A4",
+          "label": "A4",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B1",
+          "label": "B1",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B2",
+          "label": "B2",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B3",
+          "label": "B3",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B4",
+          "label": "B4",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        }
+      ]
+    },
+    {
+      "id": "seatmap-schedule-7",
+      "scheduleId": "7",
+      "seatLayout": [
+        [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        [
+          "B1",
+          "B2",
+          "B3",
+          "B4"
+        ]
+      ],
+      "seatCatalog": [
+        {
+          "id": "A1",
+          "label": "A1",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A2",
+          "label": "A2",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A3",
+          "label": "A3",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A4",
+          "label": "A4",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B1",
+          "label": "B1",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B2",
+          "label": "B2",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B3",
+          "label": "B3",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B4",
+          "label": "B4",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        }
+      ]
+    },
+    {
+      "id": "seatmap-schedule-8",
+      "scheduleId": "8",
+      "seatLayout": [
+        [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        [
+          "B1",
+          "B2",
+          "B3",
+          "B4"
+        ]
+      ],
+      "seatCatalog": [
+        {
+          "id": "A1",
+          "label": "A1",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A2",
+          "label": "A2",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A3",
+          "label": "A3",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A4",
+          "label": "A4",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B1",
+          "label": "B1",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B2",
+          "label": "B2",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B3",
+          "label": "B3",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B4",
+          "label": "B4",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        }
+      ]
+    },
+    {
+      "id": "seatmap-schedule-9",
+      "scheduleId": "9",
+      "seatLayout": [
+        [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        [
+          "B1",
+          "B2",
+          "B3",
+          "B4"
+        ]
+      ],
+      "seatCatalog": [
+        {
+          "id": "A1",
+          "label": "A1",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A2",
+          "label": "A2",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A3",
+          "label": "A3",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A4",
+          "label": "A4",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B1",
+          "label": "B1",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B2",
+          "label": "B2",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B3",
+          "label": "B3",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B4",
+          "label": "B4",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        }
+      ]
+    },
+    {
+      "id": "seatmap-schedule-10",
+      "scheduleId": "10",
+      "seatLayout": [
+        [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        [
+          "B1",
+          "B2",
+          "B3",
+          "B4"
+        ]
+      ],
+      "seatCatalog": [
+        {
+          "id": "A1",
+          "label": "A1",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A2",
+          "label": "A2",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A3",
+          "label": "A3",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A4",
+          "label": "A4",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B1",
+          "label": "B1",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B2",
+          "label": "B2",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B3",
+          "label": "B3",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B4",
+          "label": "B4",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        }
+      ]
+    },
+    {
+      "id": "seatmap-schedule-11",
+      "scheduleId": "11",
+      "seatLayout": [
+        [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        [
+          "B1",
+          "B2",
+          "B3",
+          "B4"
+        ]
+      ],
+      "seatCatalog": [
+        {
+          "id": "A1",
+          "label": "A1",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A2",
+          "label": "A2",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A3",
+          "label": "A3",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A4",
+          "label": "A4",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B1",
+          "label": "B1",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B2",
+          "label": "B2",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B3",
+          "label": "B3",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B4",
+          "label": "B4",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        }
+      ]
+    },
+    {
+      "id": "seatmap-schedule-12",
+      "scheduleId": "12",
+      "seatLayout": [
+        [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        [
+          "B1",
+          "B2",
+          "B3",
+          "B4"
+        ]
+      ],
+      "seatCatalog": [
+        {
+          "id": "A1",
+          "label": "A1",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A2",
+          "label": "A2",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A3",
+          "label": "A3",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A4",
+          "label": "A4",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B1",
+          "label": "B1",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B2",
+          "label": "B2",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B3",
+          "label": "B3",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B4",
+          "label": "B4",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        }
+      ]
+    },
+    {
+      "id": "seatmap-schedule-13",
+      "scheduleId": "13",
+      "seatLayout": [
+        [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        [
+          "B1",
+          "B2",
+          "B3",
+          "B4"
+        ]
+      ],
+      "seatCatalog": [
+        {
+          "id": "A1",
+          "label": "A1",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A2",
+          "label": "A2",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A3",
+          "label": "A3",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A4",
+          "label": "A4",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B1",
+          "label": "B1",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B2",
+          "label": "B2",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B3",
+          "label": "B3",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B4",
+          "label": "B4",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        }
+      ]
+    },
+    {
+      "id": "seatmap-schedule-14",
+      "scheduleId": "14",
+      "seatLayout": [
+        [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        [
+          "B1",
+          "B2",
+          "B3",
+          "B4"
+        ]
+      ],
+      "seatCatalog": [
+        {
+          "id": "A1",
+          "label": "A1",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A2",
+          "label": "A2",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A3",
+          "label": "A3",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A4",
+          "label": "A4",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B1",
+          "label": "B1",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B2",
+          "label": "B2",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B3",
+          "label": "B3",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B4",
+          "label": "B4",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        }
+      ]
+    },
+    {
+      "id": "seatmap-schedule-15",
+      "scheduleId": "15",
+      "seatLayout": [
+        [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        [
+          "B1",
+          "B2",
+          "B3",
+          "B4"
+        ]
+      ],
+      "seatCatalog": [
+        {
+          "id": "A1",
+          "label": "A1",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A2",
+          "label": "A2",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A3",
+          "label": "A3",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A4",
+          "label": "A4",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B1",
+          "label": "B1",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B2",
+          "label": "B2",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B3",
+          "label": "B3",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B4",
+          "label": "B4",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        }
+      ]
+    },
+    {
+      "id": "seatmap-schedule-16",
+      "scheduleId": "16",
+      "seatLayout": [
+        [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        [
+          "B1",
+          "B2",
+          "B3",
+          "B4"
+        ]
+      ],
+      "seatCatalog": [
+        {
+          "id": "A1",
+          "label": "A1",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A2",
+          "label": "A2",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A3",
+          "label": "A3",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A4",
+          "label": "A4",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B1",
+          "label": "B1",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B2",
+          "label": "B2",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B3",
+          "label": "B3",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B4",
+          "label": "B4",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        }
+      ]
+    },
+    {
+      "id": "seatmap-schedule-17",
+      "scheduleId": "17",
+      "seatLayout": [
+        [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        [
+          "B1",
+          "B2",
+          "B3",
+          "B4"
+        ]
+      ],
+      "seatCatalog": [
+        {
+          "id": "A1",
+          "label": "A1",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A2",
+          "label": "A2",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A3",
+          "label": "A3",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A4",
+          "label": "A4",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B1",
+          "label": "B1",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B2",
+          "label": "B2",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B3",
+          "label": "B3",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B4",
+          "label": "B4",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        }
+      ]
+    },
+    {
+      "id": "seatmap-schedule-18",
+      "scheduleId": "18",
+      "seatLayout": [
+        [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        [
+          "B1",
+          "B2",
+          "B3",
+          "B4"
+        ]
+      ],
+      "seatCatalog": [
+        {
+          "id": "A1",
+          "label": "A1",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A2",
+          "label": "A2",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A3",
+          "label": "A3",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A4",
+          "label": "A4",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B1",
+          "label": "B1",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B2",
+          "label": "B2",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B3",
+          "label": "B3",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B4",
+          "label": "B4",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        }
+      ]
+    },
+    {
+      "id": "seatmap-schedule-3370",
+      "scheduleId": "3370",
+      "seatLayout": [
+        [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        [
+          "B1",
+          "B2",
+          "B3",
+          "B4"
+        ]
+      ],
+      "seatCatalog": [
+        {
+          "id": "A1",
+          "label": "A1",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A2",
+          "label": "A2",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A3",
+          "label": "A3",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A4",
+          "label": "A4",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B1",
+          "label": "B1",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B2",
+          "label": "B2",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B3",
+          "label": "B3",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "B4",
+          "label": "B4",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        }
+      ]
+    },
     {
       "id": "seatmap-schedule-hanoi-danang-20251212",
       "scheduleId": "schedule-hanoi-danang-20251212",
@@ -554,7 +2216,7 @@
       "companyId": 1,
       "vehicleId": 1,
       "routeId": 1,
-      "scheduleId": 1,
+      "scheduleId": "1",
       "price": 220000,
       "seatsLeft": 10,
       "date": "2025-12-20",
@@ -1377,116 +3039,64 @@
   ],
   "routes": [
     {
-      "id": 1,
-      "departure": "HCM",
-      "arrival": "Đà Lạt",
-      "distance": 310,
-      "estimated_time": 6,
-      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+      "id": "1",
+      "fromStationId": "9",
+      "toStationId": "13",
+      "name": "Hà Nội - Quy Nhơn",
+      "distance": 100,
+      "estimatedTime": "2 giờ",
+      "price": 150000,
+      "status": "active"
     },
     {
-      "id": 1,
-      "departure": "HCM",
-      "arrival": "Đà Lạt",
-      "distance": 310,
-      "estimated_time": 6,
-      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+      "id": "2",
+      "fromStationId": "1",
+      "toStationId": "4",
+      "name": "Hà Nội - Vũng Tàu",
+      "distance": 160,
+      "estimatedTime": "3 giờ",
+      "price": 150000,
+      "status": "active"
     },
     {
-      "id": 1,
-      "departure": "HCM",
-      "arrival": "Đà Lạt",
-      "distance": 310,
-      "estimated_time": 6,
-      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+      "id": "4",
+      "fromStationId": "1",
+      "toStationId": "9",
+      "name": "Bến xe Gia Lâm - Bến xe Nước Ngầm",
+      "distance": 30,
+      "estimatedTime": "1 giờ",
+      "price": 100000,
+      "status": "active"
     },
     {
-      "id": 1,
-      "departure": "HCM",
-      "arrival": "Đà Lạt",
-      "distance": 310,
-      "estimated_time": 6,
-      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+      "id": "5",
+      "fromStationId": "13",
+      "toStationId": "9",
+      "name": "Quy Nhơn - Hà Nội",
+      "distance": 800,
+      "estimatedTime": "13 giờ",
+      "price": 600000,
+      "status": "active"
     },
     {
-      "id": 1,
-      "departure": "HCM",
-      "arrival": "Đà Lạt",
-      "distance": 310,
-      "estimated_time": 6,
-      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+      "id": "6",
+      "fromStationId": "1",
+      "toStationId": "15",
+      "name": "Hà Nội - Hải Phòng",
+      "distance": 130,
+      "estimatedTime": "2 giờ",
+      "price": 150000,
+      "status": "active"
     },
     {
-      "id": 1,
-      "departure": "HCM",
-      "arrival": "Đà Lạt",
-      "distance": 310,
-      "estimated_time": 6,
-      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
-    },
-    {
-      "id": 1,
-      "departure": "HCM",
-      "arrival": "Đà Lạt",
-      "distance": 310,
-      "estimated_time": 6,
-      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
-    },
-    {
-      "id": 1,
-      "departure": "HCM",
-      "arrival": "Đà Lạt",
-      "distance": 310,
-      "estimated_time": 6,
-      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
-    },
-    {
-      "id": 1,
-      "departure": "HCM",
-      "arrival": "Đà Lạt",
-      "distance": 310,
-      "estimated_time": 6,
-      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
-    },
-    {
-      "id": 1,
-      "departure": "HCM",
-      "arrival": "Đà Lạt",
-      "distance": 310,
-      "estimated_time": 6,
-      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
-    },
-    {
-      "id": 1,
-      "departure": "HCM",
-      "arrival": "Đà Lạt",
-      "distance": 310,
-      "estimated_time": 6,
-      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
-    },
-    {
-      "id": 1,
-      "departure": "HCM",
-      "arrival": "Đà Lạt",
-      "distance": 310,
-      "estimated_time": 6,
-      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
-    },
-    {
-      "id": 1,
-      "departure": "HCM",
-      "arrival": "Đà Lạt",
-      "distance": 310,
-      "estimated_time": 6,
-      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
-    },
-    {
-      "id": 1,
-      "departure": "HCM",
-      "arrival": "Đà Lạt",
-      "distance": 310,
-      "estimated_time": 6,
-      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+      "id": "7",
+      "fromStationId": "1",
+      "toStationId": "13",
+      "name": "Hà Nội - Quy Nhơn",
+      "distance": 800,
+      "estimatedTime": "13 giờ",
+      "price": 600000,
+      "status": "active"
     }
   ]
 }
