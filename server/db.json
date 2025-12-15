@@ -1,1 +1,75 @@
-{}
+{
+	"locations": {
+		"departures": [
+			"Savannakhet - Lào",
+			"Pakse - Lào",
+			"Vientiane - Lào",
+			"Vinh",
+			"Hà Nội",
+			"Hải Phòng",
+			"Bắc Giang",
+			"Bắc Kạn",
+			"Bắc Ninh",
+			"Tây Ninh",
+			"TP. Hồ Chí Minh",
+			"Đà Nẵng",
+			"Cần Thơ",
+			"Nha Trang",
+			"Đà Lạt",
+			"Phan Thiết",
+			"Vũng Tàu",
+			"Quy Nhơn",
+			"Huế",
+			"Quảng Ninh"
+		],
+		"destinations": [
+			"Savannakhet - Lào",
+			"Pakse - Lào",
+			"Vientiane - Lào",
+			"Vinh",
+			"Hà Nội",
+			"Hải Phòng",
+			"Đà Nẵng",
+			"Nha Trang",
+			"TP. Hồ Chí Minh",
+			"Cần Thơ",
+			"Phú Quốc",
+			"Buôn Ma Thuột",
+			"Long Xuyên",
+			"Rạch Giá",
+			"Pleiku",
+			"Thanh Hóa",
+			"Ninh Bình",
+			"Quảng Bình",
+			"Quảng Nam"
+		],
+		"groups": [
+			{
+				"name": "Tỉnh - Thành Phố",
+				"items": [
+					"Hà Nội",
+					"TP. Hồ Chí Minh",
+					"Đà Nẵng",
+					"Hải Phòng",
+					"Cần Thơ",
+					"Thanh Hóa",
+					"Ninh Bình",
+					"Quảng Ninh",
+					"Quảng Bình",
+					"Quảng Nam",
+					"Khánh Hòa",
+					"Lâm Đồng",
+					"Bà Rịa - Vũng Tàu"
+				]
+			},
+			{
+				"name": "Quốc tế",
+				"items": [
+					"Savannakhet - Lào",
+					"Pakse - Lào",
+					"Vientiane - Lào"
+				]
+			}
+		]
+	}
+}
