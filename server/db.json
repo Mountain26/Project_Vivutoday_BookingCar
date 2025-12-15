@@ -141,4 +141,119 @@
       "updated_at": "2025-01-08"
     }
   ]
+  ,
+  "routes": [
+    {
+      "id": 1,
+      "departure": "HCM",
+      "arrival": "Đà Lạt",
+      "distance": 310,
+      "estimated_time": 6,
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+    },
+    {
+      "id": 1,
+      "departure": "HCM",
+      "arrival": "Đà Lạt",
+      "distance": 310,
+      "estimated_time": 6,
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+    },
+    {
+      "id": 1,
+      "departure": "HCM",
+      "arrival": "Đà Lạt",
+      "distance": 310,
+      "estimated_time": 6,
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+    },
+    {
+      "id": 1,
+      "departure": "HCM",
+      "arrival": "Đà Lạt",
+      "distance": 310,
+      "estimated_time": 6,
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+    },
+    {
+      "id": 1,
+      "departure": "HCM",
+      "arrival": "Đà Lạt",
+      "distance": 310,
+      "estimated_time": 6,
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+    },
+    {
+      "id": 1,
+      "departure": "HCM",
+      "arrival": "Đà Lạt",
+      "distance": 310,
+      "estimated_time": 6,
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+    },
+    {
+      "id": 1,
+      "departure": "HCM",
+      "arrival": "Đà Lạt",
+      "distance": 310,
+      "estimated_time": 6,
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+    },
+    {
+      "id": 1,
+      "departure": "HCM",
+      "arrival": "Đà Lạt",
+      "distance": 310,
+      "estimated_time": 6,
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+    },
+    {
+      "id": 1,
+      "departure": "HCM",
+      "arrival": "Đà Lạt",
+      "distance": 310,
+      "estimated_time": 6,
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+    },
+    {
+      "id": 1,
+      "departure": "HCM",
+      "arrival": "Đà Lạt",
+      "distance": 310,
+      "estimated_time": 6,
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+    },
+    {
+      "id": 1,
+      "departure": "HCM",
+      "arrival": "Đà Lạt",
+      "distance": 310,
+      "estimated_time": 6,
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+    },
+    {
+      "id": 1,
+      "departure": "HCM",
+      "arrival": "Đà Lạt",
+      "distance": 310,
+      "estimated_time": 6,
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+    },
+    {
+      "id": 1,
+      "departure": "HCM",
+      "arrival": "Đà Lạt",
+      "distance": 310,
+      "estimated_time": 6,
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+    },
+    {
+      "id": 1,
+      "departure": "HCM",
+      "arrival": "Đà Lạt",
+      "distance": 310,
+      "estimated_time": 6,
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+    }
+  ]
 }
