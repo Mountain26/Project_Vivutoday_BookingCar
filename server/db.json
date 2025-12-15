@@ -1377,64 +1377,116 @@
   ],
   "routes": [
     {
-      "id": "1",
-      "fromStationId": "9",
-      "toStationId": "13",
-      "name": "Hà Nội - Quy Nhơn",
-      "distance": 100,
-      "estimatedTime": "2 giờ",
-      "price": 150000,
-      "status": "active"
+      "id": 1,
+      "departure": "HCM",
+      "arrival": "Đà Lạt",
+      "distance": 310,
+      "estimated_time": 6,
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
     },
     {
-      "id": "2",
-      "fromStationId": "1",
-      "toStationId": "4",
-      "name": "Hà Nội - Vũng Tàu",
-      "distance": 160,
-      "estimatedTime": "3 giờ",
-      "price": 150000,
-      "status": "active"
+      "id": 1,
+      "departure": "HCM",
+      "arrival": "Đà Lạt",
+      "distance": 310,
+      "estimated_time": 6,
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
     },
     {
-      "id": "4",
-      "fromStationId": "1",
-      "toStationId": "9",
-      "name": "Bến xe Gia Lâm - Bến xe Nước Ngầm",
-      "distance": 30,
-      "estimatedTime": "1 giờ",
-      "price": 100000,
-      "status": "active"
+      "id": 1,
+      "departure": "HCM",
+      "arrival": "Đà Lạt",
+      "distance": 310,
+      "estimated_time": 6,
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
     },
     {
-      "id": "5",
-      "fromStationId": "13",
-      "toStationId": "9",
-      "name": "Quy Nhơn - Hà Nội",
-      "distance": 800,
-      "estimatedTime": "13 giờ",
-      "price": 600000,
-      "status": "active"
+      "id": 1,
+      "departure": "HCM",
+      "arrival": "Đà Lạt",
+      "distance": 310,
+      "estimated_time": 6,
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
     },
     {
-      "id": "6",
-      "fromStationId": "1",
-      "toStationId": "15",
-      "name": "Hà Nội - Hải Phòng",
-      "distance": 130,
-      "estimatedTime": "2 giờ",
-      "price": 150000,
-      "status": "active"
+      "id": 1,
+      "departure": "HCM",
+      "arrival": "Đà Lạt",
+      "distance": 310,
+      "estimated_time": 6,
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
     },
     {
-      "id": "7",
-      "fromStationId": "1",
-      "toStationId": "13",
-      "name": "Hà Nội - Quy Nhơn",
-      "distance": 800,
-      "estimatedTime": "13 giờ",
-      "price": 600000,
-      "status": "active"
+      "id": 1,
+      "departure": "HCM",
+      "arrival": "Đà Lạt",
+      "distance": 310,
+      "estimated_time": 6,
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+    },
+    {
+      "id": 1,
+      "departure": "HCM",
+      "arrival": "Đà Lạt",
+      "distance": 310,
+      "estimated_time": 6,
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+    },
+    {
+      "id": 1,
+      "departure": "HCM",
+      "arrival": "Đà Lạt",
+      "distance": 310,
+      "estimated_time": 6,
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+    },
+    {
+      "id": 1,
+      "departure": "HCM",
+      "arrival": "Đà Lạt",
+      "distance": 310,
+      "estimated_time": 6,
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+    },
+    {
+      "id": 1,
+      "departure": "HCM",
+      "arrival": "Đà Lạt",
+      "distance": 310,
+      "estimated_time": 6,
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+    },
+    {
+      "id": 1,
+      "departure": "HCM",
+      "arrival": "Đà Lạt",
+      "distance": 310,
+      "estimated_time": 6,
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+    },
+    {
+      "id": 1,
+      "departure": "HCM",
+      "arrival": "Đà Lạt",
+      "distance": 310,
+      "estimated_time": 6,
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+    },
+    {
+      "id": 1,
+      "departure": "HCM",
+      "arrival": "Đà Lạt",
+      "distance": 310,
+      "estimated_time": 6,
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+    },
+    {
+      "id": 1,
+      "departure": "HCM",
+      "arrival": "Đà Lạt",
+      "distance": 310,
+      "estimated_time": 6,
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
     }
   ]
 }

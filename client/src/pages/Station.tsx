@@ -33,7 +33,7 @@ export default function BenXeContent() {
   const [stations, setStations] = useState<Station[]>([]);
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
-  const PAGE_SIZE = 12;
+  const PAGE_SIZE = 8;
   const [totalPages, setTotalPages] = useState(1);
 
   useEffect(() => {
@@ -144,7 +144,7 @@ export default function BenXeContent() {
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page === 1}
               >
-                &lt;
+                ‹
               </button>
 
               {Array.from({ length: Math.max(1, totalPages) }).map((_, idx) => {
@@ -167,7 +167,7 @@ export default function BenXeContent() {
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 disabled={page >= totalPages}
               >
-                &gt;
+                ›
               </button>
             </div>
           </>
