@@ -28,7 +28,6 @@ export type PassengerInfo = {
 
 type LocationState = {
   scheduleId: string;
-  paymentId?: string;
   selectedSeats: SeatInfo[];
   totalAmount: number;
   passengerInfo: PassengerInfo;
@@ -46,31 +45,51 @@ export type SchedulePayload = {
   dropOffStations: StationInfo[];
 };
 
-type PaymentPayload = {
+type TicketStatus = "pending_payment" | "waiting_confirmation" | "paid" | "cancelled" | "expired";
+
+type PaymentMethod = {
   id: string;
-  scheduleId: string;
-  provider: string;
-  methodCode?: string;
+  label: string;
   description?: string;
-  qrCodeUrl: string;
-  pendingLabel: string;
-  reviewLabel: string;
-  successLabel: string;
+  qrCodeUrl?: string;
+  active?: boolean;
+};
+
+type PaymentRecord = {
+  id: string;
+  ticketId: string;
+  paymentMethodId: string;
+  status: "pending" | "success" | "failed";
+  amount: number;
+  qrCodeUrl?: string | null;
+  providerResult?: unknown;
+  createdAt: string;
+  updatedAt: string;
 };
 
 export type TicketRecord = {
-  id?: number | string;
+  id: string;
   ticketCode: string;
   scheduleId: string;
-  paymentId: string;
   seats: SeatInfo[];
   totalAmount: number;
   passengerInfo: PassengerInfo;
-  status: string;
+  status: TicketStatus;
+  holdExpiresAt: string | null;
   createdAt: string;
+  updatedAt: string;
+  paymentId: string;
 };
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8080";
+
+const STATUS_LABELS: Record<TicketStatus, string> = {
+  pending_payment: "Đang chờ thanh toán",
+  waiting_confirmation: "Chờ nhà xe xác nhận",
+  paid: "Đã thanh toán",
+  cancelled: "Đã hủy",
+  expired: "Đã hết hạn giữ chỗ",
+};
 
 const formatCurrency = (value: number) =>
   value.toLocaleString("vi-VN", {
@@ -87,17 +106,20 @@ const Payment = () => {
   const seats = state?.selectedSeats ?? [];
   const amount = state?.totalAmount ?? 0;
   const scheduleId = state?.scheduleId;
-  const paymentId = state?.paymentId;
   const hasState = Boolean(state);
 
   const [scheduleInfo, setScheduleInfo] = useState<SchedulePayload | null>(null);
-  const [paymentOptions, setPaymentOptions] = useState<PaymentPayload[]>([]);
-  const [paymentDetails, setPaymentDetails] = useState<PaymentPayload | null>(null);
-  const [status, setStatus] = useState("");
+  const [paymentMethods, setPaymentMethods] = useState<PaymentMethod[]>([]);
+  const [selectedMethodId, setSelectedMethodId] = useState<string | null>(null);
+  const [ticketRecord, setTicketRecord] = useState<TicketRecord | null>(null);
+  const [paymentRecord, setPaymentRecord] = useState<PaymentRecord | null>(null);
+  const [status, setStatus] = useState<TicketStatus | null>(null);
   const [loading, setLoading] = useState(Boolean(state));
   const [fetchError, setFetchError] = useState("");
-  const [submitting, setSubmitting] = useState(false);
-  const [ticketRecord, setTicketRecord] = useState<TicketRecord | null>(null);
+  const [creatingHold, setCreatingHold] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
+  const [nowTick, setNowTick] = useState(Date.now());
 
   useEffect(() => {
     if (!scheduleId) {
@@ -108,60 +130,46 @@ const Payment = () => {
       return;
     }
 
-    let ignore = false;
+    let cancelled = false;
 
     const fetchData = async () => {
       try {
-        const [scheduleResponse, paymentsResponse] = await Promise.all([
+        const [scheduleResponse, methodsResponse] = await Promise.all([
           fetch(`${API_BASE_URL}/schedules/${scheduleId}`),
-          fetch(`${API_BASE_URL}/payments?scheduleId=${scheduleId}`),
+          fetch(`${API_BASE_URL}/paymentMethods?active=true`),
         ]);
 
         if (!scheduleResponse.ok) {
           throw new Error(`Failed to load schedule ${scheduleResponse.status}`);
         }
 
-        if (!paymentsResponse.ok) {
-          throw new Error(`Failed to load payments ${paymentsResponse.status}`);
+        if (!methodsResponse.ok) {
+          throw new Error(`Failed to load payment methods ${methodsResponse.status}`);
         }
 
         const schedule = (await scheduleResponse.json()) as SchedulePayload;
-        const payments = (await paymentsResponse.json()) as PaymentPayload[];
+        const methods = (await methodsResponse.json()) as PaymentMethod[];
 
-        if (ignore) {
+        if (cancelled) {
           return;
-        }
-
-        if (!payments.length) {
-          setScheduleInfo(schedule);
-          setPaymentOptions([]);
-          setPaymentDetails(null);
-          setTicketRecord(null);
-          setFetchError("Hiện chưa có hình thức thanh toán được cấu hình.");
-          return;
-        }
-
-        const defaultPayment =
-          (paymentId ? payments.find((option) => option.id === paymentId) : undefined) ??
-          payments[0];
-
-        if (!defaultPayment) {
-          throw new Error("Missing default payment option");
         }
 
         setScheduleInfo(schedule);
-        setPaymentOptions(payments);
-        setPaymentDetails(defaultPayment);
-        setStatus(defaultPayment.pendingLabel);
-        setTicketRecord(null);
-        setFetchError("");
+        setPaymentMethods(methods);
+        setSelectedMethodId((previous) => {
+          if (previous && methods.some((method) => method.id === previous)) {
+            return previous;
+          }
+          return methods[0]?.id ?? null;
+        });
+        setFetchError(methods.length ? "" : "Hiện chưa có hình thức thanh toán được cấu hình.");
       } catch (error) {
         console.error("Payment load error", error);
-        if (!ignore) {
+        if (!cancelled) {
           setFetchError("Không thể tải thông tin thanh toán. Vui lòng thử lại sau.");
         }
       } finally {
-        if (!ignore) {
+        if (!cancelled) {
           setLoading(false);
         }
       }
@@ -170,22 +178,42 @@ const Payment = () => {
     void fetchData();
 
     return () => {
-      ignore = true;
+      cancelled = true;
     };
-  }, [scheduleId, paymentId, hasState]);
+  }, [scheduleId, hasState]);
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      setNowTick(Date.now());
+    }, 1000);
+    return () => {
+      window.clearInterval(intervalId);
+    };
+  }, []);
 
   const statusToneClass = () => {
-    if (!paymentDetails) {
+    if (!status) {
       return styles.statusPending;
     }
-    if (status === paymentDetails.pendingLabel) {
+    if (status === "pending_payment") {
       return styles.statusPending;
     }
-    if (status === paymentDetails.successLabel) {
+    if (status === "waiting_confirmation") {
+      return styles.statusReview;
+    }
+    if (status === "paid") {
       return styles.statusSuccess;
     }
-    return styles.statusReview;
+    if (status === "cancelled") {
+      return styles.statusCancelled;
+    }
+    if (status === "expired") {
+      return styles.statusExpired;
+    }
+    return styles.statusPending;
   };
+
+  const selectedMethod = paymentMethods.find((method) => method.id === selectedMethodId) ?? null;
 
   const pickUpStationDetail = useMemo(() => {
     if (!scheduleInfo || !state?.passengerInfo.pickUpStationId) {
@@ -205,135 +233,298 @@ const Payment = () => {
     );
   }, [scheduleInfo, state?.passengerInfo?.dropOffStationId]);
 
+  const holdCountdown = useMemo(() => {
+    if (!ticketRecord?.holdExpiresAt) {
+      return null;
+    }
+    const diff = Date.parse(ticketRecord.holdExpiresAt) - nowTick;
+    if (Number.isNaN(diff) || diff <= 0) {
+      return "00:00";
+    }
+    const minutes = Math.floor(diff / 60000);
+    const seconds = Math.floor((diff % 60000) / 1000);
+    return `${minutes.toString().padStart(2, "0")}:${seconds
+      .toString()
+      .padStart(2, "0")}`;
+  }, [ticketRecord?.holdExpiresAt, nowTick]);
+
   const handleSelectPayment = (optionId: string) => {
-    if (submitting) {
+    if (creatingHold || confirming) {
       return;
     }
 
-    if (!paymentOptions.length || paymentDetails?.id === optionId) {
-      return;
-    }
-
-    const nextPayment = paymentOptions.find((option) => option.id === optionId);
+    const nextPayment = paymentMethods.find((method) => method.id === optionId);
     if (!nextPayment) {
       return;
     }
 
-    setPaymentDetails(nextPayment);
-    setStatus(nextPayment.pendingLabel);
-    setTicketRecord(null);
+    if (ticketRecord && ["pending_payment", "waiting_confirmation"].includes(ticketRecord.status)) {
+      void Swal.fire({
+        icon: "info",
+        title: "Không thể đổi phương thức",
+        text: "Vui lòng hủy yêu cầu hiện tại trước khi chọn phương thức khác.",
+        confirmButtonText: "Đóng",
+      });
+      return;
+    }
+
+    setSelectedMethodId(optionId);
   };
 
-  const handleConfirm = async () => {
-    if (
-      !state ||
-      !scheduleInfo ||
-      !paymentDetails ||
-      status !== paymentDetails.pendingLabel ||
-      submitting
-    ) {
+  const handleCreateTicket = async () => {
+    if (!state || !scheduleInfo || !selectedMethodId) {
+      return;
+    }
+
+    if (!seats.length || amount <= 0) {
+      void Swal.fire({
+        icon: "warning",
+        title: "Chưa đủ thông tin",
+        text: "Vui lòng kiểm tra lại ghế và giá vé.",
+        confirmButtonText: "Đóng",
+      });
       return;
     }
 
     try {
-      setSubmitting(true);
-      const passengerInfo = state.passengerInfo;
-
-      const ticketCode = `VVT-${Date.now()}`;
-      const createdAt = new Date().toISOString();
-      const ticketPayload: TicketRecord = {
-        ticketCode,
-        scheduleId: scheduleInfo.id,
-        paymentId: paymentDetails.id,
-        seats,
-        totalAmount: amount,
-        passengerInfo,
-        status: paymentDetails.reviewLabel,
-        createdAt,
-      };
-
+      setCreatingHold(true);
       const response = await fetch(`${API_BASE_URL}/tickets`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(ticketPayload),
+        body: JSON.stringify({
+          scheduleId: scheduleInfo.id,
+          seatIds: seats.map((seat) => seat.id),
+          passengerInfo: state.passengerInfo,
+          totalAmount: amount,
+          paymentMethodId: selectedMethodId,
+        }),
       });
 
       if (!response.ok) {
-        throw new Error(`Failed to create ticket ${response.status}`);
+        const errorPayload = await response.json().catch(() => ({}));
+        const message =
+          (errorPayload && (errorPayload.message as string)) ||
+          `Không thể giữ ghế (mã lỗi ${response.status}).`;
+        throw new Error(message);
       }
 
-      const savedTicket = (await response.json()) as TicketRecord;
-      setStatus(paymentDetails.reviewLabel);
-      setTicketRecord(savedTicket);
+      const payload = (await response.json()) as {
+        ticket: TicketRecord;
+        payment: PaymentRecord;
+        paymentMethod: PaymentMethod;
+      };
+
+      setTicketRecord(payload.ticket);
+      setPaymentRecord(payload.payment);
+      setStatus(payload.ticket.status);
+      setSelectedMethodId(payload.payment.paymentMethodId);
 
       await Swal.fire({
         icon: "success",
-        title: "Thanh toán đã gửi",
-        text: "Chúng tôi đã ghi nhận thông tin. Vui lòng chờ nhà xe xác nhận.",
+        title: "Đã giữ ghế thành công",
+        text: "Vui lòng hoàn tất thanh toán trong thời gian giữ chỗ.",
         confirmButtonText: "Đóng",
       });
     } catch (error) {
-      console.error("Ticket creation failed", error);
+      console.error("Create ticket failed", error);
       await Swal.fire({
         icon: "error",
-        title: "Không thể tạo vé",
-        text: "Vui lòng thử lại hoặc liên hệ tổng đài 1900 0152.",
+        title: "Không thể giữ ghế",
+        text:
+          error instanceof Error
+            ? error.message
+            : "Ghế đã được khách khác chọn. Vui lòng thử lại.",
         confirmButtonText: "Đóng",
       });
     } finally {
-      setSubmitting(false);
+      setCreatingHold(false);
     }
   };
 
-  const handleBack = () => {
+  const handleConfirmPayment = async () => {
+    if (!ticketRecord || !paymentRecord || confirming) {
+      return;
+    }
+
+    try {
+      setConfirming(true);
+      const response = await fetch(`${API_BASE_URL}/tickets/${ticketRecord.id}/confirm-payment`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ status: "success" }),
+      });
+
+      if (!response.ok) {
+        const errorPayload = await response.json().catch(() => ({}));
+        const message =
+          (errorPayload && (errorPayload.message as string)) ||
+          `Không thể xác nhận thanh toán (mã lỗi ${response.status}).`;
+        throw new Error(message);
+      }
+
+      const payload = (await response.json()) as {
+        ticket: TicketRecord;
+        payment: PaymentRecord;
+      };
+
+      setTicketRecord(payload.ticket);
+      setPaymentRecord(payload.payment);
+      setStatus(payload.ticket.status);
+
+      await Swal.fire({
+        icon: "success",
+        title: "Thanh toán thành công",
+        text: "Nhà xe đã ghi nhận giao dịch của bạn.",
+        confirmButtonText: "Xem vé",
+      }).then((result) => {
+        if (result.isConfirmed) {
+          handleViewTicket();
+        }
+      });
+    } catch (error) {
+      console.error("Confirm payment failed", error);
+      await Swal.fire({
+        icon: "error",
+        title: "Không thể xác nhận",
+        text: error instanceof Error ? error.message : "Vui lòng thử lại sau.",
+        confirmButtonText: "Đóng",
+      });
+    } finally {
+      setConfirming(false);
+    }
+  };
+
+  const handleCancelTicket = async () => {
+    if (!ticketRecord || cancelling) {
+      return;
+    }
+
+    try {
+      setCancelling(true);
+      const response = await fetch(`${API_BASE_URL}/tickets/${ticketRecord.id}/cancel`, {
+        method: "POST",
+      });
+
+      if (!response.ok) {
+        const errorPayload = await response.json().catch(() => ({}));
+        const message =
+          (errorPayload && (errorPayload.message as string)) ||
+          `Không thể hủy vé (mã lỗi ${response.status}).`;
+        throw new Error(message);
+      }
+
+      await response.json();
+      setTicketRecord(null);
+      setPaymentRecord(null);
+      setStatus(null);
+
+      await Swal.fire({
+        icon: "success",
+        title: "Đã hủy yêu cầu",
+        text: "Giữ ghế đã được giải phóng.",
+        confirmButtonText: "Đóng",
+      });
+    } catch (error) {
+      console.error("Cancel ticket failed", error);
+      await Swal.fire({
+        icon: "error",
+        title: "Không thể hủy",
+        text: error instanceof Error ? error.message : "Vui lòng thử lại sau.",
+        confirmButtonText: "Đóng",
+      });
+    } finally {
+      setCancelling(false);
+    }
+  };
+
+  const handleBack = async () => {
+    if (ticketRecord && ["pending_payment", "waiting_confirmation"].includes(ticketRecord.status)) {
+      const result = await Swal.fire({
+        icon: "warning",
+        title: "Rời trang thanh toán?",
+        text: "Bạn sẽ mất giữ ghế nếu quay lại. Tiếp tục?",
+        showCancelButton: true,
+        confirmButtonText: "Tiếp tục",
+        cancelButtonText: "Ở lại",
+      });
+      if (!result.isConfirmed) {
+        return;
+      }
+      try {
+        await fetch(`${API_BASE_URL}/tickets/${ticketRecord.id}/cancel`, { method: "POST" });
+      } catch (error) {
+        console.error("Auto cancel on back failed", error);
+      }
+    }
+
     navigate("/seat-selection");
   };
 
   useEffect(() => {
-    if (!ticketRecord?.id || !paymentDetails) {
-      return;
-    }
-
-    if (ticketRecord.status === paymentDetails.successLabel) {
-      setStatus(paymentDetails.successLabel);
+    if (!ticketRecord?.id) {
       return;
     }
 
     let cancelled = false;
+    let lastStatus: TicketStatus | null = ticketRecord.status ?? null;
 
-    const intervalId = window.setInterval(async () => {
+    const poll = async () => {
       try {
         const response = await fetch(`${API_BASE_URL}/tickets/${ticketRecord.id}`);
         if (!response.ok) {
           return;
         }
-        const updatedTicket = (await response.json()) as TicketRecord;
+        const latestTicket = (await response.json()) as TicketRecord;
         if (cancelled) {
           return;
         }
-        setTicketRecord(updatedTicket);
-        if (updatedTicket.status) {
-          setStatus(updatedTicket.status);
+        setTicketRecord(latestTicket);
+        setStatus(latestTicket.status);
+
+        if (latestTicket.paymentId) {
+          const paymentResponse = await fetch(`${API_BASE_URL}/payments/${latestTicket.paymentId}`);
+          if (paymentResponse.ok) {
+            const latestPayment = (await paymentResponse.json()) as PaymentRecord;
+            if (!cancelled) {
+              setPaymentRecord(latestPayment);
+            }
+          }
         }
+
+        if (lastStatus !== "expired" && latestTicket.status === "expired") {
+          await Swal.fire({
+            icon: "warning",
+            title: "Giữ ghế đã hết hạn",
+            text: "Bạn có thể giữ ghế lại nếu vẫn muốn tiếp tục đặt vé.",
+            confirmButtonText: "Đóng",
+          });
+        }
+
+        lastStatus = latestTicket.status;
       } catch (error) {
         console.error("Ticket polling failed", error);
       }
-    }, 5000);
+    };
+
+    void poll();
+    const intervalId = window.setInterval(poll, 5000);
 
     return () => {
       cancelled = true;
       window.clearInterval(intervalId);
     };
-  }, [ticketRecord?.id, paymentDetails]);
+  }, [ticketRecord?.id, ticketRecord?.status]);
 
   const handleViewTicket = () => {
-    if (!ticketRecord || !scheduleInfo || !paymentDetails || status !== paymentDetails.successLabel) {
+    if (!ticketRecord || !scheduleInfo || ticketRecord.status !== "paid") {
       void Swal.fire({
         icon: "info",
-        title: "Vé chưa được xác nhận",
-        text: "Nhà xe đang kiểm tra thanh toán. Vui lòng đợi thêm ít phút.",
+        title: "Vé chưa khả dụng",
+        text: "Vui lòng hoàn tất thanh toán hoặc chờ nhà xe xác nhận.",
         confirmButtonText: "Đóng",
       });
       return;
@@ -393,7 +584,7 @@ const Payment = () => {
     );
   }
 
-  if (fetchError || !scheduleInfo || !paymentDetails) {
+  if (fetchError || !scheduleInfo) {
     return (
       <div className={styles.missingState}>
         <div className={styles.missingCard}>
@@ -407,29 +598,43 @@ const Payment = () => {
     );
   }
 
-  const canConfirm =
-    Boolean(paymentDetails) &&
-    status === paymentDetails?.pendingLabel &&
-    !submitting &&
-    seats.length > 0 &&
-    amount > 0;
+  const ticketIsActive =
+    ticketRecord && ["pending_payment", "waiting_confirmation"].includes(ticketRecord.status);
 
-  const canViewTicket =
-    Boolean(paymentDetails) &&
-    Boolean(ticketRecord) &&
-    status === paymentDetails?.successLabel;
+  const canStartNewHold =
+    !ticketIsActive && !creatingHold && seats.length > 0 && amount > 0 && Boolean(selectedMethod);
+
+  const primaryActionLabel = ticketIsActive
+    ? confirming
+      ? "Đang xác nhận..."
+      : "Tôi đã thanh toán"
+    : creatingHold
+    ? "Đang giữ ghế..."
+    : "Giữ ghế & thanh toán";
+
+  const primaryActionDisabled = ticketIsActive
+    ? !ticketRecord || !paymentRecord || confirming
+    : !canStartNewHold;
+
+  const primaryActionHandler = ticketIsActive ? handleConfirmPayment : handleCreateTicket;
+
+  const canViewTicket = Boolean(ticketRecord && ticketRecord.status === "paid");
+  const canCancelHold = Boolean(ticketIsActive && !cancelling);
+
+  const statusDisplay = status ? STATUS_LABELS[status] : "Chưa tạo yêu cầu";
+  const qrImageSource = paymentRecord?.qrCodeUrl ?? selectedMethod?.qrCodeUrl ?? undefined;
 
   return (
     <div className={styles.wrapper}>
       <div className={styles.leftColumn}>
         <section className={styles.infoCard}>
-          <header className={styles.tripHeader}>
+          <div className={`${styles.infoCardHeader} ${styles.tripHeader}`}>
             <div>
               <h1 className="h1">Thông tin chuyến</h1>
               <p className={styles.routeText}>{scheduleInfo.routeLabel}</p>
             </div>
             <span className={styles.plateBadge}>{scheduleInfo.busPlate}</span>
-          </header>
+          </div>
           <div className={styles.tripDetails}>
             <div className={styles.tripMeta}>
               <span className={styles.metaLabel}>Thời gian</span>
@@ -493,9 +698,9 @@ const Payment = () => {
         </section>
 
         <section className={styles.infoCard}>
-          <header>
+          <div className={styles.infoCardHeader}>
             <h2>Thông tin liên hệ</h2>
-          </header>
+          </div>
           <div className={styles.passengerDetails}>
             <div>
               <span className={styles.detailLabel}>Họ và tên</span>
@@ -511,53 +716,53 @@ const Payment = () => {
             </div>
           </div>
         </section>
-
       </div>
 
       <div className={styles.rightColumn}>
         <section className={styles.paymentCard}>
-          <header className={styles.paymentHeader}>
+          <div className={styles.paymentHeader}>
             <div>
               <h2>Chọn phương thức thanh toán</h2>
               <p>Quét mã QR sau khi chọn nhà cung cấp phù hợp.</p>
             </div>
-            {paymentDetails ? (
-              <span className={styles.activeProviderBadge}>{paymentDetails.provider}</span>
+            {selectedMethod ? (
+              <span className={styles.activeProviderBadge}>{selectedMethod.label}</span>
             ) : null}
-          </header>
+          </div>
           <div className={styles.paymentMethods}>
-            {paymentOptions.map((option) => {
-              const isActive = option.id === paymentDetails?.id;
+            {paymentMethods.map((method) => {
+              const isActive = method.id === selectedMethodId;
               return (
                 <button
-                  key={option.id}
+                  key={method.id}
                   type="button"
                   className={`${styles.paymentMethod} ${
                     isActive ? styles.paymentMethodActive : ""
                   }`}
-                  onClick={() => handleSelectPayment(option.id)}
-                  disabled={submitting}
+                  onClick={() => handleSelectPayment(method.id)}
+                  disabled={creatingHold || confirming}
                   aria-pressed={isActive}
                 >
-                  <span className={styles.paymentMethodName}>{option.provider}</span>
-                  {option.description ? (
-                    <span className={styles.paymentMethodDescription}>{option.description}</span>
+                  <span className={styles.paymentMethodName}>{method.label}</span>
+                  {method.description ? (
+                    <span className={styles.paymentMethodDescription}>{method.description}</span>
                   ) : null}
                 </button>
               );
             })}
           </div>
-          {paymentDetails ? (
-            <img
-              src={paymentDetails.qrCodeUrl}
-              alt={`QR ${paymentDetails.provider}`}
-              className={styles.qrImage}
-            />
+          {qrImageSource ? (
+            <img src={qrImageSource} alt="QR thanh toán" className={styles.qrImage} />
           ) : null}
           <div className={`${styles.statusBox} ${statusToneClass()}`}>
             <span>Trạng thái</span>
-            <strong>{status}</strong>
+            <strong>{statusDisplay}</strong>
           </div>
+          {ticketRecord?.holdExpiresAt && status === "pending_payment" ? (
+            <div className={styles.statusHint}>
+              Giữ ghế còn: <strong>{holdCountdown}</strong>
+            </div>
+          ) : null}
           <div className={styles.totalSummary}>
             <span>Tổng tiền</span>
             <strong>{formatCurrency(amount)}</strong>
@@ -567,11 +772,11 @@ const Payment = () => {
               type="button"
               className={styles.confirmButton}
               onClick={() => {
-                void handleConfirm();
+                void primaryActionHandler();
               }}
-              disabled={!canConfirm}
+              disabled={primaryActionDisabled}
             >
-              {submitting ? "Đang xử lý..." : "Tôi đã thanh toán"}
+              {primaryActionLabel}
             </button>
             <button
               type="button"
@@ -581,7 +786,19 @@ const Payment = () => {
             >
               {canViewTicket ? "Xem vé" : "Chờ xác nhận"}
             </button>
-            <button type="button" className={styles.backButton} onClick={handleBack}>
+            {canCancelHold ? (
+              <button
+                type="button"
+                className={styles.cancelButton}
+                onClick={() => {
+                  void handleCancelTicket();
+                }}
+                disabled={cancelling}
+              >
+                {cancelling ? "Đang hủy..." : "Hủy yêu cầu"}
+              </button>
+            ) : null}
+            <button type="button" className={styles.backButton} onClick={() => void handleBack()}>
               Quay lại chọn ghế
             </button>
           </div>

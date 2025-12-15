@@ -29,8 +29,8 @@
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
 }
 
-.infoCard header,
-.paymentCard header {
+
+.infoCardHeader {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -42,9 +42,9 @@
   gap: 18px;
 }
 
-.infoCard header h1,
-.infoCard header h2,
-.paymentCard header h2 {
+.infoCardHeader h1,
+.infoCardHeader h2,
+.paymentHeader h2 {
   margin: 0;
   color: #0f172a;
   font-size: 20px;
@@ -100,7 +100,7 @@
   box-shadow: 0 10px 18px rgba(148, 197, 255, 0.35);
 }
 
-.infoCard header span {
+.infoCardHeader span {
   font-size: 13px;
   color: #475569;
 }
@@ -376,6 +376,27 @@
   box-shadow: none;
 }
 
+.statusCancelled {
+  background: #ffffff;
+  color: #b91c1c;
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  box-shadow: none;
+}
+
+.statusExpired {
+  background: #ffffff;
+  color: #be123c;
+  border: 1px solid rgba(244, 114, 182, 0.45);
+  box-shadow: none;
+}
+
+.statusHint {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 12px;
+  color: #1d4ed8;
+}
+
 .actions {
   display: flex;
   flex-direction: column;
@@ -434,6 +455,30 @@
 .viewTicketButton:disabled {
   cursor: not-allowed;
   color: #94a3b8;
+  border-color: rgba(148, 163, 184, 0.4);
+  background-color: #f8fafc;
+}
+
+.cancelButton {
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  border-radius: 12px;
+  padding: 10px 16px;
+  background-color: #fff1f2;
+  color: #b91c1c;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.cancelButton:hover {
+  background-color: #fee2e2;
+  border-color: rgba(239, 68, 68, 0.7);
+}
+
+.cancelButton:disabled {
+  cursor: not-allowed;
+  color: #9ca3af;
   border-color: rgba(148, 163, 184, 0.4);
   background-color: #f8fafc;
 }

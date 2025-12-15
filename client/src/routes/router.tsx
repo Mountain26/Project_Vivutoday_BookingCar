@@ -1,17 +1,22 @@
 import { createBrowserRouter } from "react-router-dom";
-import App from "../App.tsx";
+import Station from "../pages/Station.tsx";
+import PostStation from "../pages/PostStation.tsx";
 import Payment from "../pages/Payment";
 import SeatSelection from "../pages/SeatSelection";
 import Ticket from "../pages/Ticket.tsx";
 import Introduce from "../pages/Introduce.tsx";
 import BookingSuccess from "../pages/BookingSuccess";
+import Information from "../pages/Information.tsx";
+import CheckTicket from "../pages/CheckTicket.tsx";
+import Auth from "../pages/Auth.tsx";
+import Profile from "../pages/Profile.tsx";
 
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <App />,
-    children: [
-      {
+    element: <Auth />,
+  },
+  {
         path: "seat-selection",
         element: <SeatSelection />,
       },
@@ -23,8 +28,6 @@ const router = createBrowserRouter([
         path: "booking-success",
         element: <BookingSuccess />,
       },
-    ],
-  },
   {
     path: "/ticket",
     element: <Ticket />,
@@ -32,6 +35,30 @@ const router = createBrowserRouter([
   {
     path: "/introduce",
     element: <Introduce />,
+  },
+  {
+    path: "/station",
+    element: <Station />,
+  },
+  {
+    path: "/post",
+    element: <PostStation />,
+  },
+  {
+    path: "/information",
+    element: <Information />,
+  },
+  {
+    path: "/check-ticket",
+    element: <CheckTicket />,
+  },
+  {
+    path: "/login",
+    element: <Auth />,
+  },
+  {
+    path: "/profile",
+    element: <Profile />,
   },
 ]);
 

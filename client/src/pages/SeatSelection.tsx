@@ -37,7 +37,6 @@ type SchedulePayload = {
   defaultPickUpStationId?: string;
   defaultDropOffStationId?: string;
   seatMapId: string;
-  paymentId: string;
 };
 
 type SeatMapPayload = {
@@ -269,7 +268,6 @@ const SeatSelection = () => {
     navigate("/payment", {
       state: {
         scheduleId: scheduleData.id,
-        paymentId: scheduleData.paymentId,
         selectedSeats,
         totalAmount,
         passengerInfo: {
