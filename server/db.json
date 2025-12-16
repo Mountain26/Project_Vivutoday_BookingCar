@@ -3062,68 +3062,6 @@
       "phone": "038 905 1736"
     }
   ],
-  "companies": [
-    {
-      "id": "1",
-      "name": "Phương Huy",
-      "email": "info@phuonghuy.vn",
-      "phone": "0900 000 001",
-      "address": "Hà Nội",
-      "licenseNumber": "GPKD-001234",
-      "licenseExpiry": "2026-12-31",
-      "status": "active"
-    },
-    {
-      "id": "2",
-      "name": "Hoàng Anh",
-      "email": "contact@hoanganh.vn",
-      "phone": "0900 000 002",
-      "address": "Hải Phòng",
-      "licenseNumber": "GPKD-001235",
-      "licenseExpiry": "2026-11-30",
-      "status": "active"
-    },
-    {
-      "id": "3",
-      "name": "Anh Huy",
-      "email": "support@anhhuy.vn",
-      "phone": "0900 000 003",
-      "address": "Hải Phòng",
-      "licenseNumber": "GPKD-001236",
-      "licenseExpiry": "2025-10-15",
-      "status": "active"
-    },
-    {
-      "id": "4",
-      "name": "Cát Bà Express",
-      "email": "info@catbaexpress.vn",
-      "phone": "0900 000 004",
-      "address": "Hải Phòng",
-      "licenseNumber": "GPKD-001237",
-      "licenseExpiry": "2025-09-01",
-      "status": "inactive"
-    },
-    {
-      "id": "5",
-      "name": "Bằng Phấn",
-      "email": "info@bangphan.vn",
-      "phone": "0900 000 005",
-      "address": "Hà Nội",
-      "licenseNumber": "GPKD-001238",
-      "licenseExpiry": "2025-08-20",
-      "status": "active"
-    },
-    {
-      "id": "6",
-      "name": "Hoàng Long",
-      "email": "info@hoanglong.vn",
-      "phone": "0900 000 006",
-      "address": "Hà Nội",
-      "licenseNumber": "GPKD-001239",
-      "licenseExpiry": "2026-01-31",
-      "status": "active"
-    }
-  ],
   "vehicles": [
     {
       "id": "1",
