@@ -100,8 +100,14 @@ function Ticket() {
 
   // eslint-disable-next-line react-hooks/preserve-manual-memoization
   const trips = useMemo(() => {
-    const toMinutes = (hhmm: string) => {
-      const [h, m] = hhmm.split(":").map(Number);
+    const toMinutes = (hhmm?: string) => {
+      if (!hhmm || typeof hhmm !== "string" || !hhmm.includes(":")) {
+        return Number.NaN;
+      }
+      const [hStr, mStr] = hhmm.split(":");
+      const h = Number(hStr);
+      const m = Number(mStr);
+      if (Number.isNaN(h) || Number.isNaN(m)) return Number.NaN;
       return h * 60 + m;
     };
     const normalizeBrand = (b: string) => {
@@ -167,6 +173,7 @@ function Ticket() {
       );
     filtered = filtered.filter((t) => {
       const dep = toMinutes(t.departTime);
+      if (Number.isNaN(dep)) return false;
       return dep >= timeRange[0] && dep <= timeRange[1];
     });
     filtered = filtered.filter(
@@ -178,13 +185,21 @@ function Ticket() {
     else if (sortPrice === "Giá giảm dần")
       filtered = [...filtered].sort((a, b) => b.price - a.price);
     else if (sortTime === "Giờ đi")
-      filtered = [...filtered].sort(
-        (a, b) => toMinutes(a.departTime) - toMinutes(b.departTime)
-      );
+      filtered = [...filtered].sort((a, b) => {
+        const aM = toMinutes(a.departTime);
+        const bM = toMinutes(b.departTime);
+        const aVal = Number.isNaN(aM) ? Number.MAX_SAFE_INTEGER : aM;
+        const bVal = Number.isNaN(bM) ? Number.MAX_SAFE_INTEGER : bM;
+        return aVal - bVal;
+      });
     else if (sortTime === "Giờ đến")
-      filtered = [...filtered].sort(
-        (a, b) => toMinutes(a.arriveTime) - toMinutes(b.arriveTime)
-      );
+      filtered = [...filtered].sort((a, b) => {
+        const aM = toMinutes(a.arriveTime);
+        const bM = toMinutes(b.arriveTime);
+        const aVal = Number.isNaN(aM) ? Number.MAX_SAFE_INTEGER : aM;
+        const bVal = Number.isNaN(bM) ? Number.MAX_SAFE_INTEGER : bM;
+        return aVal - bVal;
+      });
 
     const mapped = filtered.map((t) => ({
       ...t,
@@ -559,17 +574,15 @@ function Ticket() {
                     <div className={styles.detailsExpanded}>
                       <div className={styles.tabs}>
                         <div
-                          className={`${styles.tab} ${
-                            activeTab === "image" ? styles.activeTab : ""
-                          }`}
+                          className={`${styles.tab} ${activeTab === "image" ? styles.activeTab : ""
+                            }`}
                           onClick={() => setActiveTab("image")}
                         >
                           Hình ảnh
                         </div>
                         <div
-                          className={`${styles.tab} ${
-                            activeTab === "cancel" ? styles.activeTab : ""
-                          }`}
+                          className={`${styles.tab} ${activeTab === "cancel" ? styles.activeTab : ""
+                            }`}
                           onClick={() => setActiveTab("cancel")}
                         >
                           Phí hủy
@@ -684,9 +697,8 @@ function Ticket() {
                   <button
                     key={`p-${n}`}
                     onClick={() => setPage(n)}
-                    className={`${styles.pageBtn} ${styles.pageBtnCircle} ${
-                      n === page ? styles.pageActive : styles.pageInactive
-                    }`}
+                    className={`${styles.pageBtn} ${styles.pageBtnCircle} ${n === page ? styles.pageActive : styles.pageInactive
+                      }`}
                   >
                     {n}
                   </button>

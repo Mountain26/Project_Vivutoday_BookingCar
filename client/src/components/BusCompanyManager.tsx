@@ -10,6 +10,8 @@ interface BusCompany {
   email: string;
   phone: string;
   address: string;
+  description?: string;
+  image?: string;
   licenseNumber: string;
   licenseExpiry: string;
   status: "active" | "inactive";
@@ -27,6 +29,8 @@ export function BusCompanyManager() {
     email: "",
     phone: "",
     address: "",
+    description: "",
+    image: "",
     licenseNumber: "",
     licenseExpiry: "",
     status: "active" as "active" | "inactive",
@@ -46,6 +50,8 @@ export function BusCompanyManager() {
       email: "",
       phone: "",
       address: "",
+      description: "",
+      image: "",
       licenseNumber: "",
       licenseExpiry: "",
       status: "active",
@@ -60,6 +66,8 @@ export function BusCompanyManager() {
       email: company.email,
       phone: company.phone,
       address: company.address,
+      description: company.description || "",
+      image: company.image || "",
       licenseNumber: company.licenseNumber,
       licenseExpiry: company.licenseExpiry,
       status: company.status,
@@ -72,7 +80,7 @@ export function BusCompanyManager() {
       axios
         .delete(`http://localhost:8080/companies/${id}`)
         .then(() => setCompanies((prev) => prev.filter((c) => c.id !== id)))
-        .catch(() => {});
+        .catch(() => { });
     }
   };
 
@@ -118,7 +126,7 @@ export function BusCompanyManager() {
       axios
         .post("http://localhost:8080/companies", newCompany)
         .then((res) => setCompanies((prev) => [...prev, res.data]))
-        .catch(() => {});
+        .catch(() => { });
     }
     setIsModalOpen(false);
   };
@@ -128,12 +136,14 @@ export function BusCompanyManager() {
       .get("http://localhost:8080/companies")
       .then((res) =>
         setCompanies(
-          (res.data || []).map((c: any) => ({
+          (res.data || []).map((c: Partial<BusCompany>) => ({
             id: String(c.id),
             name: c.name || "",
             email: c.email || "",
             phone: c.phone || "",
             address: c.address || "",
+            description: c.description || "",
+            image: c.image || "",
             licenseNumber: c.licenseNumber || "",
             licenseExpiry: c.licenseExpiry || "",
             status: (c.status === "inactive" ? "inactive" : "active") as
@@ -177,11 +187,10 @@ export function BusCompanyManager() {
                 <div>
                   <h3 className="text-strong">{company.name}</h3>
                   <span
-                    className={`chip ${
-                      company.status === "active"
-                        ? "chip--green"
-                        : "chip--neutral"
-                    }`}
+                    className={`chip ${company.status === "active"
+                      ? "chip--green"
+                      : "chip--neutral"
+                      }`}
                   >
                     {company.status === "active"
                       ? "Hoạt động"
@@ -204,6 +213,10 @@ export function BusCompanyManager() {
                 <span className="label">Địa chỉ:</span>
                 <span className="text-strong-sm">{company.address || "-"}</span>
               </div>
+              <div className="bcm-row">
+                <span className="label">Mô tả:</span>
+                <span className="text-strong-sm">{company.description || "-"}</span>
+              </div>
             </div>
 
             <div className="bcm-license">
@@ -223,8 +236,8 @@ export function BusCompanyManager() {
                   <span className="text-strong-sm">
                     {company.licenseExpiry
                       ? new Date(company.licenseExpiry).toLocaleDateString(
-                          "vi-VN"
-                        )
+                        "vi-VN"
+                      )
                       : "-"}
                   </span>
                 </div>
@@ -313,6 +326,16 @@ export function BusCompanyManager() {
                 </div>
               </div>
               <div className="form-row">
+                <label className="form-label">Ảnh (URL)</label>
+                <input
+                  type="url"
+                  value={formData.image}
+                  onChange={(e) => setFormData({ ...formData, image: e.target.value })}
+                  className="input"
+                  placeholder="Ví dụ: https://example.com/logo.png"
+                />
+              </div>
+              <div className="form-row">
                 <label className="form-label">Địa chỉ</label>
                 <input
                   type="text"
@@ -322,6 +345,18 @@ export function BusCompanyManager() {
                   }
                   className="input"
                   required
+                />
+              </div>
+              <div className="form-row">
+                <label className="form-label">Mô tả (địa chỉ cụ thể)</label>
+                <input
+                  type="text"
+                  value={formData.description}
+                  onChange={(e) =>
+                    setFormData({ ...formData, description: e.target.value })
+                  }
+                  className="input"
+                  placeholder="Ví dụ: 123 Phố Huế, Hai Bà Trưng, Hà Nội"
                 />
               </div>
               <div className="form-row form-row--two">

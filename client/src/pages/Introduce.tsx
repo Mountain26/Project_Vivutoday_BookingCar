@@ -7,6 +7,7 @@ import mascotCenter from "../assets/img/fbb546e6d246960afda6640bef5e86ebac2a73e0
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { useEffect, useState, useCallback } from "react";
+import Swal from "sweetalert2";
 import VanNAm from "../assets/img/VanNam.png";
 import ThanhNhung from "../assets/img/ThanhNhung.png";
 import XuanQuynh from "../assets/img/XuanQuynh.png";
@@ -26,6 +27,7 @@ type Review = {
     comment: string;
     avatarKey?: string;
     avatarUrl?: string;
+    approved?: boolean;
 };
 const AVATAR_MAP: Record<string, string> = {
     // Keys khớp với dữ liệu server (customerReviews.avatarKey)
@@ -57,6 +59,7 @@ function Introduce() {
         rating: 5,
         comment: "",
     });
+    const [contactRating, setContactRating] = useState<number>(5);
     const [isDeleteOpen, setIsDeleteOpen] = useState(false);
     const [deletingIndex, setDeletingIndex] = useState<number | null>(null);
     const apiBase = import.meta.env.VITE_API_URL || "http://localhost:8080";
@@ -72,32 +75,46 @@ function Introduce() {
     const prevReview = () => setActiveIndex((i) => clampIndex(i - 1));
     const goTo = (i: number) => setActiveIndex(clampIndex(i));
 
-    // Auto-play carousel
+    // Load reviews function + initial load
+    const loadReviews = useCallback(async () => {
+        try {
+            setLoading(true);
+            const res = await fetch(`${apiBase}/customerReviews`);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data: Review[] = await res.json();
+            const approvedOnly = data.filter((r) => r.approved !== false);
+            const withAvatars = approvedOnly.map((r) => ({
+                ...r,
+                avatarUrl: r.avatarUrl || (r.avatarKey ? AVATAR_MAP[r.avatarKey] : undefined),
+            }));
+            setReviews(withAvatars);
+            setActiveIndex(0);
+            setError(null);
+        } catch (e: unknown) {
+            const msg = e instanceof Error ? e.message : String(e);
+            setError(msg || "Không tải được đánh giá");
+        } finally {
+            setLoading(false);
+        }
+    }, [apiBase]);
+
     useEffect(() => {
-        const api = import.meta.env.VITE_API_URL || "http://localhost:8080";
-        const url = `${api}/customerReviews`;
-        (async () => {
-            try {
-                setLoading(true);
-                const res = await fetch(url);
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                const data: Review[] = await res.json();
-                const withAvatars = data.map((r) => ({
-                    ...r,
-                    // Ưu tiên avatarUrl từ server; nếu không có thì tra theo avatarKey
-                    avatarUrl: r.avatarUrl || (r.avatarKey ? AVATAR_MAP[r.avatarKey] : undefined),
-                }));
-                setReviews(withAvatars);
-                setActiveIndex(0);
-                setError(null);
-            } catch (e: unknown) {
-                const msg = e instanceof Error ? e.message : String(e);
-                setError(msg || "Không tải được đánh giá");
-            } finally {
-                setLoading(false);
-            }
-        })();
-    }, []);
+        loadReviews();
+    }, [loadReviews]);
+
+    // Refresh when admin toggles visibility (custom event or storage) and on window focus
+    useEffect(() => {
+        const onStorage = (e: StorageEvent) => {
+            if (e.key === "reviews-updated") loadReviews();
+        };
+        const onFocus = () => { loadReviews(); };
+        window.addEventListener("storage", onStorage);
+        window.addEventListener("focus", onFocus);
+        return () => {
+            window.removeEventListener("storage", onStorage);
+            window.removeEventListener("focus", onFocus);
+        };
+    }, [loadReviews]);
 
     useEffect(() => {
         if (reviews.length === 0) return;
@@ -268,7 +285,22 @@ function Introduce() {
                                         alt={reviews[activeIndex].name}
                                     />
                                 ) : (
-                                    <div className={styles.avatar} aria-hidden="true"></div>
+                                    <div className={styles.avatar} aria-hidden="true" style={{
+                                        display: "flex",
+                                        alignItems: "center",
+                                        justifyContent: "center",
+                                        fontWeight: 700,
+                                        color: "#111827",
+                                        background: "#E5E7EB",
+                                    }}>
+                                        {(() => {
+                                            const name = (reviews[activeIndex]?.name || "").trim();
+                                            if (!name) return "?";
+                                            const parts = name.split(/\s+/);
+                                            const last = parts[parts.length - 1] || "";
+                                            return (last.charAt(0) || "?").toUpperCase();
+                                        })()}
+                                    </div>
                                 )}
                                 <div className={styles.tMeta}>
                                     <strong className={styles.tName}>{reviews[activeIndex]?.name || ""}</strong>
@@ -354,6 +386,16 @@ function Introduce() {
                             const email = String(formData.get("email") || "").trim();
                             const phone = String(formData.get("phone") || "").trim();
                             const subject = String(formData.get("subject") || "").trim();
+                            const rating = Math.min(5, Math.max(1, Number.isFinite(contactRating) ? contactRating : 5));
+                            // Basic validation: all fields required
+                            if (!fullName || !email || !phone || !subject || !rating) {
+                                Swal.fire({
+                                    icon: "error",
+                                    title: "Oops...",
+                                    text: "Bạn chưa hoàn thành form!",
+                                });
+                                return;
+                            }
                             const entry: Contact = {
                                 fullName,
                                 email,
@@ -361,16 +403,47 @@ function Introduce() {
                                 subject,
                                 createdAt: new Date().toISOString(),
                             };
-                            try {
-                                const raw = localStorage.getItem("contacts");
-                                const arr = raw ? JSON.parse(raw) : [];
-                                const next = [entry, ...arr];
-                                localStorage.setItem("contacts", JSON.stringify(next));
-                            } catch (err) {
-                                console.warn("Không thể lưu localStorage:", err);
-                            }
-                            form.reset();
-                            alert("Đã gửi liên hệ và lưu vào danh sách!");
+                            // Tạo một đánh giá chờ duyệt trong customerReviews
+                            const reviewPayload = {
+                                name: fullName,
+                                country: "Việt Nam",
+                                rating,
+                                comment: subject,
+                                approved: false,
+                                createdAt: new Date().toISOString(),
+                            };
+                            const saveReview = fetch(`${apiBase}/customerReviews`, {
+                                method: "POST",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify(reviewPayload),
+                            });
+                            const saveContact = fetch(`${apiBase}/contacts`, {
+                                method: "POST",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify(entry),
+                            });
+                            Promise.all([saveReview, saveContact])
+                                .then(([r1, r2]) => {
+                                    if (!r1.ok) throw new Error(`HTTP ${r1.status}`);
+                                    if (!r2.ok) throw new Error(`HTTP ${r2.status}`);
+                                    return Promise.all([r1.json().catch(() => null), r2.json().catch(() => null)]);
+                                })
+                                .then(() => {
+                                    form.reset();
+                                    Swal.fire({
+                                        icon: "success",
+                                        title: "Cảm ơn bạn! Đánh giá sẽ được duyệt sớm.",
+                                        showConfirmButton: false,
+                                        timer: 1800,
+                                    });
+                                })
+                                .catch(() => {
+                                    Swal.fire({
+                                        icon: "error",
+                                        title: "Oops...",
+                                        text: "Gửi không thành công. Vui lòng thử lại!",
+                                    });
+                                });
                         }}
                     >
                         <label>
@@ -389,6 +462,35 @@ function Introduce() {
                             <span>Tin Nhắn:</span>
                             <input type="text" name="subject" placeholder="Nhập tiêu đề tin nhắn" />
                         </label>
+                        <div>
+                            <label>
+                                <span>Đánh giá:</span>
+                            </label>
+
+                            <div style={{ display: "inline-flex", gap: 4, marginLeft: 8 }}>
+                                {Array.from({ length: 5 }, (_, i) => (
+                                    <button
+                                        type="button"
+                                        key={i}
+                                        onClick={() => setContactRating(i + 1)}
+                                        aria-label={`Chọn ${i + 1} sao`}
+                                        style={{
+                                            width: 20,
+                                            height: 20,
+                                            lineHeight: "20px",
+                                            textAlign: "center",
+                                            border: "none",
+                                            background: "transparent",
+                                            cursor: "pointer",
+                                            color: i < contactRating ? "#1DA1F2" : "#A7C7E7",
+                                            fontSize: 18,
+                                        }}
+                                    >
+                                        ★
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
                         <button className={styles.contactSubmit}>Gửi ngay</button>
                     </form>
 
