@@ -38,7 +38,7 @@ header {
 }
 
 .this-page {
-    color: white;
+    color: white !important;
     border-radius: 10px;
     padding: 10px;
     background-color: #1190D4;
@@ -146,6 +146,7 @@ header {
     border: none;
     border-radius: 20px;
     outline: none;
+    background-color: white;
 }
 
 /* Responsive toggles for nav */
