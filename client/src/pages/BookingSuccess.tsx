@@ -42,14 +42,29 @@ const BookingSuccess = () => {
 
   const { ticket, schedule, passengerInfo, seats, totalAmount, pickUpStation, dropOffStation } = state;
 
+  const handleBookMore = () => {
+    const navigationState = {
+      scheduleId: schedule.id,
+      passengerInfo: {
+        phone: passengerInfo.phone,
+        fullName: passengerInfo.fullName,
+        email: passengerInfo.email,
+        pickUpStationId: pickUpStation?.id ?? passengerInfo.pickUpStationId,
+        dropOffStationId: dropOffStation?.id ?? passengerInfo.dropOffStationId,
+      },
+    };
+
+    navigate("/seat-selection", { state: navigationState });
+  };
+
   return (
     <div className={styles.wrapper}>
       <section className={styles.card}>
-        <header className={styles.header}>
+        <div className={styles.header}>
           <h1>Đặt vé thành công</h1>
           <p>Mã vé của bạn</p>
           <span className={styles.ticketCode}>{ticket.ticketCode}</span>
-        </header>
+        </div>
 
         <div className={styles.section}>
           <h2>Thông tin chuyến đi</h2>
@@ -127,7 +142,7 @@ const BookingSuccess = () => {
         </div>
 
         <div className={styles.actions}>
-          <button type="button" onClick={() => navigate("/seat-selection")}>Đặt thêm vé</button>
+          <button type="button" onClick={handleBookMore}>Đặt thêm vé</button>
           <button type="button" onClick={() => navigate("/ticket", { state: { ticketCode: ticket.ticketCode } })}>
             Xem lịch sử vé
           </button>
