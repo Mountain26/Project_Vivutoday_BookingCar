@@ -79,12 +79,28 @@ function Header() {
                 </Link>
               </li>
               <li>
-                <Link to="/station">
+                <Link
+                  className={
+                    location.pathname === "/station"
+                      ? styles["this-page"]
+                      : ""
+                  }
+                  to="/station"
+                >
                   <label htmlFor="menu-toggle">BẾN XE</label>
                 </Link>
               </li>
               <li>
-                <label htmlFor="menu-toggle">TUYẾN ĐƯỜNG</label>
+                <Link
+                  className={
+                    location.pathname === "/routes"
+                      ? styles["this-page"]
+                      : ""
+                  }
+                  to="/routes"
+                >
+                  <label htmlFor="menu-toggle">TUYẾN ĐƯỜNG</label>
+                </Link>
               </li>
               <li
                 className={

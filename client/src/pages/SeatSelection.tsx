@@ -5,7 +5,7 @@ import { Phone, User, Mail, MapPin } from "lucide-react";
 
 type SeatType = "normal" | "vip";
 
-type SeatStatus = "available" | "booked";
+type SeatStatus = "available" | "booked" | "holding";
 
 type Seat = {
   id: string;
@@ -63,22 +63,44 @@ type SeatMapPayload = {
   seatCatalog: Seat[];
 };
 
+type SeatSelectionState = {
+  scheduleId?: string;
+  selectedSeatIds?: string[];
+  passengerInfo?: {
+    phone?: string;
+    fullName?: string;
+    email?: string;
+    pickUpStationId?: string;
+    dropOffStationId?: string;
+  };
+};
+
 const API_BASE_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8080";
 const DEFAULT_SCHEDULE_ID = "1";
 
 const SeatSelection = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const navigationState = useMemo<SeatSelectionState | null>(
+    () => (location.state as SeatSelectionState | null) ?? null,
+    [location.state]
+  );
   const [scheduleData, setScheduleData] = useState<SchedulePayload | null>(null);
   const [seatMapData, setSeatMapData] = useState<SeatMapPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [fetchError, setFetchError] = useState("");
-  const [selectedSeatIds, setSelectedSeatIds] = useState<string[]>([]);
-  const [phone, setPhone] = useState("");
-  const [fullName, setFullName] = useState("");
-  const [email, setEmail] = useState("");
-  const [pickUpStation, setPickUpStation] = useState("");
-  const [dropOffStation, setDropOffStation] = useState("");
+  const [selectedSeatIds, setSelectedSeatIds] = useState<string[]>(
+    () => navigationState?.selectedSeatIds ?? []
+  );
+  const [phone, setPhone] = useState(() => navigationState?.passengerInfo?.phone ?? "");
+  const [fullName, setFullName] = useState(() => navigationState?.passengerInfo?.fullName ?? "");
+  const [email, setEmail] = useState(() => navigationState?.passengerInfo?.email ?? "");
+  const [pickUpStation, setPickUpStation] = useState(
+    () => navigationState?.passengerInfo?.pickUpStationId ?? ""
+  );
+  const [dropOffStation, setDropOffStation] = useState(
+    () => navigationState?.passengerInfo?.dropOffStationId ?? ""
+  );
   const [pickUpOptions, setPickUpOptions] = useState<StationOption[]>([]);
   const [dropOffOptions, setDropOffOptions] = useState<StationOption[]>([]);
   const [touchedFields, setTouchedFields] = useState<{
@@ -93,11 +115,10 @@ const SeatSelection = () => {
   const [formError, setFormError] = useState("");
 
   const scheduleId = useMemo(() => {
-    const stateData = (location.state as { scheduleId?: string } | null) ?? null;
-    const stateId = stateData?.scheduleId;
+    const stateId = navigationState?.scheduleId;
     const queryId = new URLSearchParams(location.search).get("scheduleId");
     return stateId ?? queryId ?? DEFAULT_SCHEDULE_ID;
-  }, [location.search, location.state]);
+  }, [location.search, navigationState?.scheduleId]);
 
   useEffect(() => {
     const fetchSchedule = async () => {
@@ -254,8 +275,21 @@ const SeatSelection = () => {
         setSeatMapData(seatMap);
         setPickUpOptions(computedPickUps);
         setDropOffOptions(computedDropOffs);
-        setPickUpStation(defaultPickUpId);
-        setDropOffStation(defaultDropOffId);
+
+        const requestedPickUpId = navigationState?.passengerInfo?.pickUpStationId;
+        const requestedDropOffId = navigationState?.passengerInfo?.dropOffStationId;
+
+        const resolvedPickUpId =
+          (requestedPickUpId && computedPickUps.some((station) => station.id === requestedPickUpId)
+            ? requestedPickUpId
+            : defaultPickUpId) ?? "";
+        const resolvedDropOffId =
+          (requestedDropOffId && computedDropOffs.some((station) => station.id === requestedDropOffId)
+            ? requestedDropOffId
+            : defaultDropOffId) ?? "";
+
+        setPickUpStation(resolvedPickUpId);
+        setDropOffStation(resolvedDropOffId);
         setFetchError("");
       } catch (error) {
         console.error("SeatSelection load error", error);
@@ -270,7 +304,25 @@ const SeatSelection = () => {
     };
 
     void fetchSchedule();
-  }, [scheduleId]);
+  }, [scheduleId, navigationState]);
+
+  useEffect(() => {
+    if (!seatMapData) {
+      return;
+    }
+
+    const validSeatIds = new Set(
+      seatMapData.seatCatalog.filter((seat) => seat.status === "available").map((seat) => seat.id)
+    );
+
+    setSelectedSeatIds((current) => {
+      const filtered = current.filter((seatId) => validSeatIds.has(seatId));
+      if (filtered.length === current.length && filtered.every((id, index) => id === current[index])) {
+        return current;
+      }
+      return filtered;
+    });
+  }, [seatMapData]);
 
   const trimmedPhone = phone.trim();
   const trimmedFullName = fullName.trim();
@@ -364,7 +416,7 @@ const SeatSelection = () => {
 
   const handleSeatToggle = (seatId: string) => {
     const seat = seatCatalogMap[seatId];
-    if (!seat || seat.status === "booked") {
+    if (!seat || seat.status !== "available") {
       return;
     }
 
@@ -507,7 +559,7 @@ const SeatSelection = () => {
 
                     const isSelected = selectedSeatIds.includes(seat.id);
                     const seatStatusClass =
-                      seat.status === "booked"
+                      seat.status !== "available"
                         ? styles.seatBooked
                         : isSelected
                         ? styles.seatSelected

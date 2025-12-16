@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import "../styles/login.css";
 import logo from "../assets/img/icon_vivutoday.png"; // logo VivuToday
+import mockAuth from "../api/mockAuth";
+import OTPInput from "../components/OTPInput";
 
 const API_URL = "http://localhost:8080"; // đổi port nếu json-server chạy khác
 
@@ -184,69 +186,32 @@ function Auth() {
       return;
     }
 
-    const today = getTodayString();
-
-    const bodyToSend = {
-      first_name,
-      last_name,
-      email,
-      password,
-      phone,
-      status: "active",
-      created_at: today,
-      updated_at: today,
-    };
-
     try {
-      // Tạo user trong db.json
-      const res = await fetch(`${API_URL}/users`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(bodyToSend),
+      // use client-side mockAuth to create user and return mock OTP
+      const res = await mockAuth.registerWithOtp({
+        first_name,
+        last_name,
+        email,
+        phone,
+        password,
       });
 
-      if (!res.ok) {
+      if (!res.success) {
         setRegisterErrors((prev) => ({
           ...prev,
-          general: "Đăng ký thất bại (lỗi server)!",
+          general: res.message || "Đăng ký thất bại",
         }));
         return;
       }
 
-      const createdUser = (await res.json()) as User;
-
-      // Gán role CUSTOMER (id = 1) trong bảng user_role
-      await fetch(`${API_URL}/user_role`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          user_id: createdUser.id,
-          role_id: 1,
-        }),
-      });
-
+      const createdUser = res.user!;
       setUsers((prev) => [...prev, createdUser]);
 
-      showSuccess("Đăng ký thành công!");
-      setRegisterData({
-        first_name: "",
-        last_name: "",
-        email: "",
-        password: "",
-        phone: "",
-      });
-      setRegisterErrors({
-        first_name: "",
-        last_name: "",
-        email: "",
-        password: "",
-        phone: "",
-        general: "",
-      });
+      // show OTP modal for verification (client-only mock)
+      setRegisterOtpMock(res.mockOtp || "");
+      setRegisterIdentifier(email || phone);
+      setRegisterOtpError("");
+      setShowRegisterOtpModal(true);
     } catch (error) {
       console.error("Lỗi đăng ký", error);
       setRegisterErrors((prev) => ({
@@ -371,6 +336,126 @@ function Auth() {
     }
   }
 
+  // OTP login flow
+  const [showOtpModal, setShowOtpModal] = useState(false);
+  const [otpMock, setOtpMock] = useState("");
+  const [otpError, setOtpError] = useState("");
+  // OTP register flow
+  const [showRegisterOtpModal, setShowRegisterOtpModal] = useState(false);
+  const [registerOtpMock, setRegisterOtpMock] = useState("");
+  const [registerOtpError, setRegisterOtpError] = useState("");
+  const [registerIdentifier, setRegisterIdentifier] = useState("");
+
+  async function handleSendOtp() {
+    const identifier = loginIdentifier.trim();
+    if (!identifier) {
+      setLoginErrors((prev) => ({
+        ...prev,
+        identifier: "Nhập email hoặc phone trước",
+      }));
+      return;
+    }
+    const res = await mockAuth.sendOtp(identifier);
+    if (!res.success) {
+      setLoginErrors((prev) => ({
+        ...prev,
+        general: res.message || "Gửi OTP thất bại",
+      }));
+      return;
+    }
+    // show mock OTP for developer (only client-side mock)
+    setOtpMock(res.mockOtp || "");
+    setOtpError("");
+    setShowOtpModal(true);
+    // also show a small alert to user that OTP sent
+    showSuccess("OTP đã được gửi (mock)");
+  }
+
+  async function handleOtpComplete(code: string) {
+    const identifier = loginIdentifier.trim();
+    const v = await mockAuth.verifyOtp(identifier, code);
+    if (!v.success) {
+      setOtpError(v.message || "OTP không đúng");
+      return;
+    }
+    const user = v.user!;
+    const roleName = await getUserRoleName(user.id);
+
+    localStorage.setItem(
+      "currentUser",
+      JSON.stringify({
+        id: user.id,
+        first_name: user.first_name,
+        last_name: user.last_name,
+        email: user.email,
+        phone: user.phone,
+        status: user.status,
+        role: roleName,
+      })
+    );
+
+    showSuccess("Đăng nhập bằng OTP thành công");
+    setShowOtpModal(false);
+    setOtpMock("");
+    setTimeout(() => {
+      if (roleName === "admin") window.location.href = "/admin";
+      else window.location.href = "/";
+    }, 700);
+  }
+
+  function handleOtpCancel() {
+    setShowOtpModal(false);
+    setOtpMock("");
+    setOtpError("");
+  }
+
+  async function handleRegisterOtpComplete(code: string) {
+    const identifier = registerIdentifier;
+    const v = await mockAuth.verifyOtp(identifier, code);
+    if (!v.success) {
+      setRegisterOtpError(v.message || "OTP không đúng");
+      return;
+    }
+    const user = v.user!;
+    const roleName = await getUserRoleName(user.id);
+
+    localStorage.setItem(
+      "currentUser",
+      JSON.stringify({
+        id: user.id,
+        first_name: user.first_name,
+        last_name: user.last_name,
+        email: user.email,
+        phone: user.phone,
+        status: user.status,
+        role: roleName,
+      })
+    );
+
+    showSuccess("Đăng ký và xác thực OTP thành công");
+    setShowRegisterOtpModal(false);
+    setRegisterOtpMock("");
+    setRegisterOtpError("");
+    setRegisterData({
+      first_name: "",
+      last_name: "",
+      email: "",
+      password: "",
+      phone: "",
+    });
+
+    setTimeout(() => {
+      if (roleName === "admin") window.location.href = "/admin";
+      else window.location.href = "/";
+    }, 700);
+  }
+
+  function handleRegisterOtpCancel() {
+    setShowRegisterOtpModal(false);
+    setRegisterOtpMock("");
+    setRegisterOtpError("");
+  }
+
   const containerClassName = `container${isRegisterMode ? " active" : ""}`;
 
   function handleSwitchToRegister() {
@@ -446,6 +531,14 @@ function Auth() {
             </div>
             <button type="submit" className="btn">
               Login
+            </button>
+            <button
+              type="button"
+              className="btn"
+              style={{ marginTop: 8, background: "#0ea5e9" }}
+              onClick={handleSendOtp}
+            >
+              Login với OTP
             </button>
             {loginErrors.general && (
               <p className="error-text">{loginErrors.general}</p>
@@ -587,6 +680,90 @@ function Auth() {
           </div>
         </div>
       </div>
+      {showOtpModal && (
+        <div
+          style={{
+            position: "fixed",
+            left: 0,
+            right: 0,
+            top: 0,
+            bottom: 0,
+            background: "rgba(0,0,0,0.4)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 9999,
+          }}
+        >
+          <div
+            style={{
+              background: "#fff",
+              padding: 24,
+              borderRadius: 8,
+              width: 420,
+            }}
+          >
+            <h3>Nhập mã OTP</h3>
+            <p style={{ color: "#555" }}>
+              Mã đã gửi tới: <strong>{loginIdentifier}</strong>
+            </p>
+            {otpMock && (
+              <p style={{ color: "#666" }}>
+                Mock OTP (dev): <strong>{otpMock}</strong>
+              </p>
+            )}
+            <OTPInput
+              length={6}
+              onComplete={(code) => handleOtpComplete(code)}
+              onCancel={() => handleOtpCancel()}
+            />
+            {otpError && <p style={{ color: "#b91c1c" }}>{otpError}</p>}
+          </div>
+        </div>
+      )}
+      {showRegisterOtpModal && (
+        <div
+          style={{
+            position: "fixed",
+            left: 0,
+            right: 0,
+            top: 0,
+            bottom: 0,
+            background: "rgba(0,0,0,0.4)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 9999,
+          }}
+        >
+          <div
+            style={{
+              background: "#fff",
+              padding: 24,
+              borderRadius: 8,
+              width: 420,
+            }}
+          >
+            <h3>Xác thực OTP đăng ký</h3>
+            <p style={{ color: "#555" }}>
+              Mã đã gửi tới: <strong>{registerIdentifier}</strong>
+            </p>
+            {registerOtpMock && (
+              <p style={{ color: "#666" }}>
+                Mock OTP (dev): <strong>{registerOtpMock}</strong>
+              </p>
+            )}
+            <OTPInput
+              length={6}
+              onComplete={(code) => handleRegisterOtpComplete(code)}
+              onCancel={() => handleRegisterOtpCancel()}
+            />
+            {registerOtpError && (
+              <p style={{ color: "#b91c1c" }}>{registerOtpError}</p>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

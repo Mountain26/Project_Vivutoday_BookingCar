@@ -52,7 +52,7 @@ async function releaseExpiredHolds() {
 
         if (seat.status === "booked" && seat.heldByTicketId) {
           const relatedTicket = ticketsById[seat.heldByTicketId];
-          if (!relatedTicket || relatedTicket.status !== "paid") {
+          if (!relatedTicket || !["paid", "waiting_confirmation"].includes(relatedTicket.status)) {
             seat.status = "available";
             seat.heldByTicketId = null;
             seat.holdExpiresAt = null;
@@ -237,12 +237,16 @@ server.post("/tickets/:ticketId/confirm-payment", async (req, res) => {
 
       db.get("tickets")
         .find({ id: ticket.id })
-        .assign({ status: "paid", holdExpiresAt: null, updatedAt: nowIso })
+        .assign({ status: "waiting_confirmation", holdExpiresAt: null, updatedAt: nowIso })
         .value();
 
       db.get("payments")
         .find({ id: payment.id })
-        .assign({ status: "success", providerResult: providerResult ?? payment.providerResult, updatedAt: nowIso })
+        .assign({
+          status: "pending",
+          providerResult: providerResult ?? payment.providerResult,
+          updatedAt: nowIso
+        })
         .value();
     } else {
       seatRecords.forEach((seat) => {
@@ -277,6 +281,107 @@ server.post("/tickets/:ticketId/confirm-payment", async (req, res) => {
   } catch (error) {
     console.error("Confirm payment error", error);
     return res.status(500).json({ message: "Không thể cập nhật thanh toán.", detail: error.message });
+  }
+});
+
+server.post("/tickets/:ticketId/review", async (req, res) => {
+  try {
+    const { ticketId } = req.params;
+    const { action, providerResult } = req.body ?? {};
+
+    if (!action || !["approve", "reject"].includes(action)) {
+      return res.status(400).json({ message: "Hành động không hợp lệ." });
+    }
+
+    await releaseExpiredHolds();
+
+    const db = router.db;
+    const ticket = db.get("tickets").find({ id: ticketId }).value();
+    if (!ticket) {
+      return res.status(404).json({ message: "Không tìm thấy vé." });
+    }
+
+    if (["cancelled", "expired"].includes(ticket.status)) {
+      return res.status(409).json({ message: "Vé đã không còn hiệu lực." });
+    }
+
+    const payment = db.get("payments").find({ id: ticket.paymentId }).value();
+    if (!payment) {
+      return res.status(404).json({ message: "Không tìm thấy giao dịch thanh toán." });
+    }
+
+    const seatMap = db.get("seatMaps").find({ scheduleId: ticket.scheduleId }).value();
+    if (!seatMap) {
+      return res.status(404).json({ message: "Không tìm thấy sơ đồ ghế." });
+    }
+
+    const seatRecords = ticket.seats
+      .map(({ id }) => seatMap.seatCatalog.find((seat) => seat.id === id))
+      .filter(Boolean);
+
+    if (!seatRecords.length) {
+      return res.status(400).json({ message: "Không xác định được ghế để cập nhật." });
+    }
+
+    const nowIso = new Date().toISOString();
+
+    if (action === "approve") {
+      if (ticket.status !== "waiting_confirmation") {
+        return res.status(409).json({ message: "Vé chưa gửi yêu cầu xác nhận." });
+      }
+
+      seatRecords.forEach((seat) => {
+        seat.status = "booked";
+        seat.heldByTicketId = ticket.id;
+        seat.holdExpiresAt = null;
+      });
+
+      db.get("seatMaps").find({ id: seatMap.id }).assign({ seatCatalog: seatMap.seatCatalog }).value();
+
+      db.get("tickets")
+        .find({ id: ticket.id })
+        .assign({ status: "paid", updatedAt: nowIso })
+        .value();
+
+      db.get("payments")
+        .find({ id: payment.id })
+        .assign({ status: "success", providerResult: providerResult ?? payment.providerResult, updatedAt: nowIso })
+        .value();
+    } else {
+      if (ticket.status !== "waiting_confirmation") {
+        return res.status(409).json({ message: "Vé chưa gửi yêu cầu xác nhận." });
+      }
+
+      seatRecords.forEach((seat) => {
+        if (seat.heldByTicketId === ticket.id) {
+          seat.status = "available";
+          seat.heldByTicketId = null;
+          seat.holdExpiresAt = null;
+        }
+      });
+
+      db.get("seatMaps").find({ id: seatMap.id }).assign({ seatCatalog: seatMap.seatCatalog }).value();
+
+      db.get("tickets")
+        .find({ id: ticket.id })
+        .assign({ status: "cancelled", updatedAt: nowIso })
+        .value();
+
+      db.get("payments")
+        .find({ id: payment.id })
+        .assign({ status: "failed", providerResult: providerResult ?? payment.providerResult, updatedAt: nowIso })
+        .value();
+    }
+
+    await db.write();
+
+    const updatedTicket = db.get("tickets").find({ id: ticket.id }).value();
+    const updatedPayment = db.get("payments").find({ id: payment.id }).value();
+
+    return res.json({ ticket: updatedTicket, payment: updatedPayment });
+  } catch (error) {
+    console.error("Review ticket error", error);
+    return res.status(500).json({ message: "Không thể cập nhật trạng thái vé.", detail: error.message });
   }
 });
 

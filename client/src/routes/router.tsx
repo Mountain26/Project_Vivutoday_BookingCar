@@ -9,9 +9,7 @@ import BookingSuccess from "../pages/BookingSuccess";
 import Information from "../pages/Information.tsx";
 import CompanyDetail from "../pages/CompanyDetail.tsx";
 import CheckTicket from "../pages/CheckTicket.tsx";
-
-import RoutePage from "../pages/Route.tsx";
-
+import RoutePage from "../pages/RoutePage.tsx";
 import Auth from "../pages/Auth.tsx";
 import Profile from "../pages/Profile.tsx";
 import AdminPage from "../pages/AdminPage.tsx";

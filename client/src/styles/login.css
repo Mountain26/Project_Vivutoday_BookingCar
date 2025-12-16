@@ -40,12 +40,16 @@
 
 .auth-page .container h1 {
   font-size: 36px;
-  margin: -10px 0;
+  margin: 10px 0;
 }
 
 .auth-page .container p {
   font-size: 14.5px;
-  margin: 15px 0;
+  margin-bottom: 10px 0;
+}
+
+.auth-page .btn.register-btn {
+  margin-top: 10px;
 }
 
 .auth-page form {
@@ -110,7 +114,7 @@
 }
 
 .auth-page .forgot-link {
-  margin: -10px 0 20px;
+  margin: 12px 0 20px;
 }
 
 .auth-page .forgot-link a {
@@ -134,6 +138,7 @@
 .auth-page .social-icons {
   display: flex;
   justify-content: center;
+  margin-top: 16px;
 }
 
 .auth-page .social-icons a {
@@ -202,7 +207,17 @@
 }
 
 .auth-page .toggle-panel p {
-  margin-bottom: 20px;
+  margin-bottom: 34px;
+}
+
+/* Chỉ thêm khoảng ở dưới cho dòng 'Already have an account?' (panel bên phải) */
+.auth-page .toggle-panel.toggle-right p {
+  padding-bottom: 26px;
+}
+
+/* Đẩy câu 'or login with social platforms' xuống phía dưới nút */
+.auth-page .form-box form > p {
+  padding-top: 26px;
 }
 
 .auth-page .toggle-panel .btn {
@@ -299,5 +314,5 @@
   color: #dc2626;
   position: absolute;
   left: 0;
-  bottom: -36px;
+  bottom: -26px;
 }
