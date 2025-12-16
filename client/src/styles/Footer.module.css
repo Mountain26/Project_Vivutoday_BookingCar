@@ -4,6 +4,7 @@
     font-family: Arial, Helvetica, sans-serif;
     color: #2b2b2b;
     border-top: 1px solid #eee;
+    height: fit-content;
 }
 
 .footer-section {
