@@ -541,7 +541,12 @@ function Profile() {
                     type="button"
                     className="profile-button-secondary"
                     onClick={handleRemoveAvatar}
-                    style={{ marginLeft: 8 }}
+                    style={{
+                      marginLeft: 0,
+                      padding: "10px",
+                      backgroundColor: "#ef4444",
+                      color: "white",
+                    }}
                   >
                     Xóa ảnh
                   </button>
@@ -681,7 +686,11 @@ function Profile() {
                 />
               </div>
 
-              <button type="submit" className="profile-button-secondary">
+              <button
+                type="submit"
+                className="profile-button-secondary"
+                style={{ backgroundColor: "#ef4444", color: "white" }}
+              >
                 Đổi mật khẩu
               </button>
             </form>
