@@ -968,6 +968,30 @@
       "status": "active",
       "created_at": "2025-12-12",
       "updated_at": "2025-12-12"
+    },
+    {
+      "first_name": "Nguyễn Đức",
+      "last_name": "Anh",
+      "email": "ducanhcualo2403@gmail.com",
+      "password": "123456",
+      "phone": "0393189244",
+      "status": "active",
+      "created_at": "2025-12-16",
+      "updated_at": "2025-12-16",
+      "id": 2,
+      "avatar": "https://res.cloudinary.com/dldtbezyz/image/upload/v1765849072/a4c3am32lthxsvcspngt.jpg"
+    },
+    {
+      "first_name": "Phan Thuận",
+      "last_name": "Thành",
+      "email": "Thanh@gmail.com",
+      "phone": "0987654321",
+      "password": "123456",
+      "status": "active",
+      "created_at": "2025-12-16",
+      "updated_at": "2025-12-16",
+      "id": 3,
+      "avatar": "https://res.cloudinary.com/dldtbezyz/image/upload/v1765849990/y9jojbykdsbn5kcqjwa5.png"
     }
   ],
   "roles": [
@@ -1004,6 +1028,16 @@
       "id": "fc07",
       "user_id": "a27e",
       "role_id": 1
+    },
+    {
+      "user_id": 2,
+      "role_id": 1,
+      "id": 2
+    },
+    {
+      "user_id": 3,
+      "role_id": 1,
+      "id": 3
     }
   ],
   "stations": [
