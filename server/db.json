@@ -1,90 +1,307 @@
 {
-	"locations": {
-		"departures": [
-			"Savannakhet - Lào",
-			"Pakse - Lào",
-			"Vientiane - Lào",
-			"Vinh",
-			"Hà Nội",
-			"Hải Phòng",
-			"Bắc Giang",
-			"Bắc Kạn",
-			"Bắc Ninh",
-			"Tây Ninh",
-			"TP. Hồ Chí Minh",
-			"Đà Nẵng",
-			"Cần Thơ",
-			"Nha Trang",
-			"Đà Lạt",
-			"Phan Thiết",
-			"Vũng Tàu",
-			"Quy Nhơn",
-			"Huế",
-			"Quảng Ninh"
-		],
-		"destinations": [
-			"Savannakhet - Lào",
-			"Pakse - Lào",
-			"Vientiane - Lào",
-			"Vinh",
-			"Hà Nội",
-			"Hải Phòng",
-			"Đà Nẵng",
-			"Nha Trang",
-			"TP. Hồ Chí Minh",
-			"Cần Thơ",
-			"Phú Quốc",
-			"Buôn Ma Thuột",
-			"Long Xuyên",
-			"Rạch Giá",
-			"Pleiku",
-			"Thanh Hóa",
-			"Ninh Bình",
-			"Quảng Bình",
-			"Quảng Nam"
-		],
-		"groups": [
-			{
-				"name": "Tỉnh - Thành Phố",
-				"items": [
-					"Hà Nội",
-					"TP. Hồ Chí Minh",
-					"Đà Nẵng",
-					"Hải Phòng",
-					"Cần Thơ",
-					"Thanh Hóa",
-					"Ninh Bình",
-					"Quảng Ninh",
-					"Quảng Bình",
-					"Quảng Nam",
-					"Khánh Hòa",
-					"Lâm Đồng",
-					"Bà Rịa - Vũng Tàu"
-				]
-			},
-			{
-				"name": "Quốc tế",
-				"items": [
-					"Savannakhet - Lào",
-					"Pakse - Lào",
-					"Vientiane - Lào"
-				]
-			}
-    ]
-  },
-  "buses": [
+  "users": [
     {
-      "id": "bus-29b-12345",
-      "name": "Giường nằm VIP",
-      "plate": "29B-123.45",
-      "floorCount": 1,
-      "seatLayoutMeta": {
-        "columnsPerSide": 3,
-        "aisleGap": true
-      }
+      "id": 1,
+      "first_name": "Admin",
+      "last_name": "System",
+      "email": "admin@example.com",
+      "password": "admin",
+      "phone": "0123456789",
+      "status": "active",
+      "created_at": "2025-01-01",
+      "updated_at": "2025-01-01"
+    },
+    {
+      "id": "5bb0",
+      "first_name": "Đỗ Hoàng",
+      "last_name": "Anh",
+      "email": "dohoanganh.russia@gmail.com",
+      "password": "123456",
+      "phone": "0366687388",
+      "status": "active",
+      "created_at": "2025-12-10",
+      "updated_at": "2025-12-10"
+    },
+    {
+      "id": "b187",
+      "first_name": "Nguyễn Đình",
+      "last_name": "Sơn",
+      "email": "Son@gmail.com",
+      "password": "12",
+      "phone": "0213456789",
+      "status": "active",
+      "created_at": "2025-12-10",
+      "updated_at": "2025-12-10"
     }
   ],
-  "trips": [
+  "roles": [
+    {
+      "id": 1,
+      "role_name": "customer"
+    },
+    {
+      "id": 2,
+      "role_name": "admin"
+    },
+    {
+      "id": 3,
+      "role_name": "bus_company"
+    }
+  ],
+  "user_role": [
+    {
+      "id": 1,
+      "user_id": 1,
+      "role_id": 2
+    },
+    {
+      "id": "c707",
+      "user_id": "d0d1",
+      "role_id": 1
+    },
+    {
+      "id": "67c0",
+      "user_id": "b187",
+      "role_id": 1
+    }
+  ],
+  "stations": [
+    {
+      "id": "1",
+      "stations_name": "Bến xe Gia Lâm",
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/BX-GIA-LAM-6-1.jpg",
+      "wallpaper": "BX-GIA-LAM-6-1_wall.jpg",
+      "descriptions": "Bến xe lớn ở Hà Nội, trung tâm kết nối nhiều tuyến miền Bắc.",
+      "location": "Hà Nội",
+      "created_at": "2025-01-01",
+      "updated_at": "2025-01-01",
+      "status": "active",
+      "address": "9 Ngô Gia Khảm, Quận Long Biên, Thành phố Hà Nội",
+      "phone": "032 845 1937"
+    },
+    {
+      "id": "4",
+      "stations_name": "Bến xe Vũng Tàu",
+      "image": "https://vivutoday.com/wp-content/uploads/2022/01/BX-TP-VUNG-TAU-1.jpg",
+      "wallpaper": "vungtau_wall.jpg",
+      "descriptions": "Bến xe Vũng Tàu phục vụ khách du lịch và người dân đi lại trong vùng.",
+      "location": "Vũng Tàu",
+      "created_at": "2025-01-04",
+      "updated_at": "2025-01-04",
+      "status": "active",
+      "address": "ngã ba của Nam Kỳ Khởi Nghĩa",
+      "phone": "033 762 4508"
+    },
+    {
+      "id": "7",
+      "stations_name": "Bến xe tiêu biểu hai miền",
+      "image": "https://vivutoday.com/wp-content/uploads/2021/10/cac-bx-tieu-bieu-dai-dien-1.jpg",
+      "wallpaper": "tieubieu_wall.jpg",
+      "descriptions": "Tổng hợp bến xe tiêu biểu cả hai miền Bắc và Nam.",
+      "location": "Toàn quốc",
+      "created_at": "2025-01-07",
+      "updated_at": "2025-01-07",
+      "status": "active",
+      "address": "292 Đinh Bộ Lĩnh, phường 26, quận Bình Thạnh, thành phố Hồ Chí Minh",
+      "phone": "034 918 2764"
+    },
+    {
+      "id": "8",
+      "stations_name": "Bến xe Quy Nhơn - Bình Định",
+      "image": "https://vivutoday.com/wp-content/uploads/2021/12/BX-QUY-NHON-1.png",
+      "wallpaper": "quynhon_wall.jpg",
+      "descriptions": "Bến xe khu vực miền Trung, phục vụ tuyến Quy Nhơn và lân cận.",
+      "location": "Quy Nhơn",
+      "created_at": "2025-01-08",
+      "updated_at": "2025-01-08",
+      "status": "active",
+      "address": "quốc lộ 1D nối liền tỉnh Bình Định với Phú Yên",
+      "phone": "035 604 3891"
+    },
+    {
+      "id": "9",
+      "stations_name": "Bến xe Nước Ngầm",
+      "image": "https://vivutoday.com/wp-content/uploads/2021/11/bx-nuoc-ngam-1.jpg",
+      "wallpaper": "nuocngam_wall.jpg",
+      "descriptions": "Tổng hợp thông tin về bến xe nước ngầm.",
+      "location": "Hà Nội",
+      "created_at": "2025-01-09",
+      "updated_at": "2025-01-09",
+      "status": "active",
+      "address": "Số 1, Ngọc Hồi, P.Hoàng Liệt, Q.Hoàng Mai, Hà Nội",
+      "phone": "036 751 9240"
+    },
+    {
+      "id": "10",
+      "stations_name": "Bến xe Miền Đông Mới",
+      "image": "https://vivutoday.com/wp-content/uploads/2022/01/BX-1-768x527.jpg",
+      "wallpaper": "miendong_wall.jpg",
+      "descriptions": "Tổng hợp thông tin về bến xe miền đông.",
+      "location": "Hồ Chí Minh",
+      "created_at": "2025-01-10",
+      "updated_at": "2025-01-10",
+      "status": "active",
+      "address": "292 Đ. Đinh Bộ Lĩnh, P 26, Q. Bình Thạnh, TPHCM",
+      "phone": "037 289 6405"
+    },
+    {
+      "id": "13",
+      "stations_name": "Bến xe Quy Nhơn - Bình Định",
+      "image": "BX-TP-VUNG-TAU-1.jpg.png",
+      "wallpaper": "quynhon_wall.jpg",
+      "descriptions": "Bến xe khu vực miền Trung, phục vụ tuyến Quy Nhơn và lân cận.",
+      "location": "Quy Nhơn",
+      "created_at": "2025-01-08",
+      "updated_at": "2025-01-08",
+      "status": "active",
+      "address": "71 Tây Sơn, P. Ghềnh Ráng, Tp. Quy Nhơn, Bình Định",
+      "phone": "039 468 5209"
+    },
+    {
+      "id": "15",
+      "stations_name": "Bến xe Hải Phòng",
+      "image": "https://vivutoday.com/wp-content/uploads/2021/11/VINH-NIEM-768x501.jpg",
+      "wallpaper": "haiphong_wall.jpg",
+      "descriptions": "Bến xe trung tâm thành phố Hải Phòng.",
+      "location": "Hải Phòng",
+      "created_at": "2025-01-13",
+      "updated_at": "2025-01-13",
+      "status": "active",
+      "address": "Số 52, Đường Hà Nội, P. Sở Dầu, Q. Hồng Bàng, Hải Phòng",
+      "phone": "038 905 1736"
+    }
+  ],
+  "companies": [
+    {
+      "id": "1",
+      "name": "Phương Huy",
+      "email": "info@phuonghuy.vn",
+      "phone": "0900 000 001",
+      "address": "Hà Nội",
+      "licenseNumber": "GPKD-001234",
+      "licenseExpiry": "2026-12-31",
+      "status": "active"
+    },
+    {
+      "id": "2",
+      "name": "Hoàng Anh",
+      "email": "contact@hoanganh.vn",
+      "phone": "0900 000 002",
+      "address": "Hải Phòng",
+      "licenseNumber": "GPKD-001235",
+      "licenseExpiry": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "3",
+      "name": "Anh Huy",
+      "email": "support@anhhuy.vn",
+      "phone": "0900 000 003",
+      "address": "Hải Phòng",
+      "licenseNumber": "GPKD-001236",
+      "licenseExpiry": "2025-10-15",
+      "status": "active"
+    },
+    {
+      "id": "4",
+      "name": "Cát Bà Express",
+      "email": "info@catbaexpress.vn",
+      "phone": "0900 000 004",
+      "address": "Hải Phòng",
+      "licenseNumber": "GPKD-001237",
+      "licenseExpiry": "2025-09-01",
+      "status": "inactive"
+    },
+    {
+      "id": "5",
+      "name": "Bằng Phấn",
+      "email": "info@bangphan.vn",
+      "phone": "0900 000 005",
+      "address": "Hà Nội",
+      "licenseNumber": "GPKD-001238",
+      "licenseExpiry": "2025-08-20",
+      "status": "active"
+    },
+    {
+      "id": "6",
+      "name": "Hoàng Long",
+      "email": "info@hoanglong.vn",
+      "phone": "0900 000 006",
+      "address": "Hà Nội",
+      "licenseNumber": "GPKD-001239",
+      "licenseExpiry": "2026-01-31",
+      "status": "active"
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "1",
+      "companyId": 1,
+      "name": "Limousine 9 chỗ",
+      "seatCount": 9,
+      "vip": true,
+      "plate": "30A-001.23",
+      "amenities": [
+        "Wi-Fi",
+        "Nước suối",
+        "Điều hoà"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "2",
+      "companyId": 2,
+      "name": "Limousine 9 chỗ",
+      "seatCount": 9,
+      "vip": true,
+      "plate": "15B-123.45",
+      "amenities": [
+        "Sạc USB",
+        "Khăn lạnh",
+        "Điều hoà"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "3",
+      "companyId": 3,
+      "name": "Ghế ngồi",
+      "seatCount": 45,
+      "vip": false,
+      "plate": "51C-234.56",
+      "amenities": [
+        "Điều hoà",
+        "TV"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "4",
+      "companyId": 4,
+      "name": "Limousine 16 chỗ",
+      "seatCount": 16,
+      "vip": true,
+      "plate": "51D-345.67",
+      "amenities": [
+        "Ghế massage",
+        "Điều hoà"
+      ],
+      "status": "inactive"
+    },
+    {
+      "id": "5",
+      "companyId": 5,
+      "name": "Giường nằm",
+      "seatCount": 40,
+      "vip": false,
+      "plate": "51E-890.12",
+      "amenities": [
+        "Chăn mền",
+        "Nước suối",
+        "Điều hoà"
+      ],
+      "status": "active"
+    },
     {
       "id": "trip-hanoi-danang",
       "route": "Hà Nội → Đà Nẵng",
