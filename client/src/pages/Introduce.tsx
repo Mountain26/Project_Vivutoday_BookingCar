@@ -6,7 +6,107 @@ import zaloIcon from "../assets/img/fd8b93ff1018b086cbdfd1c95fddb7dbc0606519.png
 import mascotCenter from "../assets/img/fbb546e6d246960afda6640bef5e86ebac2a73e0.png";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { useEffect, useState, useCallback } from "react";
+import VanNAm from "../assets/img/VanNam.png";
+import ThanhNhung from "../assets/img/ThanhNhung.png";
+import XuanQuynh from "../assets/img/XuanQuynh.png";
+import HongThinh from "../assets/img/HongThinh.png";
+import ChiTam from "../assets/img/ChiTam.png";
+import QuangGiang from "../assets/img/QuangGiang.jpg";
+import avatar1 from "../assets/img/avatar1.jpg";
+import avatar2 from "../assets/img/avatar2.jpg";
+import avatar3 from "../assets/img/avatar3.jpg";
+import avatar4 from "../assets/img/avatar4.jpg";
+import avatar6 from "../assets/img/avatar6.jpeg";
+type Review = {
+    id: number;
+    name: string;
+    country: string;
+    rating: number; // 1-5
+    comment: string;
+    avatarKey?: string;
+    avatarUrl?: string;
+};
+const AVATAR_MAP: Record<string, string> = {
+    // Keys khớp với dữ liệu server (customerReviews.avatarKey)
+    avatar1: avatar1,
+    avatar2: avatar2,
+    avatar3: avatar3,
+    avatar4: avatar4,
+    // Server đang dùng avatar5 nhưng đường dẫn là avatar6.jpeg
+    avatar5: avatar6,
+    // Các key bổ sung nếu muốn dùng logo nhà xe làm avatar
+    VanNAm,
+    ThanhNhung,
+    XuanQuynh,
+    HongThinh,
+    ChiTam,
+    QuangGiang,
+};
 function Introduce() {
+    const [activeIndex, setActiveIndex] = useState(0);
+    const [menuOpenIndex, setMenuOpenIndex] = useState<number | null>(null);
+    const [reviews, setReviews] = useState<Review[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
+    const [isEditOpen, setIsEditOpen] = useState(false);
+    const [editingIndex, setEditingIndex] = useState<number | null>(null);
+    const [editForm, setEditForm] = useState<{ name: string; country: string; rating: number; comment: string }>({
+        name: "",
+        country: "",
+        rating: 5,
+        comment: "",
+    });
+    const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+    const [deletingIndex, setDeletingIndex] = useState<number | null>(null);
+    const apiBase = import.meta.env.VITE_API_URL || "http://localhost:8080";
+    type Contact = { fullName: string; email: string; phone: string; subject: string; createdAt: string };
+    const clampIndex = useCallback((i: number) => {
+        const len = reviews.length;
+        if (len === 0) return 0;
+        if (i < 0) return len - 1;
+        if (i >= len) return 0;
+        return i;
+    }, [reviews.length]);
+    const nextReview = () => setActiveIndex((i) => clampIndex(i + 1));
+    const prevReview = () => setActiveIndex((i) => clampIndex(i - 1));
+    const goTo = (i: number) => setActiveIndex(clampIndex(i));
+
+    // Auto-play carousel
+    useEffect(() => {
+        const api = import.meta.env.VITE_API_URL || "http://localhost:8080";
+        const url = `${api}/customerReviews`;
+        (async () => {
+            try {
+                setLoading(true);
+                const res = await fetch(url);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data: Review[] = await res.json();
+                const withAvatars = data.map((r) => ({
+                    ...r,
+                    // Ưu tiên avatarUrl từ server; nếu không có thì tra theo avatarKey
+                    avatarUrl: r.avatarUrl || (r.avatarKey ? AVATAR_MAP[r.avatarKey] : undefined),
+                }));
+                setReviews(withAvatars);
+                setActiveIndex(0);
+                setError(null);
+            } catch (e: unknown) {
+                const msg = e instanceof Error ? e.message : String(e);
+                setError(msg || "Không tải được đánh giá");
+            } finally {
+                setLoading(false);
+            }
+        })();
+    }, []);
+
+    useEffect(() => {
+        if (reviews.length === 0) return;
+        const timer = setInterval(() => {
+            setActiveIndex((i) => clampIndex(i + 1));
+        }, 4000);
+        return () => clearInterval(timer);
+    }, [reviews.length, clampIndex]);
+
     return (
         <>
             <Header />
@@ -47,7 +147,7 @@ function Introduce() {
             {/* Section: Hệ thống đặt vé xe toàn quốc Vivutoday.com */}
             <section className={styles.systemSection}>
                 <div className={styles.systemContainer}>
-                    <header className={styles.systemHeader}>
+                    <div className={styles.systemHeader}>
                         <h2>
                             Hệ thống đặt vé xe toàn quốc <span className={styles.brand}>Vivutoday.com</span>
                         </h2>
@@ -56,7 +156,7 @@ function Introduce() {
                             quen thuộc. Khi bạn cần tìm một trang web đáng tin cậy để đặt vé xe, VivuToday.com sẽ là người bạn đáng tin
                             để giúp bạn di chuyển một cách an toàn và tiện lợi.
                         </p>
-                    </header>
+                    </div>
 
                     <div className={styles.systemCards}>
                         <div className={styles.systemCardBlue}>
@@ -150,11 +250,129 @@ function Introduce() {
                     </div>
                 </div>
             </section>
+            {/* Section: Đánh giá của khách hàng (testimonial hero) */}
+            <section className={styles.reviewsHeroSection}>
+                <div className={styles.reviewsHeroContainer}>
+                    <div className={styles.reviewsLeft}>
+                        <span className={styles.reviewsBadge}>Đánh giá khách hàng</span>
+                        <h2 className={styles.reviewsHeroTitle}>Khách hàng nói gì về Vivutoday</h2>
+                        {loading && <p>Đang tải đánh giá...</p>}
+                        {error && !loading && <p>Không tải được dữ liệu: {error}</p>}
+                        {!loading && !error && reviews.length === 0 && <p>Chưa có đánh giá nào.</p>}
+                        <div className={styles.testimonialCard}>
+                            <div className={styles.testimonialHeader}>
+                                {reviews[activeIndex]?.avatarUrl ? (
+                                    <img
+                                        className={styles.avatar}
+                                        src={reviews[activeIndex].avatarUrl}
+                                        alt={reviews[activeIndex].name}
+                                    />
+                                ) : (
+                                    <div className={styles.avatar} aria-hidden="true"></div>
+                                )}
+                                <div className={styles.tMeta}>
+                                    <strong className={styles.tName}>{reviews[activeIndex]?.name || ""}</strong>
+                                    <span className={styles.tRole}>Khách du lịch</span>
+                                </div>
+                                <div className={styles.tStars} aria-label={`Đánh giá ${reviews[activeIndex]?.rating ?? 0} sao`}>
+                                    {Array.from({ length: 5 }, (_, i) => (
+                                        <span key={i} className={i < (reviews[activeIndex]?.rating ?? 0) ? styles.starActive : styles.starInactive}>★</span>
+                                    ))}
+                                </div>
+                                <div className={styles.moreWrap}>
+                                    <button
+                                        type="button"
+                                        className={styles.moreBtn}
+                                        aria-label="Tuỳ chọn đánh giá"
+                                        onClick={() => setMenuOpenIndex(menuOpenIndex === activeIndex ? null : activeIndex)}
+                                    >
+                                        ⋮
+                                    </button>
+                                    {menuOpenIndex === activeIndex && (
+                                        <div className={styles.moreMenu}>
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    const r = reviews[activeIndex];
+                                                    setEditingIndex(activeIndex);
+                                                    setEditForm({ name: r.name, country: r.country, rating: r.rating, comment: r.comment });
+                                                    setIsEditOpen(true);
+                                                    setMenuOpenIndex(null);
+                                                }}
+                                            >Chỉnh sửa review</button>
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    setDeletingIndex(activeIndex);
+                                                    setIsDeleteOpen(true);
+                                                    setMenuOpenIndex(null);
+                                                }}
+                                            >Xóa review</button>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                            <div className={styles.testimonialBody}>
+                                <div className={styles.fadeSwap} key={activeIndex}>
+                                    <p className={styles.tQuote}>{reviews[activeIndex] ? `"${reviews[activeIndex].comment}"` : ""}</p>
+                                </div>
+                            </div>
+                            <div className={styles.carouselControls}>
+                                <button className={styles.navBtn} onClick={prevReview} aria-label="Đánh giá trước">‹</button>
+                                <div className={styles.carouselDots}>
+                                    {reviews.map((_, i) => (
+                                        <button
+                                            key={i}
+                                            className={`${styles.dot} ${i === activeIndex ? styles.dotActive : ""}`}
+                                            aria-label={`Chuyển tới đánh giá ${i + 1}`}
+                                            onClick={() => goTo(i)}
+                                        />
+                                    ))}
+                                </div>
+                                <button className={styles.navBtn} onClick={nextReview} aria-label="Đánh giá tiếp">›</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div className={styles.reviewsRight}>
+                        <div className={styles.phoneMockup}>
+                            <img src={heroImg} alt="Social phone mockup" className={styles.phoneImage} />
+                        </div>
+                    </div>
+                </div>
+            </section>
             {/* Section: Liên hệ với chúng tôi */}
             <section className={styles.contactSection}>
                 <div className={styles.contactContainer}>
                     <h2 className={styles.contactTitle}>Liên hệ với chúng tôi</h2>
-                    <form className={styles.contactForm} onSubmit={(e) => e.preventDefault()}>
+                    <form
+                        className={styles.contactForm}
+                        onSubmit={(e) => {
+                            e.preventDefault();
+                            const form = e.currentTarget as HTMLFormElement;
+                            const formData = new FormData(form);
+                            const fullName = String(formData.get("fullName") || "").trim();
+                            const email = String(formData.get("email") || "").trim();
+                            const phone = String(formData.get("phone") || "").trim();
+                            const subject = String(formData.get("subject") || "").trim();
+                            const entry: Contact = {
+                                fullName,
+                                email,
+                                phone,
+                                subject,
+                                createdAt: new Date().toISOString(),
+                            };
+                            try {
+                                const raw = localStorage.getItem("contacts");
+                                const arr = raw ? JSON.parse(raw) : [];
+                                const next = [entry, ...arr];
+                                localStorage.setItem("contacts", JSON.stringify(next));
+                            } catch (err) {
+                                console.warn("Không thể lưu localStorage:", err);
+                            }
+                            form.reset();
+                            alert("Đã gửi liên hệ và lưu vào danh sách!");
+                        }}
+                    >
                         <label>
                             <span>Họ Và Tên:</span>
                             <input type="text" name="fullName" placeholder="Nhập họ và tên" />
@@ -173,8 +391,140 @@ function Introduce() {
                         </label>
                         <button className={styles.contactSubmit}>Gửi ngay</button>
                     </form>
+
                 </div>
             </section>
+            {/* Modal chỉnh sửa review */}
+            {isEditOpen && (
+                <div className={styles.modalBackdrop} onClick={() => setIsEditOpen(false)}>
+                    <div className={styles.modalWrap} onClick={(e) => e.stopPropagation()}>
+                        <div className={styles.modalHeader}>
+                            <h3 className={styles.modalTitle}>Chỉnh sửa đánh giá</h3>
+                        </div>
+                        <div className={styles.modalBody}>
+                            <form
+                                className={styles.modalForm}
+                                onSubmit={(e) => {
+                                    e.preventDefault();
+                                    if (editingIndex == null) return;
+                                    const current = reviews[editingIndex];
+                                    if (!current) return;
+                                    const payload = { ...current, ...editForm } as Review;
+                                    fetch(`${apiBase}/customerReviews/${current.id}`, {
+                                        method: "PATCH",
+                                        headers: { "Content-Type": "application/json" },
+                                        body: JSON.stringify(payload),
+                                    })
+                                        .then((res) => {
+                                            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                                            return res.json();
+                                        })
+                                        .then((updated: Review) => {
+                                            const next = reviews.map((item, idx) => (idx === editingIndex ? { ...item, ...updated } : item));
+                                            setReviews(next);
+                                            setIsEditOpen(false);
+                                        })
+                                        .catch((err) => {
+                                            alert(`Không lưu được chỉnh sửa: ${String(err)}`);
+                                        });
+                                }}
+                            >
+                                <label>
+                                    <span>Họ tên</span>
+                                    <input
+                                        value={editForm.name}
+                                        onChange={(e) => setEditForm((f) => ({ ...f, name: e.target.value }))}
+                                    />
+                                </label>
+                                <label>
+                                    <span>Quốc gia</span>
+                                    <input
+                                        value={editForm.country}
+                                        onChange={(e) => setEditForm((f) => ({ ...f, country: e.target.value }))}
+                                    />
+                                </label>
+                                <label>
+                                    <span>Đánh giá (1-5)</span>
+                                    <input
+                                        type="number"
+                                        min={1}
+                                        max={5}
+                                        value={editForm.rating}
+                                        onChange={(e) =>
+                                            setEditForm((f) => ({ ...f, rating: Math.min(5, Math.max(1, Number(e.target.value))) }))
+                                        }
+                                    />
+                                </label>
+                                <label className={styles.modalFullRow}>
+                                    <span>Nội dung</span>
+                                    <textarea
+                                        rows={3}
+                                        value={editForm.comment}
+                                        onChange={(e) => setEditForm((f) => ({ ...f, comment: e.target.value }))}
+                                    />
+                                </label>
+                                <div className={styles.modalActions}>
+                                    <button type="submit" className={styles.modalPrimary}>Lưu</button>
+                                    <button type="button" className={styles.modalSecondary} onClick={() => setIsEditOpen(false)}>
+                                        Huỷ
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            )}
+            {/* Modal xác nhận xóa review */}
+            {isDeleteOpen && (
+                <div className={styles.modalBackdrop} onClick={() => setIsDeleteOpen(false)}>
+                    <div className={styles.modalWrap} onClick={(e) => e.stopPropagation()}>
+                        <div className={styles.modalHeader}>
+                            <h3 className={styles.modalTitle}>Xóa đánh giá</h3>
+                        </div>
+                        <div className={styles.modalBody}>
+                            <div className={styles.modalForm}>
+                                <p>Bạn có chắc muốn xóa đánh giá này? Hành động không thể hoàn tác.</p>
+                                <div className={styles.modalActions}>
+                                    <button
+                                        type="button"
+                                        className={styles.modalDanger}
+                                        onClick={() => {
+                                            if (deletingIndex == null) return;
+                                            const current = reviews[deletingIndex];
+                                            if (!current) return;
+                                            fetch(`${apiBase}/customerReviews/${current.id}`, { method: "DELETE" })
+                                                .then((res) => {
+                                                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                                                })
+                                                .then(() => {
+                                                    const next = reviews.filter((_, idx) => idx !== deletingIndex);
+                                                    setReviews(next);
+                                                    setActiveIndex((i) => {
+                                                        if (next.length === 0) return 0;
+                                                        return Math.min(i, next.length - 1);
+                                                    });
+                                                    setIsDeleteOpen(false);
+                                                    setDeletingIndex(null);
+                                                })
+                                                .catch((err) => {
+                                                    alert(`Không thể xóa: ${String(err)}`);
+                                                });
+                                        }}
+                                    >Xóa</button>
+                                    <button
+                                        type="button"
+                                        className={styles.modalSecondary}
+                                        onClick={() => {
+                                            setIsDeleteOpen(false);
+                                            setDeletingIndex(null);
+                                        }}
+                                    >Huỷ</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
             <Footer />
         </>
     );
