@@ -5,6 +5,9 @@ import PopularBuses from "../components/sections/PopularBuses";
 import FeaturedRoutes from "../components/sections/FeaturedRoutes";
 import MediaMentions from "../components/sections/MediaMentions";
 import PlatformFeatures from "../components/sections/PlatformFeatures";
+import PromotionsBanner from "../components/sections/PromotionsBanner";
+import PopularStations from "../components/sections/PopularStations";
+import TopReviews from "../components/sections/TopReviews";
 
 function Homepage() {
   return (
@@ -12,10 +15,13 @@ function Homepage() {
       <Header />
       <main>
         <HeroSearch />
-        <PopularBuses />
         <FeaturedRoutes />
-        <MediaMentions />
+        <PromotionsBanner />
+        <PopularBuses />
+        <TopReviews />
+        <PopularStations />
         <PlatformFeatures />
+        <MediaMentions />
       </main>
       <Footer />
     </>

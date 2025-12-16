@@ -9,18 +9,50 @@ function HeroSearch() {
   const [destinations, setDestinations] = useState<string[]>([]);
 
   useEffect(() => {
-    // VI: Gọi trực tiếp server ở cổng 3001
-    fetch('http://localhost:3001/locations')
-      .then((r) => r.json())
-      .then((data) => {
-        // json-server với db.json { "locations": { ... } }
-        // Gọi /locations sẽ trả về đối tượng bên trong, KHÔNG có cấp "locations"
-        if (data?.departures) setDepartures(data.departures);
-        if (data?.destinations) setDestinations(data.destinations);
-      })
-      .catch((err) => {
-        console.warn('Fetch locations failed:', err);
-      });
+    const base = import.meta.env.VITE_API_BASE || 'http://localhost:8080';
+
+    const fetchJSON = async (url: string) => {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+        return await res.json();
+      } catch (e) {
+        console.warn('Fetch failed:', url, e);
+        return null;
+      }
+    };
+
+    (async () => {
+      const loc = await fetchJSON(`${base}/locations`);
+      const stations = await fetchJSON(`${base}/stations`);
+
+      const departList: string[] = [];
+      const destList: string[] = [];
+
+      if (loc && Array.isArray(loc.departures)) departList.push(...loc.departures.filter((v: unknown): v is string => typeof v === 'string'));
+      if (loc && Array.isArray(loc.destinations)) destList.push(...loc.destinations.filter((v: unknown): v is string => typeof v === 'string'));
+
+      if (Array.isArray(stations)) {
+        const names = stations
+          .map((s: unknown) => {
+            if (s && typeof s === 'object') {
+              const obj = s as Record<string, unknown>;
+              const candidate = obj.name ?? obj.title ?? obj.stationName;
+              return typeof candidate === 'string' ? candidate : null;
+            }
+            return null;
+          })
+          .filter((v): v is string => typeof v === 'string');
+
+        for (const n of names) {
+          if (!departList.includes(n)) departList.push(n);
+          if (!destList.includes(n)) destList.push(n);
+        }
+      }
+
+      setDepartures(departList);
+      setDestinations(destList);
+    })();
   }, []);
 
   const [departValue, setDepartValue] = useState('');
