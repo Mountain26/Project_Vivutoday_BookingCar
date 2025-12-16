@@ -194,6 +194,7 @@
       "email": "info@phuonghuy.vn",
       "phone": "0900 000 001",
       "address": "Hà Nội",
+      "description": "123 Phố Huế, Hai Bà Trưng, Hà Nội",
       "licenseNumber": "GPKD-001234",
       "licenseExpiry": "2026-12-31",
       "status": "active"
@@ -204,6 +205,7 @@
       "email": "contact@hoanganh.vn",
       "phone": "0900 000 002",
       "address": "Hải Phòng",
+      "description": "25 Lạch Tray, Ngô Quyền, Hải Phòng",
       "licenseNumber": "GPKD-001235",
       "licenseExpiry": "2026-11-30",
       "status": "active"
@@ -214,6 +216,7 @@
       "email": "support@anhhuy.vn",
       "phone": "0900 000 003",
       "address": "Hải Phòng",
+      "description": "102 Trần Phú, Ngô Quyền, Hải Phòng",
       "licenseNumber": "GPKD-001236",
       "licenseExpiry": "2025-10-15",
       "status": "active"
@@ -224,6 +227,7 @@
       "email": "info@catbaexpress.vn",
       "phone": "0900 000 004",
       "address": "Hải Phòng",
+      "description": "12 Bến Bính, Hồng Bàng, Hải Phòng",
       "licenseNumber": "GPKD-001237",
       "licenseExpiry": "2025-09-01",
       "status": "inactive"
@@ -234,6 +238,7 @@
       "email": "info@bangphan.vn",
       "phone": "0900 000 005",
       "address": "Hà Nội",
+      "description": "45 Trần Duy Hưng, Cầu Giấy, Hà Nội",
       "licenseNumber": "GPKD-001238",
       "licenseExpiry": "2025-08-20",
       "status": "active"
@@ -244,9 +249,21 @@
       "email": "info@hoanglong.vn",
       "phone": "0900 000 006",
       "address": "Hà Nội",
+      "description": "56 Nguyễn Trãi, Thanh Xuân, Hà Nội",
       "licenseNumber": "GPKD-001239",
       "licenseExpiry": "2026-01-31",
       "status": "active"
+    },
+    {
+      "name": "Nhà Xe Văn Minh",
+      "email": "ducanhcualo2403@gmail.com",
+      "phone": "0393189244",
+      "address": "Cửa Lò Nghệ An",
+      "licenseNumber": "GPKD-1231283",
+      "licenseExpiry": "2025-12-17",
+      "status": "active",
+      "description": "136 Mai Thúc Loan",
+      "id": "PT7WcR5"
     }
   ],
   "vehicles": [
@@ -522,36 +539,6 @@
       "status": "active"
     },
     {
-      "id": "6",
-      "routeId": 4,
-      "companyId": 6,
-      "vehicleId": 7,
-      "date": "2025-12-14",
-      "routeName": "Hà Nội - Hà Nội",
-      "companyName": "Hoàng Long",
-      "vehiclePlate": "51F-765.43",
-      "departureTime": "06:00",
-      "arrivalTime": "08:30",
-      "standardPrice": 150000,
-      "vipPrice": 220000,
-      "status": "active"
-    },
-    {
-      "id": "7",
-      "routeId": 4,
-      "companyId": 6,
-      "vehicleId": 7,
-      "date": "2025-12-14",
-      "routeName": "Hà Nội - Hà Nội",
-      "companyName": "Hoàng Long",
-      "vehiclePlate": "51G-112.23",
-      "departureTime": "09:30",
-      "arrivalTime": "12:00",
-      "standardPrice": 210000,
-      "vipPrice": 280000,
-      "status": "active"
-    },
-    {
       "id": "8",
       "routeId": 5,
       "companyId": 5,
@@ -579,21 +566,6 @@
       "arrivalTime": "18:10",
       "standardPrice": 185000,
       "vipPrice": 260000,
-      "status": "active"
-    },
-    {
-      "id": "10",
-      "routeId": 4,
-      "companyId": 6,
-      "vehicleId": 6,
-      "date": "2025-12-14",
-      "routeName": "Hà Nội - Hà Nội",
-      "companyName": "Hoàng Long",
-      "vehiclePlate": "51K-334.22",
-      "departureTime": "19:00",
-      "arrivalTime": "21:30",
-      "standardPrice": 240000,
-      "vipPrice": 320000,
       "status": "active"
     },
     {
@@ -954,90 +926,6 @@
     {
       "id": "seatmap-schedule-3",
       "scheduleId": "3",
-      "seatLayout": [
-        [
-          "A1",
-          "A2",
-          "A3",
-          "A4"
-        ],
-        [
-          "B1",
-          "B2",
-          "B3",
-          "B4"
-        ]
-      ],
-      "seatCatalog": [
-        {
-          "id": "A1",
-          "label": "A1",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A2",
-          "label": "A2",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A3",
-          "label": "A3",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A4",
-          "label": "A4",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B1",
-          "label": "B1",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B2",
-          "label": "B2",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B3",
-          "label": "B3",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B4",
-          "label": "B4",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        }
-      ]
-    },
-    {
-      "id": "seatmap-schedule-4",
-      "scheduleId": "4",
       "seatLayout": [
         [
           "A1",
@@ -2764,18 +2652,6 @@
       "reviews": 120
     },
     {
-      "id": "4",
-      "companyId": 4,
-      "vehicleId": 4,
-      "routeId": 3,
-      "scheduleId": 4,
-      "price": 350000,
-      "seatsLeft": 12,
-      "date": "2025-12-20",
-      "rating": 4.7,
-      "reviews": 540
-    },
-    {
       "id": "5",
       "companyId": 5,
       "vehicleId": 5,
@@ -2786,30 +2662,6 @@
       "date": "2025-12-20",
       "rating": 4.1,
       "reviews": 210
-    },
-    {
-      "id": "6",
-      "companyId": 6,
-      "vehicleId": 7,
-      "routeId": 4,
-      "scheduleId": 6,
-      "price": 150000,
-      "seatsLeft": 30,
-      "date": "2025-12-21",
-      "rating": 3.9,
-      "reviews": 65
-    },
-    {
-      "id": "7",
-      "companyId": 6,
-      "vehicleId": 7,
-      "routeId": 4,
-      "scheduleId": 7,
-      "price": 210000,
-      "seatsLeft": 18,
-      "date": "2025-12-21",
-      "rating": 4.2,
-      "reviews": 180
     },
     {
       "id": "8",
@@ -2834,54 +2686,6 @@
       "date": "2025-12-21",
       "rating": 4.1,
       "reviews": 140
-    },
-    {
-      "id": "10",
-      "companyId": 6,
-      "vehicleId": 6,
-      "routeId": 4,
-      "scheduleId": 10,
-      "price": 240000,
-      "seatsLeft": 4,
-      "date": "2025-12-21",
-      "rating": 4.5,
-      "reviews": 500
-    },
-    {
-      "id": "11",
-      "companyId": 2,
-      "vehicleId": 8,
-      "routeId": 1,
-      "scheduleId": 2,
-      "price": 420000,
-      "seatsLeft": 2,
-      "date": "2025-12-21",
-      "rating": 4.7,
-      "reviews": 600
-    },
-    {
-      "id": "12",
-      "companyId": 6,
-      "vehicleId": 6,
-      "routeId": 1,
-      "scheduleId": 2,
-      "price": 190000,
-      "seatsLeft": 9,
-      "date": "2025-12-20",
-      "rating": 4.4,
-      "reviews": 275
-    },
-    {
-      "id": "13",
-      "companyId": 6,
-      "vehicleId": 6,
-      "routeId": 4,
-      "scheduleId": 6,
-      "price": 170000,
-      "seatsLeft": 16,
-      "date": "2025-12-22",
-      "rating": 4,
-      "reviews": 95
     },
     {
       "id": "14",
@@ -2956,18 +2760,6 @@
       "reviews": 190
     },
     {
-      "id": "20",
-      "companyId": 2,
-      "vehicleId": 8,
-      "routeId": 5,
-      "scheduleId": 8,
-      "price": 380000,
-      "seatsLeft": 3,
-      "date": "2025-12-22",
-      "rating": 4.8,
-      "reviews": 720
-    },
-    {
       "id": "21",
       "companyId": 2,
       "vehicleId": 2,
@@ -3038,54 +2830,6 @@
       "date": "2025-12-14",
       "rating": 4.3,
       "reviews": 25
-    },
-    {
-      "id": "27",
-      "companyId": 3,
-      "vehicleId": 3,
-      "routeId": 8,
-      "scheduleId": 15,
-      "price": 180000,
-      "seatsLeft": 45,
-      "date": "2025-12-14",
-      "rating": 4.1,
-      "reviews": 30
-    },
-    {
-      "id": "28",
-      "companyId": 6,
-      "vehicleId": 6,
-      "routeId": 8,
-      "scheduleId": 16,
-      "price": 190000,
-      "seatsLeft": 45,
-      "date": "2025-12-14",
-      "rating": 4.4,
-      "reviews": 60
-    },
-    {
-      "id": "29",
-      "companyId": 6,
-      "vehicleId": 7,
-      "routeId": 9,
-      "scheduleId": 17,
-      "price": 150000,
-      "seatsLeft": 40,
-      "date": "2025-12-14",
-      "rating": 4,
-      "reviews": 12
-    },
-    {
-      "id": "30",
-      "companyId": 1,
-      "vehicleId": 1,
-      "routeId": 9,
-      "scheduleId": 18,
-      "price": 160000,
-      "seatsLeft": 9,
-      "date": "2025-12-14",
-      "rating": 4.2,
-      "reviews": 20
     },
     {
       "id": "4a600a78-6ede-4278-9280-ad8eb0679109",
@@ -3621,5 +3365,44 @@
       "price": 600000,
       "status": "active"
     }
-  ]
+  ],
+  "customerReviews": [
+    {
+      "id": 1,
+      "name": "Cristiano Ronaldo",
+      "country": "Việt Nam",
+      "rating": 5,
+      "comment": "Dịch vụ rất tốt, đặt vé nhanh và hỗ trợ nhiệt tình.",
+      "avatarKey": "avatar1",
+      "approved": true
+    },
+    {
+      "id": 2,
+      "name": "Leonel Messi",
+      "country": "Việt Nam",
+      "rating": 4,
+      "comment": "Xe sạch sẽ, tài xế thân thiện. Sẽ ủng hộ tiếp!",
+      "avatarKey": "avatar2",
+      "approved": true
+    },
+    {
+      "id": 3,
+      "name": "Neymar Jr",
+      "country": "Việt Nam",
+      "rating": 5,
+      "comment": "Giá hợp lý, có nhiều lựa chọn nhà xe uy tín.",
+      "avatarKey": "avatar3",
+      "approved": true
+    },
+    {
+      "id": 4,
+      "name": "Ronaldo De Lima",
+      "country": "Việt Nam",
+      "rating": 4,
+      "comment": "Thanh toán nhanh gọn, nhận vé ngay trên điện thoại.",
+      "avatarKey": "avatar4",
+      "approved": true
+    }
+  ],
+  "contacts": []
 }
