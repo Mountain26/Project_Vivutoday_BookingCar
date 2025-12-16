@@ -178,6 +178,7 @@
       "email": "info@phuonghuy.vn",
       "phone": "0900 000 001",
       "address": "Hà Nội",
+      "description": "123 Phố Huế, Hai Bà Trưng, Hà Nội",
       "licenseNumber": "GPKD-001234",
       "licenseExpiry": "2026-12-31",
       "status": "active"
@@ -188,6 +189,7 @@
       "email": "contact@hoanganh.vn",
       "phone": "0900 000 002",
       "address": "Hải Phòng",
+      "description": "25 Lạch Tray, Ngô Quyền, Hải Phòng",
       "licenseNumber": "GPKD-001235",
       "licenseExpiry": "2026-11-30",
       "status": "active"
@@ -198,6 +200,7 @@
       "email": "support@anhhuy.vn",
       "phone": "0900 000 003",
       "address": "Hải Phòng",
+      "description": "102 Trần Phú, Ngô Quyền, Hải Phòng",
       "licenseNumber": "GPKD-001236",
       "licenseExpiry": "2025-10-15",
       "status": "active"
@@ -208,6 +211,7 @@
       "email": "info@catbaexpress.vn",
       "phone": "0900 000 004",
       "address": "Hải Phòng",
+      "description": "12 Bến Bính, Hồng Bàng, Hải Phòng",
       "licenseNumber": "GPKD-001237",
       "licenseExpiry": "2025-09-01",
       "status": "inactive"
@@ -218,6 +222,7 @@
       "email": "info@bangphan.vn",
       "phone": "0900 000 005",
       "address": "Hà Nội",
+      "description": "45 Trần Duy Hưng, Cầu Giấy, Hà Nội",
       "licenseNumber": "GPKD-001238",
       "licenseExpiry": "2025-08-20",
       "status": "active"
@@ -228,9 +233,21 @@
       "email": "info@hoanglong.vn",
       "phone": "0900 000 006",
       "address": "Hà Nội",
+      "description": "56 Nguyễn Trãi, Thanh Xuân, Hà Nội",
       "licenseNumber": "GPKD-001239",
       "licenseExpiry": "2026-01-31",
       "status": "active"
+    },
+    {
+      "name": "Nhà Xe Văn Minh",
+      "email": "ducanhcualo2403@gmail.com",
+      "phone": "0393189244",
+      "address": "Cửa Lò Nghệ An",
+      "licenseNumber": "GPKD-1231283",
+      "licenseExpiry": "2025-12-17",
+      "status": "active",
+      "description": "136 Mai Thúc Loan",
+      "id": "PT7WcR5"
     }
   ],
   "vehicles": [
@@ -373,36 +390,6 @@
       "status": "active"
     },
     {
-      "id": "6",
-      "routeId": 4,
-      "companyId": 6,
-      "vehicleId": 7,
-      "date": "2025-12-14",
-      "routeName": "Hà Nội - Hà Nội",
-      "companyName": "Hoàng Long",
-      "vehiclePlate": "51F-765.43",
-      "departureTime": "06:00",
-      "arrivalTime": "08:30",
-      "standardPrice": 150000,
-      "vipPrice": 220000,
-      "status": "active"
-    },
-    {
-      "id": "7",
-      "routeId": 4,
-      "companyId": 6,
-      "vehicleId": 7,
-      "date": "2025-12-14",
-      "routeName": "Hà Nội - Hà Nội",
-      "companyName": "Hoàng Long",
-      "vehiclePlate": "51G-112.23",
-      "departureTime": "09:30",
-      "arrivalTime": "12:00",
-      "standardPrice": 210000,
-      "vipPrice": 280000,
-      "status": "active"
-    },
-    {
       "id": "8",
       "routeId": 5,
       "companyId": 5,
@@ -430,21 +417,6 @@
       "arrivalTime": "18:10",
       "standardPrice": 185000,
       "vipPrice": 260000,
-      "status": "active"
-    },
-    {
-      "id": "10",
-      "routeId": 4,
-      "companyId": 6,
-      "vehicleId": 6,
-      "date": "2025-12-14",
-      "routeName": "Hà Nội - Hà Nội",
-      "companyName": "Hoàng Long",
-      "vehiclePlate": "51K-334.22",
-      "departureTime": "19:00",
-      "arrivalTime": "21:30",
-      "standardPrice": 240000,
-      "vipPrice": 320000,
       "status": "active"
     },
     {
@@ -505,66 +477,6 @@
       "arrivalTime": "03:00",
       "standardPrice": 230000,
       "vipPrice": 320000,
-      "status": "active"
-    },
-    {
-      "id": "15",
-      "routeId": 8,
-      "companyId": 3,
-      "vehicleId": 3,
-      "date": "2025-12-14",
-      "routeName": "Hà Nội - Vũng Tàu",
-      "companyName": "Anh Huy",
-      "vehiclePlate": "88C-999.00",
-      "departureTime": "07:00",
-      "arrivalTime": "10:00",
-      "standardPrice": 180000,
-      "vipPrice": 260000,
-      "status": "active"
-    },
-    {
-      "id": "16",
-      "routeId": 8,
-      "companyId": 6,
-      "vehicleId": 6,
-      "date": "2025-12-14",
-      "routeName": "Hà Nội - Vũng Tàu",
-      "companyName": "Hoàng Long",
-      "vehiclePlate": "89D-111.22",
-      "departureTime": "12:00",
-      "arrivalTime": "15:00",
-      "standardPrice": 190000,
-      "vipPrice": 280000,
-      "status": "active"
-    },
-    {
-      "id": "17",
-      "routeId": 9,
-      "companyId": 6,
-      "vehicleId": 7,
-      "date": "2025-12-14",
-      "routeName": "Hà Nội - Hà Nội",
-      "companyName": "Hoàng Long",
-      "vehiclePlate": "29E-333.44",
-      "departureTime": "10:30",
-      "arrivalTime": "12:00",
-      "standardPrice": 150000,
-      "vipPrice": 220000,
-      "status": "active"
-    },
-    {
-      "id": "18",
-      "routeId": 9,
-      "companyId": 1,
-      "vehicleId": 1,
-      "date": "2025-12-14",
-      "routeName": "Hà Nội - Hà Nội",
-      "companyName": "Phương Huy",
-      "vehiclePlate": "29F-555.66",
-      "departureTime": "16:00",
-      "arrivalTime": "17:30",
-      "standardPrice": 160000,
-      "vipPrice": 240000,
       "status": "active"
     },
     {
@@ -820,90 +732,6 @@
     {
       "id": "seatmap-schedule-3",
       "scheduleId": "3",
-      "seatLayout": [
-        [
-          "A1",
-          "A2",
-          "A3",
-          "A4"
-        ],
-        [
-          "B1",
-          "B2",
-          "B3",
-          "B4"
-        ]
-      ],
-      "seatCatalog": [
-        {
-          "id": "A1",
-          "label": "A1",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A2",
-          "label": "A2",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A3",
-          "label": "A3",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A4",
-          "label": "A4",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B1",
-          "label": "B1",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B2",
-          "label": "B2",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B3",
-          "label": "B3",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B4",
-          "label": "B4",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        }
-      ]
-    },
-    {
-      "id": "seatmap-schedule-4",
-      "scheduleId": "4",
       "seatLayout": [
         [
           "A1",
@@ -2244,182 +2072,6 @@
           "holdExpiresAt": null
         }
       ]
-    },
-    {
-      "id": "seatmap-schedule-hanoi-danang-20251212",
-      "scheduleId": "schedule-hanoi-danang-20251212",
-      "seatLayout": [
-        [
-          "B1",
-          "B2",
-          "B3",
-          "B4",
-          "B5",
-          "B6"
-        ],
-        [
-          "D1",
-          "D2",
-          "D3",
-          "D4",
-          "D5",
-          "D6"
-        ],
-        [
-          "F1",
-          "F2",
-          "F3",
-          "F4",
-          "F5",
-          "F6"
-        ]
-      ],
-      "seatCatalog": [
-        {
-          "id": "B1",
-          "label": "B1",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B2",
-          "label": "B2",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B3",
-          "label": "B3",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B4",
-          "label": "B4",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B5",
-          "label": "B5",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B6",
-          "label": "B6",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "D1",
-          "label": "D1",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "D2",
-          "label": "D2",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "D3",
-          "label": "D3",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "D4",
-          "label": "D4",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "D5",
-          "label": "D5",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "D6",
-          "label": "D6",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "F1",
-          "label": "F1",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "F2",
-          "label": "F2",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "F3",
-          "label": "F3",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "F4",
-          "label": "F4",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "F5",
-          "label": "F5",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "F6",
-          "label": "F6",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        }
-      ]
     }
   ],
   "paymentMethods": [
@@ -2452,54 +2104,7 @@
       "active": true
     }
   ],
-  "payments": [
-    {
-      "id": "payment-ticket-b1",
-      "ticketId": "ticket-b1-paid",
-      "paymentMethodId": "momo",
-      "status": "success",
-      "amount": 250000,
-      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanMoMo",
-      "providerResult": {
-        "transactionId": "MO123456789"
-      },
-      "createdAt": "2025-12-01T08:00:05.000Z",
-      "updatedAt": "2025-12-01T08:05:05.000Z"
-    },
-    {
-      "id": "f5da28fd-88c1-4290-807c-dc93419815c2",
-      "ticketId": "8f8c80d0-5861-4e1d-b895-d8ef158678b3",
-      "paymentMethodId": "shopeepay",
-      "status": "success",
-      "amount": 890000,
-      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanShopeePay",
-      "providerResult": null,
-      "createdAt": "2025-12-15T00:05:36.157Z",
-      "updatedAt": "2025-12-15T00:06:06.721Z"
-    },
-    {
-      "id": "c3799a03-e75d-4258-89f0-b24ad6a06e64",
-      "ticketId": "4f54fda6-8545-4f9a-84bb-01826e5a9edc",
-      "paymentMethodId": "shopeepay",
-      "status": "failed",
-      "amount": 570000,
-      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanShopeePay",
-      "providerResult": null,
-      "createdAt": "2025-12-15T00:17:39.047Z",
-      "updatedAt": "2025-12-15T00:17:43.218Z"
-    },
-    {
-      "id": "48cc3b33-8a74-42f2-8b2b-a6d558c3baf6",
-      "ticketId": "e63f469a-3da6-43ba-8755-d376793df552",
-      "paymentMethodId": "shopeepay",
-      "status": "success",
-      "amount": 570000,
-      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanShopeePay",
-      "providerResult": null,
-      "createdAt": "2025-12-15T00:17:49.762Z",
-      "updatedAt": "2025-12-15T00:17:52.415Z"
-    }
-  ],
+  "payments": [],
   "tickets": [
     {
       "id": "1",
@@ -2538,18 +2143,6 @@
       "reviews": 120
     },
     {
-      "id": "4",
-      "companyId": 4,
-      "vehicleId": 4,
-      "routeId": 3,
-      "scheduleId": 4,
-      "price": 350000,
-      "seatsLeft": 12,
-      "date": "2025-12-20",
-      "rating": 4.7,
-      "reviews": 540
-    },
-    {
       "id": "5",
       "companyId": 5,
       "vehicleId": 5,
@@ -2560,30 +2153,6 @@
       "date": "2025-12-20",
       "rating": 4.1,
       "reviews": 210
-    },
-    {
-      "id": "6",
-      "companyId": 6,
-      "vehicleId": 7,
-      "routeId": 4,
-      "scheduleId": 6,
-      "price": 150000,
-      "seatsLeft": 30,
-      "date": "2025-12-21",
-      "rating": 3.9,
-      "reviews": 65
-    },
-    {
-      "id": "7",
-      "companyId": 6,
-      "vehicleId": 7,
-      "routeId": 4,
-      "scheduleId": 7,
-      "price": 210000,
-      "seatsLeft": 18,
-      "date": "2025-12-21",
-      "rating": 4.2,
-      "reviews": 180
     },
     {
       "id": "8",
@@ -2608,54 +2177,6 @@
       "date": "2025-12-21",
       "rating": 4.1,
       "reviews": 140
-    },
-    {
-      "id": "10",
-      "companyId": 6,
-      "vehicleId": 6,
-      "routeId": 4,
-      "scheduleId": 10,
-      "price": 240000,
-      "seatsLeft": 4,
-      "date": "2025-12-21",
-      "rating": 4.5,
-      "reviews": 500
-    },
-    {
-      "id": "11",
-      "companyId": 2,
-      "vehicleId": 8,
-      "routeId": 1,
-      "scheduleId": 2,
-      "price": 420000,
-      "seatsLeft": 2,
-      "date": "2025-12-21",
-      "rating": 4.7,
-      "reviews": 600
-    },
-    {
-      "id": "12",
-      "companyId": 6,
-      "vehicleId": 6,
-      "routeId": 1,
-      "scheduleId": 2,
-      "price": 190000,
-      "seatsLeft": 9,
-      "date": "2025-12-20",
-      "rating": 4.4,
-      "reviews": 275
-    },
-    {
-      "id": "13",
-      "companyId": 6,
-      "vehicleId": 6,
-      "routeId": 4,
-      "scheduleId": 6,
-      "price": 170000,
-      "seatsLeft": 16,
-      "date": "2025-12-22",
-      "rating": 4,
-      "reviews": 95
     },
     {
       "id": "14",
@@ -2730,18 +2251,6 @@
       "reviews": 190
     },
     {
-      "id": "20",
-      "companyId": 2,
-      "vehicleId": 8,
-      "routeId": 5,
-      "scheduleId": 8,
-      "price": 380000,
-      "seatsLeft": 3,
-      "date": "2025-12-22",
-      "rating": 4.8,
-      "reviews": 720
-    },
-    {
       "id": "21",
       "companyId": 2,
       "vehicleId": 2,
@@ -2814,54 +2323,6 @@
       "reviews": 25
     },
     {
-      "id": "27",
-      "companyId": 3,
-      "vehicleId": 3,
-      "routeId": 8,
-      "scheduleId": 15,
-      "price": 180000,
-      "seatsLeft": 45,
-      "date": "2025-12-14",
-      "rating": 4.1,
-      "reviews": 30
-    },
-    {
-      "id": "28",
-      "companyId": 6,
-      "vehicleId": 6,
-      "routeId": 8,
-      "scheduleId": 16,
-      "price": 190000,
-      "seatsLeft": 45,
-      "date": "2025-12-14",
-      "rating": 4.4,
-      "reviews": 60
-    },
-    {
-      "id": "29",
-      "companyId": 6,
-      "vehicleId": 7,
-      "routeId": 9,
-      "scheduleId": 17,
-      "price": 150000,
-      "seatsLeft": 40,
-      "date": "2025-12-14",
-      "rating": 4,
-      "reviews": 12
-    },
-    {
-      "id": "30",
-      "companyId": 1,
-      "vehicleId": 1,
-      "routeId": 9,
-      "scheduleId": 18,
-      "price": 160000,
-      "seatsLeft": 9,
-      "date": "2025-12-14",
-      "rating": 4.2,
-      "reviews": 20
-    },
-    {
       "id": "8588",
       "companyId": 1,
       "vehicleId": 1,
@@ -2872,459 +2333,6 @@
       "date": "2025-12-14",
       "rating": 4.5,
       "reviews": 0
-    }
-  ],
-  "users": [
-    {
-      "id": 1,
-      "first_name": "Admin",
-      "last_name": "System",
-      "email": "admin@example.com",
-      "password": "admin",
-      "phone": "0123456789",
-      "status": "active",
-      "created_at": "2025-01-01",
-      "updated_at": "2025-01-01"
-    },
-    {
-      "id": "5bb0",
-      "first_name": "Đỗ Hoàng",
-      "last_name": "Anh",
-      "email": "dohoanganh.russia@gmail.com",
-      "password": "123456",
-      "phone": "0366687388",
-      "status": "active",
-      "created_at": "2025-12-10",
-      "updated_at": "2025-12-10"
-    },
-    {
-      "id": "b187",
-      "first_name": "Nguyễn Đình",
-      "last_name": "Sơn",
-      "email": "Son@gmail.com",
-      "password": "12",
-      "phone": "0213456789",
-      "status": "active",
-      "created_at": "2025-12-10",
-      "updated_at": "2025-12-10"
-    },
-    {
-      "id": "a27e",
-      "first_name": "Nguyễn",
-      "last_name": "Sơn",
-      "email": "sonseo15072006@gmail.com",
-      "password": "Son1572006",
-      "phone": "0812013822",
-      "status": "active",
-      "created_at": "2025-12-12",
-      "updated_at": "2025-12-12"
-    }
-  ],
-  "roles": [
-    {
-      "id": 1,
-      "role_name": "customer"
-    },
-    {
-      "id": 2,
-      "role_name": "admin"
-    },
-    {
-      "id": 3,
-      "role_name": "bus_company"
-    }
-  ],
-  "user_role": [
-    {
-      "id": 1,
-      "user_id": 1,
-      "role_id": 2
-    },
-    {
-      "id": "c707",
-      "user_id": "d0d1",
-      "role_id": 1
-    },
-    {
-      "id": "67c0",
-      "user_id": "b187",
-      "role_id": 1
-    },
-    {
-      "id": "fc07",
-      "user_id": "a27e",
-      "role_id": 1
-    }
-  ],
-  "stations": [
-    {
-      "id": "1",
-      "stations_name": "Bến xe Gia Lâm",
-      "image": "https://vivutoday.com/wp-content/uploads/2021/12/BX-GIA-LAM-6-1.jpg",
-      "wallpaper": "BX-GIA-LAM-6-1_wall.jpg",
-      "descriptions": "Bến xe lớn ở Hà Nội, trung tâm kết nối nhiều tuyến miền Bắc.",
-      "location": "Hà Nội",
-      "created_at": "2025-01-01",
-      "updated_at": "2025-01-01",
-      "status": "active",
-      "address": "9 Ngô Gia Khảm, Quận Long Biên, Thành phố Hà Nội",
-      "phone": "032 845 1937"
-    },
-    {
-      "id": "4",
-      "stations_name": "Bến xe Vũng Tàu",
-      "image": "https://vivutoday.com/wp-content/uploads/2022/01/BX-TP-VUNG-TAU-1.jpg",
-      "wallpaper": "vungtau_wall.jpg",
-      "descriptions": "Bến xe Vũng Tàu phục vụ khách du lịch và người dân đi lại trong vùng.",
-      "location": "Vũng Tàu",
-      "created_at": "2025-01-04",
-      "updated_at": "2025-01-04",
-      "status": "active",
-      "address": "ngã ba của Nam Kỳ Khởi Nghĩa",
-      "phone": "033 762 4508"
-    },
-    {
-      "id": "7",
-      "stations_name": "Bến xe tiêu biểu hai miền",
-      "image": "https://vivutoday.com/wp-content/uploads/2021/10/cac-bx-tieu-bieu-dai-dien-1.jpg",
-      "wallpaper": "tieubieu_wall.jpg",
-      "descriptions": "Tổng hợp bến xe tiêu biểu cả hai miền Bắc và Nam.",
-      "location": "Toàn quốc",
-      "created_at": "2025-01-07",
-      "updated_at": "2025-01-07",
-      "status": "active",
-      "address": "292 Đinh Bộ Lĩnh, phường 26, quận Bình Thạnh, thành phố Hồ Chí Minh",
-      "phone": "034 918 2764"
-    },
-    {
-      "id": "8",
-      "stations_name": "Bến xe Quy Nhơn - Bình Định",
-      "image": "https://vivutoday.com/wp-content/uploads/2021/12/BX-QUY-NHON-1.png",
-      "wallpaper": "quynhon_wall.jpg",
-      "descriptions": "Bến xe khu vực miền Trung, phục vụ tuyến Quy Nhơn và lân cận.",
-      "location": "Quy Nhơn",
-      "created_at": "2025-01-08",
-      "updated_at": "2025-01-08",
-      "status": "active",
-      "address": "quốc lộ 1D nối liền tỉnh Bình Định với Phú Yên",
-      "phone": "035 604 3891"
-    },
-    {
-      "id": "9",
-      "stations_name": "Bến xe Nước Ngầm",
-      "image": "https://vivutoday.com/wp-content/uploads/2021/11/bx-nuoc-ngam-1.jpg",
-      "wallpaper": "nuocngam_wall.jpg",
-      "descriptions": "Tổng hợp thông tin về bến xe nước ngầm.",
-      "location": "Hà Nội",
-      "created_at": "2025-01-09",
-      "updated_at": "2025-01-09",
-      "status": "active",
-      "address": "Số 1, Ngọc Hồi, P.Hoàng Liệt, Q.Hoàng Mai, Hà Nội",
-      "phone": "036 751 9240"
-    },
-    {
-      "id": "10",
-      "stations_name": "Bến xe Miền Đông Mới",
-      "image": "https://vivutoday.com/wp-content/uploads/2022/01/BX-1-768x527.jpg",
-      "wallpaper": "miendong_wall.jpg",
-      "descriptions": "Tổng hợp thông tin về bến xe miền đông.",
-      "location": "Hồ Chí Minh",
-      "created_at": "2025-01-10",
-      "updated_at": "2025-01-10",
-      "status": "active",
-      "address": "292 Đ. Đinh Bộ Lĩnh, P 26, Q. Bình Thạnh, TPHCM",
-      "phone": "037 289 6405"
-    },
-    {
-      "id": "13",
-      "stations_name": "Bến xe Quy Nhơn - Bình Định",
-      "image": "BX-TP-VUNG-TAU-1.jpg.png",
-      "wallpaper": "quynhon_wall.jpg",
-      "descriptions": "Bến xe khu vực miền Trung, phục vụ tuyến Quy Nhơn và lân cận.",
-      "location": "Quy Nhơn",
-      "created_at": "2025-01-08",
-      "updated_at": "2025-01-08",
-      "status": "active",
-      "address": "71 Tây Sơn, P. Ghềnh Ráng, Tp. Quy Nhơn, Bình Định",
-      "phone": "039 468 5209"
-    },
-    {
-      "id": "15",
-      "stations_name": "Bến xe Hải Phòng",
-      "image": "https://vivutoday.com/wp-content/uploads/2021/11/VINH-NIEM-768x501.jpg",
-      "wallpaper": "haiphong_wall.jpg",
-      "descriptions": "Bến xe trung tâm thành phố Hải Phòng.",
-      "location": "Hải Phòng",
-      "created_at": "2025-01-13",
-      "updated_at": "2025-01-13",
-      "status": "active",
-      "address": "Số 52, Đường Hà Nội, P. Sở Dầu, Q. Hồng Bàng, Hải Phòng",
-      "phone": "038 905 1736"
-    }
-  ],
-  "companies": [
-    {
-      "id": "1",
-      "name": "Phương Huy",
-      "email": "info@phuonghuy.vn",
-      "phone": "0900 000 001",
-      "address": "Hà Nội",
-      "licenseNumber": "GPKD-001234",
-      "licenseExpiry": "2026-12-31",
-      "status": "active"
-    },
-    {
-      "id": "2",
-      "name": "Hoàng Anh",
-      "email": "contact@hoanganh.vn",
-      "phone": "0900 000 002",
-      "address": "Hải Phòng",
-      "licenseNumber": "GPKD-001235",
-      "licenseExpiry": "2026-11-30",
-      "status": "active"
-    },
-    {
-      "id": "3",
-      "name": "Anh Huy",
-      "email": "support@anhhuy.vn",
-      "phone": "0900 000 003",
-      "address": "Hải Phòng",
-      "licenseNumber": "GPKD-001236",
-      "licenseExpiry": "2025-10-15",
-      "status": "active"
-    },
-    {
-      "id": "4",
-      "name": "Cát Bà Express",
-      "email": "info@catbaexpress.vn",
-      "phone": "0900 000 004",
-      "address": "Hải Phòng",
-      "licenseNumber": "GPKD-001237",
-      "licenseExpiry": "2025-09-01",
-      "status": "inactive"
-    },
-    {
-      "id": "5",
-      "name": "Bằng Phấn",
-      "email": "info@bangphan.vn",
-      "phone": "0900 000 005",
-      "address": "Hà Nội",
-      "licenseNumber": "GPKD-001238",
-      "licenseExpiry": "2025-08-20",
-      "status": "active"
-    },
-    {
-      "id": "6",
-      "name": "Hoàng Long",
-      "email": "info@hoanglong.vn",
-      "phone": "0900 000 006",
-      "address": "Hà Nội",
-      "licenseNumber": "GPKD-001239",
-      "licenseExpiry": "2026-01-31",
-      "status": "active"
-    }
-  ],
-  "vehicles": [
-    {
-      "id": "1",
-      "companyId": 1,
-      "name": "Limousine 9 chỗ",
-      "seatCount": 9,
-      "vip": true,
-      "plate": "30A-001.23",
-      "amenities": [
-        "Wi-Fi",
-        "Nước suối",
-        "Điều hoà"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "2",
-      "companyId": 2,
-      "name": "Limousine 9 chỗ",
-      "seatCount": 9,
-      "vip": true,
-      "plate": "15B-123.45",
-      "amenities": [
-        "Sạc USB",
-        "Khăn lạnh",
-        "Điều hoà"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "3",
-      "companyId": 3,
-      "name": "Ghế ngồi",
-      "seatCount": 45,
-      "vip": false,
-      "plate": "51C-234.56",
-      "amenities": [
-        "Điều hoà",
-        "TV"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "4",
-      "companyId": 4,
-      "name": "Limousine 16 chỗ",
-      "seatCount": 16,
-      "vip": true,
-      "plate": "51D-345.67",
-      "amenities": [
-        "Ghế massage",
-        "Điều hoà"
-      ],
-      "status": "inactive"
-    },
-    {
-      "id": "5",
-      "companyId": 5,
-      "name": "Giường nằm",
-      "seatCount": 40,
-      "vip": false,
-      "plate": "51E-890.12",
-      "amenities": [
-        "Chăn mền",
-        "Nước suối",
-        "Điều hoà"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "6",
-      "companyId": 6,
-      "name": "Ghế ngồi",
-      "seatCount": 45,
-      "vip": false,
-      "plate": "51K-334.22",
-      "amenities": [
-        "Điều hoà"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "7",
-      "companyId": 6,
-      "name": "Ghế ngồi chất lượng cao",
-      "seatCount": 40,
-      "vip": false,
-      "plate": "51G-112.23",
-      "amenities": [
-        "Ghế ngả",
-        "Điều hoà"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "8",
-      "companyId": 2,
-      "name": "Limousine 16 chỗ VIP",
-      "seatCount": 16,
-      "vip": true,
-      "plate": "15C-678.90",
-      "amenities": [
-        "Ghế massage",
-        "Wi-Fi",
-        "Điều hoà"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "9",
-      "companyId": 1,
-      "name": "Limousine 12 chỗ",
-      "seatCount": 12,
-      "vip": true,
-      "plate": "29F-555.66",
-      "amenities": [
-        "Wi-Fi",
-        "Sạc USB",
-        "Điều hoà"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "10",
-      "companyId": 3,
-      "name": "Giường nằm cao cấp",
-      "seatCount": 34,
-      "vip": true,
-      "plate": "88C-999.00",
-      "amenities": [
-        "Rèm riêng",
-        "Chăn mền",
-        "Wi-Fi"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "11",
-      "companyId": 5,
-      "name": "Ghế ngồi 28 chỗ",
-      "seatCount": 28,
-      "vip": false,
-      "plate": "30B-456.78",
-      "amenities": [
-        "Điều hoà",
-        "TV"
-      ],
-      "status": "maintenance"
-    },
-    {
-      "id": "12",
-      "companyId": 6,
-      "name": "Ghế ngồi 50 chỗ",
-      "seatCount": 50,
-      "vip": false,
-      "plate": "29E-333.44",
-      "amenities": [
-        "Điều hoà",
-        "Ổ cắm điện"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "13",
-      "companyId": 2,
-      "name": "Limousine VIP 20 chỗ",
-      "seatCount": 20,
-      "vip": true,
-      "plate": "15D-222.11",
-      "amenities": [
-        "Ghế massage",
-        "Wi-Fi",
-        "Sạc USB"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "14",
-      "companyId": 1,
-      "name": "Mini Bus 16 chỗ",
-      "seatCount": 16,
-      "vip": false,
-      "plate": "30C-777.88",
-      "amenities": [
-        "Điều hoà",
-        "Nước suối"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "15",
-      "companyId": 3,
-      "name": "Coach Bus 40 chỗ",
-      "seatCount": 40,
-      "vip": false,
-      "plate": "51H-998.77",
-      "amenities": [
-        "Điều hoà",
-        "Toilet"
-      ],
-      "status": "active"
     }
   ],
   "routes": [
@@ -3388,5 +2396,44 @@
       "price": 600000,
       "status": "active"
     }
-  ]
+  ],
+  "customerReviews": [
+    {
+      "id": 1,
+      "name": "Cristiano Ronaldo",
+      "country": "Việt Nam",
+      "rating": 5,
+      "comment": "Dịch vụ rất tốt, đặt vé nhanh và hỗ trợ nhiệt tình.",
+      "avatarKey": "avatar1",
+      "approved": true
+    },
+    {
+      "id": 2,
+      "name": "Leonel Messi",
+      "country": "Việt Nam",
+      "rating": 4,
+      "comment": "Xe sạch sẽ, tài xế thân thiện. Sẽ ủng hộ tiếp!",
+      "avatarKey": "avatar2",
+      "approved": true
+    },
+    {
+      "id": 3,
+      "name": "Neymar Jr",
+      "country": "Việt Nam",
+      "rating": 5,
+      "comment": "Giá hợp lý, có nhiều lựa chọn nhà xe uy tín.",
+      "avatarKey": "avatar3",
+      "approved": true
+    },
+    {
+      "id": 4,
+      "name": "Ronaldo De Lima",
+      "country": "Việt Nam",
+      "rating": 4,
+      "comment": "Thanh toán nhanh gọn, nhận vé ngay trên điện thoại.",
+      "avatarKey": "avatar4",
+      "approved": true
+    }
+  ],
+  "contacts": []
 }

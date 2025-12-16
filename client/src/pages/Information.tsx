@@ -2,6 +2,7 @@ import styles from "../styles/Information.module.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { useState, useMemo, useEffect } from "react";
+import { Link } from "react-router-dom";
 // Sử dụng các ảnh có sẵn trong thư mục assets/img để tránh lỗi import
 import ThanhNhung from "../assets/img/ThanhNhung.png";
 import VanNam from "../assets/img/VanNam.png";
@@ -97,7 +98,11 @@ function Information() {
                                 <img className={styles.cardImage} src={company.img} alt={company.name} />
                             </div>
                             <div className={styles.cardBody}>
-                                <h3 className={styles.cardTitle}>{company.name}</h3>
+                                <h3 className={styles.cardTitle}>
+                                    <Link to={`/companies/${company.id}`} style={{ textDecoration: "none", color: "inherit" }}>
+                                        {company.name}
+                                    </Link>
+                                </h3>
                                 <p className={styles.cardAddress}>
                                     <span className={styles.addressIcon}>📍</span>
                                     {company.address}
@@ -111,6 +116,7 @@ function Information() {
                                 {company.description && (
                                     <p className={styles.cardAddress}>
                                         <span className={styles.addressIcon}>ℹ️</span>
+                                        <span style={{ fontWeight: 600 }}>Mô tả (địa chỉ cụ thể): </span>
                                         {company.description}
                                     </p>
                                 )}
