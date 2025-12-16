@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import styles from '../../styles/PopularBuses.module.css';
-import bus1 from '../.././assets/img/./nha-xe-an-hoa-hiep.jpg';
-import bus2 from '../.././assets/img/./nha-xe-futa-ha-son.jpg';
-import bus3 from '../.././assets/img/./vulinh.png';
-import bus4 from '../.././assets/img/./nha-xe-toan-thang.jpg';
-import bus5 from '../.././assets/img/./NX-HOANG-LONG.jpg';
-import bus6 from '../.././assets/img/./NX-HUNG-CUONG.jpg';
-import bus7 from '../.././assets/img/./NX-THANH-BUOI-1.jpg';
-import bus8 from '../.././assets/img/./NHA-XE-NGUYEN-KIM.jpg';
+import styles from '../styles/PopularBuses.module.css';
+import bus1 from '../assets/img/nha-xe-an-hoa-hiep.jpg';
+import bus2 from '../assets/img/nha-xe-futa-ha-son.jpg';
+import bus3 from '../assets/img/vulinh.png';
+import bus4 from '../assets/img/nha-xe-toan-thang.jpg';
+import bus5 from '../assets/img/NX-HOANG-LONG.jpg';
+import bus6 from '../assets/img/NX-HUNG-CUONG.jpg';
+import bus7 from '../assets/img/NX-THANH-BUOI-1.jpg';
+import bus8 from '../assets/img/NHA-XE-NGUYEN-KIM.jpg';
 
 // VI: Kiểu dữ liệu nhà xe
 type BusItem = { title: string; image?: string };

@@ -1,10 +1,10 @@
-import styles from '../../styles/PopularStations.module.css';
+import styles from '../styles/PopularStations.module.css';
 import { Link } from 'react-router-dom';
 
-import MDM from '../../assets/img/Mien-dong-moi.png';
-import MT from '../../assets/img/Mien-tay.png';
-import GB from '../../assets/img/Giap-bat.png';
-import MD from '../../assets/img/My-dinh.png';
+import MDM from '../assets/img/Mien-dong-moi.png';
+import MT from '../assets/img/Mien-tay.png';
+import GB from '../assets/img/Giap-bat.png';
+import MD from '../assets/img/My-dinh.png';
 
 // VI: Danh sách 4 bến xe phổ biến (ảnh sẽ up sau)
 // Khi có ảnh, đặt tên file vào trường image (ví dụ 'ben-xe-mien-dong-moi.jpg')

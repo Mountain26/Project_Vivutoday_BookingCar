@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import styles from '../../styles/HeroSearch.module.css';
-import HeroImage from '../../assets/img/Image.png';
+import styles from '../styles/HeroSearch.module.css';
+import HeroImage from '../assets/img/Image.png';
 
 function HeroSearch() {
   const [showDepart, setShowDepart] = useState(false);

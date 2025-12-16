@@ -1,9 +1,9 @@
-import styles from '../../styles/PlatformFeatures.module.css';
+import styles from '../styles/PlatformFeatures.module.css';
 
-import search from '../../assets/img/like1.png';
-import ticket from '../../assets/img/like2.png';
-import guarantee from '../../assets/img/like3.png';
-import support from '../../assets/img/like4.png';
+import search from '../assets/img/like1.png';
+import ticket from '../assets/img/like2.png';
+import guarantee from '../assets/img/like3.png';
+import support from '../assets/img/like4.png';
 
 type FeatureItem = { title: string; desc: string; icon?: string };
 const features: FeatureItem[] = [

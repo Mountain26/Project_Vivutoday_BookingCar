@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import styles from '../../styles/PromotionsBanner.module.css';
-import UD1 from '../.././assets/img/./banner-2.png';
-import UD2 from '../.././assets/img/./banner-1.png';
+import styles from '../styles/PromotionsBanner.module.css';
+import UD1 from '../assets/img/banner-2.png';
+import UD2 from '../assets/img/banner-1.png';
 // VI: Tạm để khung hiển thị, ảnh sẽ upload sau
 // Khi có ảnh, chỉ cần gán đường dẫn vào field image bên dưới
 const promos = [

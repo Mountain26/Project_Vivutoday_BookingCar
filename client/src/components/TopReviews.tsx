@@ -1,13 +1,13 @@
 import { useMemo } from 'react';
-import styles from '../../styles/TopReviews.module.css';
-import SG from '../../assets/img/Sai-gon.jpg';
-import VT from '../../assets/img/Vung-tau.png';
-import DL from '../../assets/img/Da-lat.png';
-import QN from '../../assets/img/Quy-nhon.png';
-import HN from '../../assets/img/Ha-noi.png';
-import NT from '../../assets/img/Nha-trang.png';
-import DN from '../../assets/img/Da-nang.png';
-import PT from '../../assets/img/Phan-thiet.png';
+import styles from '../styles/TopReviews.module.css';
+import SG from '../assets/img/Sai-gon.jpg';
+import VT from '../assets/img/Vung-tau.png';
+import DL from '../assets/img/Da-lat.png';
+import QN from '../assets/img/Quy-nhon.png';
+import HN from '../assets/img/Ha-noi.png';
+import NT from '../assets/img/Nha-trang.png';
+import DN from '../assets/img/Da-nang.png';
+import PT from '../assets/img/Phan-thiet.png';
 
 type ReviewItem = { title: string; posts: number; image?: string; href?: string };
 

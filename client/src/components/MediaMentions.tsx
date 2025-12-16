@@ -1,19 +1,19 @@
 import { useState, useMemo, useRef, useEffect } from 'react';
-import styles from '../../styles/MediaMentions.module.css';
+import styles from '../styles/MediaMentions.module.css';
 
 // VI: Danh sách logo với link ảnh trực tiếp (https) hoặc ảnh trong public (/img/..)
 // Thay các URL dưới đây bằng link/logo thật của bạn
 type MediaItem = { label: string; src: string; href?: string };
 // Với ảnh nằm trong src/assets, cần import để Vite xử lý đúng đường dẫn
-import logo24h from '../../assets/img/24h-logo.png';
-import logoVtcnews from '../../assets/img/vtc-news.png';
-import logoeva from '../../assets/img/Eva-Logo.png';
-import logafamily from '../../assets/img/Afamily.png';
-import logBRVT from '../../assets/img/logo-bao-ba-ria-vung-tau.png';
-import logoDNang from '../../assets/img/logo-bao-da-nang-online.png';
-import logoQNgai from '../../assets/img/bao-quang-ngai.jpg';
-import logoQNam from '../../assets/img/bao-quang-nam-online.png';
-import logoDKhoi from '../../assets/img/bao-dong-khoi.png';
+import logo24h from '../assets/img/24h-logo.png';
+import logoVtcnews from '../assets/img/vtc-news.png';
+import logoeva from '../assets/img/Eva-Logo.png';
+import logafamily from '../assets/img/Afamily.png';
+import logBRVT from '../assets/img/logo-bao-ba-ria-vung-tau.png';
+import logoDNang from '../assets/img/logo-bao-da-nang-online.png';
+import logoQNgai from '../assets/img/bao-quang-ngai.jpg';
+import logoQNam from '../assets/img/bao-quang-nam-online.png';
+import logoDKhoi from '../assets/img/bao-dong-khoi.png';
 
 const ALL_ITEMS: MediaItem[] = [
   { label: '24h', src: logo24h, href: 'https://www.24h.com.vn/' },

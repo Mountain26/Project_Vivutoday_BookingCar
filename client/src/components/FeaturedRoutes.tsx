@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import styles from '../../styles/FeaturedRoutes.module.css';
-import SGVT from '../.././assets/img/tuyen-sai-gon-vung-tau1.jpg';
-import SGMN from '../.././assets/img/tuyen-sai-gon-mui-ne1.jpg';
-import SGNT from '../.././assets/img/tuyen-sai-gon-nha-trang1.png';
-import NTDL from '../.././assets/img/tuyen-nha-trang-da-lat1.png';
-import BDCT from '../.././assets/img/tuyen-binh-duong-can-tho.jpg';
-import SGBT from '../.././assets/img/tuyen-sai-gon-binh-thuan.jpg';
-import SGBD from '../.././assets/img/tuyen-sai-gon-binh-dinh.jpg';
-import DNQN from '../.././assets/img/tuyen-da-nang-quy-nhon.jpg';
+import styles from '../styles/FeaturedRoutes.module.css';
+import SGVT from '../assets/img/tuyen-sai-gon-vung-tau1.jpg';
+import SGMN from '../assets/img/tuyen-sai-gon-mui-ne1.jpg';
+import SGNT from '../assets/img/tuyen-sai-gon-nha-trang1.png';
+import NTDL from '../assets/img/tuyen-nha-trang-da-lat1.png';
+import BDCT from '../assets/img/tuyen-binh-duong-can-tho.jpg';
+import SGBT from '../assets/img/tuyen-sai-gon-binh-thuan.jpg';
+import SGBD from '../assets/img/tuyen-sai-gon-binh-dinh.jpg';
+import DNQN from '../assets/img/tuyen-da-nang-quy-nhon.jpg';
 
 type RouteItem = { title: string; price: string; image?: string };
 
