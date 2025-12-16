@@ -1,4 +1,3 @@
-/* VI: Footer — khu vực chân trang */
 .footer {
     background-color: #FFF7F5;
     padding: 72px 0;
@@ -7,7 +6,6 @@
     border-top: 1px solid #eee;
 }
 
-/* VI: Nhóm cột nội dung trong footer */
 .footer-section {
     display: flex;
     flex-wrap: wrap;
@@ -25,7 +23,6 @@
 
 .footer-section:nth-of-type(3) .footer-column { flex: 0 0 calc(25% - 24px); }
 
-/* VI: Mỗi cột footer */
 .footer-column {
     min-width: 220px;
 }
@@ -55,12 +52,10 @@
     transition: color 0.3s ease;
 }
 
-/* VI: Hover link trong footer */
 .footer-column ul li a:hover {
     color: #1295DB;
 }
 
-/* VI: Nhãn chứng nhận liên kết */
 .certifications ul {
     display: flex;
     flex-direction: column;
