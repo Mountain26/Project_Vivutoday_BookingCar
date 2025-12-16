@@ -2612,6 +2612,17 @@
       "providerResult": null,
       "createdAt": "2025-12-16T18:35:48.493Z",
       "updatedAt": "2025-12-16T18:35:54.659Z"
+    },
+    {
+      "id": "f4c7e3e5-48b2-4d89-bb8d-b8489903d8cd",
+      "ticketId": "b8a71f82-39d7-402f-b260-ea102a79ad85",
+      "paymentMethodId": "momo",
+      "status": "failed",
+      "amount": 300000,
+      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanMoMo",
+      "providerResult": null,
+      "createdAt": "2025-12-16T19:49:40.455Z",
+      "updatedAt": "2025-12-16T19:49:43.913Z"
     }
   ],
   "tickets": [
@@ -3302,6 +3313,33 @@
       "createdAt": "2025-12-16T18:35:48.493Z",
       "updatedAt": "2025-12-16T18:35:54.659Z",
       "paymentId": "8a203147-3da8-4350-afa0-174f420b2fa0"
+    },
+    {
+      "id": "b8a71f82-39d7-402f-b260-ea102a79ad85",
+      "ticketCode": "VVT-1765914580455",
+      "scheduleId": "13",
+      "seats": [
+        {
+          "id": "A2",
+          "label": "A2",
+          "type": "vip"
+        }
+      ],
+      "totalAmount": 300000,
+      "passengerInfo": {
+        "phone": "0812013822",
+        "fullName": "Son Nguyen",
+        "email": "sonseo@gmail.com",
+        "pickUpStation": "Bến xe Gia Lâm",
+        "dropOffStation": "Bến xe Quy Nhơn - Bình Định",
+        "pickUpStationId": "1",
+        "dropOffStationId": "13"
+      },
+      "status": "cancelled",
+      "holdExpiresAt": null,
+      "createdAt": "2025-12-16T19:49:40.455Z",
+      "updatedAt": "2025-12-16T19:49:43.913Z",
+      "paymentId": "f4c7e3e5-48b2-4d89-bb8d-b8489903d8cd"
     }
   ],
   "routes": [
@@ -3313,7 +3351,8 @@
       "distance": 100,
       "estimatedTime": "2 giờ",
       "price": 150000,
-      "status": "active"
+      "status": "active",
+      "image": "https://motortrip.vn/wp-content/uploads/2021/07/xe-khach-ha-noi-quy-nhon-22.jpg"
     },
     {
       "id": "2",
@@ -3323,7 +3362,8 @@
       "distance": 160,
       "estimatedTime": "3 giờ",
       "price": 150000,
-      "status": "active"
+      "status": "active",
+      "image": "https://motogo.vn/wp-content/uploads/2022/05/xe-ha-noi-ba-ria-vung-tau-9.jpg"
     },
     {
       "id": "4",
@@ -3333,7 +3373,8 @@
       "distance": 30,
       "estimatedTime": "1 giờ",
       "price": 100000,
-      "status": "active"
+      "status": "active",
+      "image": "https://limody.vn/wp-content/uploads/2020/12/ben-xe-nuoc-ngam-6.jpg"
     },
     {
       "id": "5",
@@ -3343,7 +3384,8 @@
       "distance": 800,
       "estimatedTime": "13 giờ",
       "price": 600000,
-      "status": "active"
+      "status": "active",
+      "image": "https://motortrip.vn/wp-content/uploads/2021/07/xe-khach-ha-noi-quy-nhon-22.jpg"
     },
     {
       "id": "6",
@@ -3353,7 +3395,8 @@
       "distance": 130,
       "estimatedTime": "2 giờ",
       "price": 150000,
-      "status": "active"
+      "status": "active",
+      "image": "https://motogo.vn/wp-content/uploads/2022/05/xe-ha-noi-hai-phong-1.jpg"
     },
     {
       "id": "7",
@@ -3363,7 +3406,8 @@
       "distance": 800,
       "estimatedTime": "13 giờ",
       "price": 600000,
-      "status": "active"
+      "status": "active",
+      "image": "https://motortrip.vn/wp-content/uploads/2021/07/xe-khach-ha-noi-quy-nhon-23.jpg"
     }
   ],
   "customerReviews": [

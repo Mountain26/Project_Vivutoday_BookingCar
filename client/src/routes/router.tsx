@@ -13,11 +13,12 @@ import RoutePage from "../pages/RoutePage.tsx";
 import Auth from "../pages/Auth.tsx";
 import Profile from "../pages/Profile.tsx";
 import AdminPage from "../pages/AdminPage.tsx";
+import Homepage from "../pages/Homepage.tsx";
 
 const router = createBrowserRouter([
   {
-    path: "/",
-    element: <Auth />,
+    path: "homepage",
+    element: <Homepage />,
   },
   {
     path: "seat-selection",
