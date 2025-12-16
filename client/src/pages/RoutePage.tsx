@@ -1,15 +1,15 @@
-import "../styles/Route.css";
+import "../styles/RoutePage.css";
 import /* useNavigate */ "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { useEffect, useState } from "react";
 
 type RouteItem = {
-  id: number;
+  id: string;
   departure: string;
   arrival: string;
   distance: number;
-  estimated_time: number; // in hours
+  estimatedTime: string;
   image?: string;
 };
 
@@ -22,24 +22,52 @@ export default function RoutePage() {
 
   useEffect(() => {
     const fetchPage = async () => {
-      const url = `http://localhost:8080/routes?_page=${page}&_limit=${PAGE_SIZE}`;
       try {
-        const res = await fetch(url);
+        const routesUrl = `http://localhost:8080/routes?_page=${page}&_limit=${PAGE_SIZE}`;
+        const [routesRes, stationsRes] = await Promise.all([
+          fetch(routesUrl),
+          fetch("http://localhost:8080/stations"),
+        ]);
         const totalHeader =
-          res.headers.get("x-total-count") || res.headers.get("X-Total-Count");
+          routesRes.headers.get("x-total-count") ||
+          routesRes.headers.get("X-Total-Count");
+        const stations = (await stationsRes.json()) as any[];
+        const stationById = new Map<string, any>();
+        stations.forEach((s) => stationById.set(String(s.id), s));
+
+        const mapRoute = (r: any): RouteItem => {
+          const from = stationById.get(String(r.fromStationId));
+          const to = stationById.get(String(r.toStationId));
+          const departure =
+            from?.location || from?.stations_name || r.fromStation || "";
+          const arrival =
+            to?.location || to?.stations_name || r.toStation || "";
+          return {
+            id: String(r.id),
+            departure,
+            arrival,
+            distance: Number(r.distance ?? 0),
+            estimatedTime: r.estimatedTime || "",
+            image: r.image || undefined,
+          };
+        };
+
         if (totalHeader) {
           const t = Math.max(1, Math.ceil(Number(totalHeader) / PAGE_SIZE));
           setTotalPages(t);
-          const data = (await res.json()) as RouteItem[];
-          setRoutes(data || []);
+          const dataRaw = (await routesRes.json()) as any[];
+          setRoutes((dataRaw || []).map(mapRoute));
         } else {
           const allRes = await fetch("http://localhost:8080/routes");
-          const allData = (await allRes.json()) as RouteItem[];
-          const total = allData.length;
+          const allDataRaw = (await allRes.json()) as any[];
+          const total = allDataRaw.length;
           const t = Math.max(1, Math.ceil(total / PAGE_SIZE));
           setTotalPages(t);
-          const slice = allData.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
-          setRoutes(slice || []);
+          const slice = allDataRaw.slice(
+            (page - 1) * PAGE_SIZE,
+            page * PAGE_SIZE
+          );
+          setRoutes(slice.map(mapRoute));
         }
       } catch (err) {
         console.error("Failed to load routes", err);
@@ -48,7 +76,6 @@ export default function RoutePage() {
         setLoading(false);
       }
     };
-
     fetchPage();
   }, [page]);
 
@@ -90,6 +117,11 @@ export default function RoutePage() {
                         Bạn đang tìm kiếm một chuyến xe chất lượng cao từ
                         {r.departure} đến {r.arrival}...
                       </p>
+                      {r.estimatedTime && (
+                        <p className="card-text">
+                          <small>Thời gian ước tính: {r.estimatedTime}</small>
+                        </p>
+                      )}
                     </div>
                   </div>
                 </div>

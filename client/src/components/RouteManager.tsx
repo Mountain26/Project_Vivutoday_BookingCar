@@ -15,6 +15,7 @@ interface RouteItem {
   estimatedTime: string;
   price: number;
   status: "active" | "inactive";
+  image?: string;
 }
 
 export function RouteManager() {
@@ -36,6 +37,7 @@ export function RouteManager() {
     estimatedTime: "",
     price: 0,
     status: "active" as "active" | "inactive",
+    image: "",
   });
 
   // sample distance matrix (km) keyed by `${fromId}-${toId}`
@@ -83,6 +85,7 @@ export function RouteManager() {
           estimatedTime: r.estimatedTime || "",
           price: Number(r.price ?? 0),
           status: (r.status as any) || "active",
+          image: r.image || "",
         }));
         setRoutes(data);
       })
@@ -197,6 +200,7 @@ export function RouteManager() {
           estimatedTime,
           price: formData.price,
           status: formData.status as any,
+          image: formData.image,
         };
         setRoutes((prev) => [created, ...prev]);
       }
@@ -461,6 +465,18 @@ export function RouteManager() {
                     className="input"
                     min="0"
                     required
+                  />
+                </div>
+                <div>
+                  <label className="form-label">Link ảnh (tùy chọn)</label>
+                  <input
+                    type="url"
+                    value={formData.image}
+                    onChange={(e) =>
+                      setFormData({ ...formData, image: e.target.value })
+                    }
+                    className="input"
+                    placeholder="https://..."
                   />
                 </div>
               </div>

@@ -2702,6 +2702,17 @@
       "providerResult": null,
       "createdAt": "2025-12-16T18:03:41.187Z",
       "updatedAt": "2025-12-16T18:03:47.135Z"
+    },
+    {
+      "id": "f54bf3f2-c68a-497f-9cf4-9004d4898d9d",
+      "ticketId": "387bdba2-faa7-4128-877c-4dc29432cd0b",
+      "paymentMethodId": "momo",
+      "status": "failed",
+      "amount": 150000,
+      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanMoMo",
+      "providerResult": null,
+      "createdAt": "2025-12-16T18:25:59.446Z",
+      "updatedAt": "2025-12-16T18:26:03.446Z"
     }
   ],
   "tickets": [
@@ -3482,6 +3493,33 @@
       "createdAt": "2025-12-16T18:03:41.187Z",
       "updatedAt": "2025-12-16T18:03:47.135Z",
       "paymentId": "8ed76578-1a62-4d33-b04a-2b9512b9e036"
+    },
+    {
+      "id": "387bdba2-faa7-4128-877c-4dc29432cd0b",
+      "ticketCode": "VVT-1765909559446",
+      "scheduleId": "6",
+      "seats": [
+        {
+          "id": "B2",
+          "label": "B2",
+          "type": "normal"
+        }
+      ],
+      "totalAmount": 150000,
+      "passengerInfo": {
+        "phone": "0812013822",
+        "fullName": "Son Nguyen",
+        "email": "sonseo15072006@gmail.com",
+        "pickUpStation": "Bến xe Gia Lâm",
+        "dropOffStation": "Bến xe Nước Ngầm",
+        "pickUpStationId": "1",
+        "dropOffStationId": "9"
+      },
+      "status": "cancelled",
+      "holdExpiresAt": null,
+      "createdAt": "2025-12-16T18:25:59.446Z",
+      "updatedAt": "2025-12-16T18:26:03.446Z",
+      "paymentId": "f54bf3f2-c68a-497f-9cf4-9004d4898d9d"
     }
   ],
   "routes": [
