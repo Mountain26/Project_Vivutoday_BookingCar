@@ -50,11 +50,11 @@ function Header() {
                 style={{ color: "#FFA901" }}
               ></i>
             </div>
-            <ul>
+            <ul className={styles.UlHeader}>
               <li
-                className={location.pathname === "/" ? styles["this-page"] : ""}
+                className={location.pathname === "/homepage" || "/ticket" ? styles["this-page"] : ""}
               >
-                <Link to="/">
+                <Link to="/homepage">
                   <label htmlFor="menu-toggle">TRANG CHỦ</label>
                 </Link>
               </li>
@@ -78,27 +78,21 @@ function Header() {
                   <label htmlFor="menu-toggle">THÔNG TIN NHÀ XE</label>
                 </Link>
               </li>
-              <li>
-                <Link
-                  className={
-                    location.pathname === "/station"
-                      ? styles["this-page"]
-                      : ""
-                  }
-                  to="/station"
-                >
+              <li
+                className={
+                  location.pathname === "/station" ? styles["this-page"] : ""
+                }
+              >
+                <Link to="/station">
                   <label htmlFor="menu-toggle">BẾN XE</label>
                 </Link>
               </li>
-              <li>
-                <Link
-                  className={
-                    location.pathname === "/routes"
-                      ? styles["this-page"]
-                      : ""
-                  }
-                  to="/routes"
-                >
+              <li
+                className={
+                  location.pathname === "/routes" ? styles["this-page"] : ""
+                }
+              >
+                <Link to="/routes">
                   <label htmlFor="menu-toggle">TUYẾN ĐƯỜNG</label>
                 </Link>
               </li>
