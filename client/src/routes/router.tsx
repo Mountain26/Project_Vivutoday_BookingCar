@@ -17,6 +17,10 @@ import Homepage from "../pages/Homepage.tsx";
 
 const router = createBrowserRouter([
   {
+    path: "/",
+    element: <Auth />,
+  },
+  {
     path: "homepage",
     element: <Homepage />,
   },

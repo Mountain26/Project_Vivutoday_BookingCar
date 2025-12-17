@@ -522,6 +522,7 @@ function Profile() {
 
               <div className="avatar-controls">
                 <input
+                  //@ts-ignore
                   ref={(el) => (fileInputRef.current = el)}
                   type="file"
                   accept="image/*"

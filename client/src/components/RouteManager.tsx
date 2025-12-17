@@ -111,6 +111,7 @@ export function RouteManager() {
       estimatedTime: "",
       price: 0,
       status: "active",
+      image: "",
     });
     setIsModalOpen(true);
   };
@@ -125,6 +126,7 @@ export function RouteManager() {
       estimatedTime: route.estimatedTime,
       price: route.price,
       status: route.status,
+      image: route.image || "",
     });
     setIsModalOpen(true);
   };
@@ -149,7 +151,6 @@ export function RouteManager() {
       setError("Bến đi và bến đến không được trùng nhau");
       return;
     }
-    // auto-calc estimated time: assume avg speed 60 km/h
     const hours =
       formData.distance > 0 ? Math.round(formData.distance / 60) : 0;
     const estimatedTime = hours > 0 ? `${hours} giờ` : "";
