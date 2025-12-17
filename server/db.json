@@ -1487,6 +1487,16 @@
       "distance": 310,
       "estimated_time": 6,
       "image": "https://vivutoday.com/wp-content/uploads/2021/12/CAC-BX-HA-NOI-2-3.jpg"
+    },
+    {
+      "name": "Bến xe Gia Lâm - Bến xe Hải Phòng",
+      "fromStationId": "1",
+      "toStationId": "15",
+      "distance": 120,
+      "estimatedTime": "2 giờ",
+      "price": 100000,
+      "status": "active",
+      "id": 2
     }
   ]
 }
