@@ -19,17 +19,17 @@ const router = createBrowserRouter([
     element: <Auth />,
   },
   {
-        path: "seat-selection",
-        element: <SeatSelection />,
-      },
-      {
-        path: "payment",
-        element: <Payment />,
-      },
-      {
-        path: "booking-success",
-        element: <BookingSuccess />,
-      },
+    path: "seat-selection",
+    element: <SeatSelection />,
+  },
+  {
+    path: "payment",
+    element: <Payment />,
+  },
+  {
+    path: "booking-success",
+    element: <BookingSuccess />,
+  },
   {
     path: "/ticket",
     element: <Ticket />,
