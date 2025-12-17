@@ -52,9 +52,9 @@ function Header() {
             </div>
             <ul className={styles.UlHeader}>
               <li
-                className={location.pathname === "/" ? styles["this-page"] : ""}
+                className={location.pathname === "/homepage" || "/ticket" ? styles["this-page"] : ""}
               >
-                <Link to="/">
+                <Link to="/homepage">
                   <label htmlFor="menu-toggle">TRANG CHỦ</label>
                 </Link>
               </li>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import "../styles/RatingManager.css";
 import {
   Search,
@@ -22,65 +22,56 @@ interface Rating {
   sentiment: "positive" | "negative" | "neutral";
 }
 
+type ApiReview = {
+  id: number | string;
+  name: string;
+  rating: number;
+  comment: string;
+  approved?: boolean;
+  country?: string;
+  createdAt?: string;
+};
+
 export function RatingManager() {
-  const [ratings, setRatings] = useState<Rating[]>([
-    {
-      id: "1",
-      customerName: "Nguyễn Văn A",
-      companyName: "Phương Trang",
-      routeName: "TP.HCM - Đà Lạt",
-      rating: 5,
-      comment:
-        "Xe chạy đúng giờ, tài xế lái xe an toàn, phục vụ tốt. Rất hài lòng!",
-      date: "2025-12-10",
-      isVisible: true,
-      sentiment: "positive",
-    },
-    {
-      id: "2",
-      customerName: "Trần Thị B",
-      companyName: "Mai Linh",
-      routeName: "TP.HCM - Vũng Tàu",
-      rating: 4,
-      comment: "Xe sạch sẽ, điều hòa mát. Tuy nhiên lái xe hơi nhanh một chút.",
-      date: "2025-12-09",
-      isVisible: true,
-      sentiment: "positive",
-    },
-    {
-      id: "3",
-      customerName: "Lê Văn C",
-      companyName: "Thành Bưởi",
-      routeName: "TP.HCM - Nha Trang",
-      rating: 2,
-      comment: "Xe khởi hành trễ 30 phút, ghế ngồi không thoải mái. Thất vọng!",
-      date: "2025-12-08",
-      isVisible: true,
-      sentiment: "negative",
-    },
-    {
-      id: "4",
-      customerName: "Phạm Thị D",
-      companyName: "Phương Trang",
-      routeName: "TP.HCM - Đà Lạt",
-      rating: 1,
-      comment: "Nội dung vi phạm, ngôn từ không phù hợp",
-      date: "2025-12-07",
-      isVisible: false,
-      sentiment: "negative",
-    },
-    {
-      id: "5",
-      customerName: "Hoàng Văn E",
-      companyName: "Mai Linh",
-      routeName: "TP.HCM - Vũng Tàu",
-      rating: 5,
-      comment: "Dịch vụ tuyệt vời, nhân viên nhiệt tình. Sẽ sử dụng lại!",
-      date: "2025-12-06",
-      isVisible: true,
-      sentiment: "positive",
-    },
-  ]);
+  const apiBase = (import.meta as unknown as { env: { VITE_API_URL?: string } }).env?.VITE_API_URL || "http://localhost:8080";
+  const [ratings, setRatings] = useState<Rating[]>([]);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const mapApiToUi = (item: ApiReview): Rating => {
+    const score = Math.max(1, Math.min(5, Number(item.rating) || 5));
+    const sentiment: Rating["sentiment"] = score >= 4 ? "positive" : score <= 2 ? "negative" : "neutral";
+    return {
+      id: String(item.id),
+      customerName: item.name || "Khách hàng",
+      companyName: item.country || "",
+      routeName: "",
+      rating: score,
+      comment: item.comment || "",
+      date: item.createdAt || new Date().toISOString(),
+      isVisible: item.approved === true,
+      sentiment,
+    };
+  };
+
+  useEffect(() => {
+    const load = async () => {
+      try {
+        setLoading(true);
+        const res = await fetch(`${apiBase}/customerReviews`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data: ApiReview[] = await res.json();
+        setRatings(data.map(mapApiToUi));
+        setError(null);
+      } catch (e: unknown) {
+        const msg = e instanceof Error ? e.message : String(e);
+        setError(msg || "Không tải được danh sách đánh giá");
+      } finally {
+        setLoading(false);
+      }
+    };
+    load();
+  }, [apiBase]);
 
   const [searchTerm, setSearchTerm] = useState("");
   const [filterSentiment, setFilterSentiment] = useState<string>("all");
@@ -103,27 +94,53 @@ export function RatingManager() {
     return matchesSearch && matchesSentiment && matchesVisibility;
   });
 
-  const toggleVisibility = (id: string) => {
-    setRatings(
-      ratings.map((r) => (r.id === id ? { ...r, isVisible: !r.isVisible } : r))
-    );
-  };
-
-  const handleDelete = (id: string) => {
-    if (confirm("Bạn có chắc chắn muốn xóa đánh giá này?")) {
-      setRatings(ratings.filter((r) => r.id !== id));
+  const toggleVisibility = async (id: string) => {
+    const target = ratings.find((r) => r.id === id);
+    if (!target) return;
+    const nextVisible = !target.isVisible;
+    // Optimistic update
+    setRatings(ratings.map((r) => (r.id === id ? { ...r, isVisible: nextVisible } : r)));
+    try {
+      await fetch(`${apiBase}/customerReviews/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ approved: nextVisible }),
+      });
+      // Notify other views (Introduce) to refresh
+      window.dispatchEvent(new Event("reviews-updated"));
+      localStorage.setItem("reviews-updated", String(Date.now()));
+    } catch {
+      // rollback on error
+      setRatings(ratings.map((r) => (r.id === id ? { ...r, isVisible: !nextVisible } : r)));
+      alert("Không thể cập nhật trạng thái hiển thị");
     }
   };
 
-  const stats = {
+  const handleDelete = async (id: string) => {
+    if (!confirm("Bạn có chắc chắn muốn xóa đánh giá này?")) return;
+    const prev = ratings;
+    setRatings(ratings.filter((r) => r.id !== id));
+    try {
+      const res = await fetch(`${apiBase}/customerReviews/${id}`, { method: "DELETE" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      // Notify other views (Introduce) to refresh
+      window.dispatchEvent(new Event("reviews-updated"));
+      localStorage.setItem("reviews-updated", String(Date.now()));
+    } catch {
+      alert("Xóa không thành công");
+      setRatings(prev);
+    }
+  };
+
+  const stats = useMemo(() => ({
     total: ratings.length,
     positive: ratings.filter((r) => r.sentiment === "positive").length,
     negative: ratings.filter((r) => r.sentiment === "negative").length,
     hidden: ratings.filter((r) => !r.isVisible).length,
-    averageRating: (
-      ratings.reduce((sum, r) => sum + r.rating, 0) / ratings.length
-    ).toFixed(1),
-  };
+    averageRating: ratings.length
+      ? (ratings.reduce((sum, r) => sum + r.rating, 0) / ratings.length).toFixed(1)
+      : "0.0",
+  }), [ratings]);
 
   return (
     <div className="rating-manager">
@@ -200,6 +217,12 @@ export function RatingManager() {
 
       {/* Ratings List */}
       <div className="rm-list">
+        {loading && (
+          <div className="rm-empty"><p className="muted">Đang tải đánh giá...</p></div>
+        )}
+        {error && !loading && (
+          <div className="rm-empty"><p className="muted">{error}</p></div>
+        )}
         {filteredRatings.map((rating) => (
           <div
             key={rating.id}
@@ -208,7 +231,29 @@ export function RatingManager() {
             <div className="rm-card__inner">
               <div className="rm-card__content">
                 <div className="rm-card__header">
-                  <div>
+                  <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                    <div
+                      aria-hidden="true"
+                      style={{
+                        width: 36,
+                        height: 36,
+                        borderRadius: "50%",
+                        background: "#E5E7EB",
+                        color: "#111827",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontWeight: 600,
+                      }}
+                    >
+                      {(() => {
+                        const name = (rating.customerName || "").trim();
+                        if (!name) return "?";
+                        const parts = name.split(/\s+/);
+                        const last = parts[parts.length - 1] || "";
+                        return (last.charAt(0) || "?").toUpperCase();
+                      })()}
+                    </div>
                     <div className="rm-card__title">
                       <h3 className="title">{rating.customerName}</h3>
                       {!rating.isVisible && (
@@ -232,20 +277,18 @@ export function RatingManager() {
                     {Array.from({ length: 5 }, (_, i) => (
                       <Star
                         key={i}
-                        className={`icon-star ${
-                          i < rating.rating ? "filled" : "dim"
-                        }`}
+                        className={`icon-star ${i < rating.rating ? "filled" : "dim"
+                          }`}
                       />
                     ))}
                   </div>
                   <span
-                    className={`chip ${
-                      rating.sentiment === "positive"
-                        ? "chip--success"
-                        : rating.sentiment === "negative"
+                    className={`chip ${rating.sentiment === "positive"
+                      ? "chip--success"
+                      : rating.sentiment === "negative"
                         ? "chip--danger"
                         : "chip--neutral"
-                    }`}
+                      }`}
                   >
                     {rating.sentiment === "positive" && "Tích cực"}
                     {rating.sentiment === "negative" && "Tiêu cực"}
@@ -259,11 +302,10 @@ export function RatingManager() {
               <div className="rm-card__actions">
                 <button
                   onClick={() => toggleVisibility(rating.id)}
-                  className={`rm-btn ${
-                    rating.isVisible
-                      ? "rm-btn-outline-warning"
-                      : "rm-btn-outline-success"
-                  }`}
+                  className={`rm-btn ${rating.isVisible
+                    ? "rm-btn-outline-warning"
+                    : "rm-btn-outline-success"
+                    }`}
                 >
                   {rating.isVisible ? (
                     <>

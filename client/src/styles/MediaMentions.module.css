@@ -1,0 +1,83 @@
+/* Kiểu dáng: Truyền thông nhắc đến */
+
+.section {
+  /* VI: Khối Media Mentions */
+  padding: 24px 0;
+  margin-bottom: 52px; /* cách footer ra một chút */
+}
+
+.sectionHead {
+  /* VI: Hàng tiêu đề */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.sectionTitleWrap {
+  /* VI: Khung tiêu đề */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 80%;
+  max-width: 1200px;
+  
+}
+
+.sectionAccent {
+  /* VI: Thanh nhấn */
+  width: 8px;
+  height: 24px;
+  border-radius: 4px;
+  background: #ffb300;
+}
+
+.sectionTitle {
+  /* VI: Tiêu đề */
+  font-size: 20px;
+  font-weight: 900;
+  color: #222;
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.grid {
+  /* VI: Lưới logo */
+  width: 80%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  touch-action: pan-x;
+  transition: opacity 320ms ease;
+}
+
+.fade {
+  /* VI: Trạng thái mờ khi chuyển */
+  opacity: 0;
+}
+
+.logoImg {
+  /* VI: Ảnh logo */
+  width: 160px; /* logo to hơn */
+  height: 54px;
+  object-fit: contain;
+  display: block;
+  justify-self: center;
+  user-select: none; /* tránh chọn khi kéo */
+}
+
+.logoText {
+  /* VI: Ẩn text dưới logo */
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .sectionTitleWrap { width: 90%; }
+  .grid { width: 90%; grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .sectionTitleWrap { width: 94%; }
+  .grid { width: 94%; grid-template-columns: repeat(3, 1fr); }
+}

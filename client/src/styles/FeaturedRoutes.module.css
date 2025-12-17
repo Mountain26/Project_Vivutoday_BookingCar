@@ -1,0 +1,233 @@
+/* Kiểu dáng: Tuyến đường phổ biến */
+.section {
+  /* VI: Khối section Tuyến Đường Phổ Biến */
+  padding: 32px 0;
+  font-family: Arial, Helvetica, sans-serif;
+  margin-bottom: 32px;
+}
+
+.sectionHead {
+  /* VI: Hàng tiêu đề */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.sectionTitleWrap {
+  /* VI: Khung tiêu đề */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 80%;
+  max-width: 1200px;
+}
+
+.sectionAccent {
+  /* VI: Thanh nhấn màu vàng */
+  width: 8px;
+  height: 24px;
+  border-radius: 4px;
+  background: #ffb300;
+}
+
+.sectionTitle {
+  /* VI: Tiêu đề section */
+  font-size: 22px;
+  font-weight: 900;
+  color: #222;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.carouselWrap {
+  /* VI: Khung carousel */
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 83%;
+  max-width: 1245px;
+  margin: 0 auto;
+}
+
+.card-subscription {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navBtn {
+  /* VI: Nút điều hướng */
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #ffb300;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(255, 179, 0, 0.45);
+  cursor: pointer;
+}
+
+.navBtn:hover {
+  /* VI: Trạng thái hover của nút điều hướng */
+  background: #ffca3a;
+}
+
+.left {
+  /* VI: Vị trí nút trái */
+  order: 0;
+  margin-left: -33px;
+}
+
+.right {
+  /* VI: Vị trí nút phải */
+  order: 2;
+  margin-right: -33px;
+}
+
+.cards {
+  /* VI: Lưới thẻ tuyến đường */
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  order: 1;
+  flex: 1;
+}
+
+.slideLeft {
+  /* VI: Hiệu ứng trượt trái */
+  animation: slideLeftAnim 300ms ease-out;
+}
+
+.slideRight {
+  /* VI: Hiệu ứng trượt phải */
+  animation: slideRightAnim 300ms ease-out;
+}
+
+@keyframes slideLeftAnim {
+  0% {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideRightAnim {
+  0% {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.card {
+  /* VI: Thẻ tuyến đường */
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.cardImage {
+  /* VI: Khung ảnh của thẻ */
+  position: relative;
+  height: 160px;
+  background: #f3f6fa;
+}
+
+.imageStub {
+  /* VI: Placeholder ảnh */
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #eaf3ff, #f7fbff);
+}
+
+.ribbon {
+  /* VI: Dải nhãn trên ảnh */
+  position: absolute;
+  left: 12px;
+  bottom: 8px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.ribbon img {
+  /* VI: Kích thước logo trong dải */
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.ribbon span {
+  /* VI: Chữ trong dải nhãn */
+  font-size: 12px;
+  font-weight: 800;
+  color: #ff7a00;
+}
+
+.cardBody {
+  /* VI: Nội dung thẻ */
+  padding: 12px;
+}
+
+.route {
+  /* VI: Tên tuyến */
+  font-weight: 600;
+  color: #3c6131;
+  margin-bottom: 6px;
+}
+
+.price {
+  /* VI: Giá vé */
+  color: #4842a9;
+  font-size: 14px;
+}
+
+@media (max-width: 1100px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .carouselWrap {
+    width: 90%;
+  }
+  .sectionTitleWrap {
+    width: 90%;
+  }
+}
+
+@media (max-width: 560px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .navBtn {
+    display: none;
+  }
+  .carouselWrap {
+    width: 94%;
+  }
+  .sectionTitleWrap {
+    width: 94%;
+  }
+}
