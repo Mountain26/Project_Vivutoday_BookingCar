@@ -2293,5 +2293,18 @@
       "approved": true
     }
   ],
-  "contacts": []
+  "contacts": [],
+  "banners": [
+    {
+      "title": "d",
+      "subtitle": "d",
+      "imageUrl": "https://vivutoday.com/wp-content/uploads/2024/12/banner-2.png",
+      "link": "",
+      "position": 3,
+      "isActive": true,
+      "startDate": "2025-12-18",
+      "endDate": "2029-03-01",
+      "id": "03781f72-0035-4876-bc23-a91074480108"
+    }
+  ]
 }
