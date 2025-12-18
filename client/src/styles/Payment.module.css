@@ -1,3 +1,24 @@
+/* Tick icon and message center styling */
+.tickContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 32px 0 24px 0;
+}
+
+.tickContainer svg {
+  display: block;
+  margin: 0 auto;
+}
+
+.tickMessage {
+  margin-top: 18px;
+  font-size: 16px;
+  color: #166534;
+  text-align: center;
+  font-weight: 600;
+}
 .wrapper {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(320px, 2fr);
