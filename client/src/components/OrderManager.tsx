@@ -1,104 +1,62 @@
-import { useState } from "react";
+
+import { useState, useEffect } from "react";
 import "../styles/OrderManager.css";
 import { Search, Download, Eye } from "lucide-react";
 
-interface Order {
-  id: string;
-  orderCode: string;
-  customerName: string;
-  customerPhone: string;
-  routeName: string;
-  companyName: string;
-  departureDate: string;
-  departureTime: string;
-  seatNumbers: string[];
-  totalPrice: number;
-  paymentMethod: string;
-  status: "pending" | "confirmed" | "cancelled" | "completed";
-  bookingDate: string;
-}
+import { fetchOrders, confirmOrder, cancelOrder } from "../api/orderApi";
+import type { Order } from "../api/orderApi";
+
+// ...existing code...
 
 export function OrderManager() {
-  const [orders] = useState<Order[]>([
-    {
-      id: "1",
-      orderCode: "ORD-20251210-001",
-      customerName: "Nguyễn Văn A",
-      customerPhone: "0901234567",
-      routeName: "TP.HCM - Đà Lạt",
-      companyName: "Phương Trang",
-      departureDate: "2025-12-15",
-      departureTime: "08:00",
-      seatNumbers: ["A1", "A2"],
-      totalPrice: 500000,
-      paymentMethod: "MoMo",
-      status: "confirmed",
-      bookingDate: "2025-12-10 14:30",
-    },
-    {
-      id: "2",
-      orderCode: "ORD-20251210-002",
-      customerName: "Trần Thị B",
-      customerPhone: "0912345678",
-      routeName: "TP.HCM - Vũng Tàu",
-      companyName: "Mai Linh",
-      departureDate: "2025-12-16",
-      departureTime: "09:00",
-      seatNumbers: ["B3"],
-      totalPrice: 120000,
-      paymentMethod: "ZaloPay",
-      status: "pending",
-      bookingDate: "2025-12-10 15:20",
-    },
-    {
-      id: "3",
-      orderCode: "ORD-20251209-003",
-      customerName: "Lê Văn C",
-      customerPhone: "0923456789",
-      routeName: "TP.HCM - Nha Trang",
-      companyName: "Thành Bưởi",
-      departureDate: "2025-12-14",
-      departureTime: "22:00",
-      seatNumbers: ["C5", "C6", "C7"],
-      totalPrice: 1050000,
-      paymentMethod: "VNPay",
-      status: "confirmed",
-      bookingDate: "2025-12-09 10:15",
-    },
-    {
-      id: "4",
-      orderCode: "ORD-20251208-004",
-      customerName: "Phạm Thị D",
-      customerPhone: "0934567890",
-      routeName: "TP.HCM - Đà Lạt",
-      companyName: "Phương Trang",
-      departureDate: "2025-12-13",
-      departureTime: "08:00",
-      seatNumbers: ["D8"],
-      totalPrice: 250000,
-      paymentMethod: "Thẻ/ATM",
-      status: "cancelled",
-      bookingDate: "2025-12-08 16:45",
-    },
-  ]);
+  const [orders, setOrders] = useState<Order[]>([]);
+  useEffect(() => {
+    let cancelled = false;
+    fetchOrders()
+      .then((data) => {
+        if (!cancelled) {
+          setOrders(data);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const [searchTerm, setSearchTerm] = useState("");
-  const [filterStatus, setFilterStatus] = useState<string>("all");
+  const [filterStatus, setFilterStatus] = useState<string>("all"); // "all" | OrderStatus
   const [filterCompany, setFilterCompany] = useState<string>("all");
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
 
-  const filteredOrders = orders.filter((order) => {
-    const matchesSearch =
-      order.orderCode.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      order.customerName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      order.customerPhone.includes(searchTerm) ||
-      order.routeName.toLowerCase().includes(searchTerm.toLowerCase());
+  // Xác nhận đơn
+  const handleConfirmOrder = async (orderId: string) => {
+    await confirmOrder(orderId);
+    // Refetch lại danh sách đơn sau khi xác nhận
+    const data = await fetchOrders();
+    setOrders(data);
+  };
 
-    const matchesStatus =
-      filterStatus === "all" || order.status === filterStatus;
+  // Từ chối đơn
+  const handleCancelOrder = async (orderId: string) => {
+    await cancelOrder(orderId);
+    // Refetch lại danh sách đơn sau khi từ chối
+    const data = await fetchOrders();
+    setOrders(data);
+  };
+
+  // Hàm chuẩn hóa tránh lỗi undefined/null
+  const normalized = (v: unknown) => String(v ?? "").trim().toLowerCase();
+
+  const filteredOrders = orders.filter((order) => {
+    const s = normalized(order.status);
+    const matchesStatus = filterStatus === "all" ? true : s === filterStatus;
+    const matchesSearch =
+      normalized(order.orderCode).includes(normalized(searchTerm)) ||
+      normalized(order.customerName).includes(normalized(searchTerm)) ||
+      normalized(order.customerPhone).includes(normalized(searchTerm)) ||
+      normalized(order.routeName).includes(normalized(searchTerm));
     const matchesCompany =
       filterCompany === "all" || order.companyName === filterCompany;
-
     return matchesSearch && matchesStatus && matchesCompany;
   });
 
@@ -287,12 +245,32 @@ export function OrderManager() {
                     </span>
                   </td>
                   <td className="om-td">
-                    <button
-                      onClick={() => setSelectedOrder(order)}
-                      className="btn btn-outline-primary"
-                    >
-                      <Eye className="w-4 h-4" />
-                    </button>
+                    <div style={{ display: "flex", gap: 8 }}>
+                      <button
+                        onClick={() => setSelectedOrder(order)}
+                        className="btn btn-outline-primary"
+                      >
+                        <Eye className="w-4 h-4" />
+                      </button>
+                      {order.status === "pending" && (
+                        <>
+                          <button
+                            onClick={() => handleConfirmOrder(order.id)}
+                            className="btn btn-success"
+                            style={{ marginLeft: 4 }}
+                          >
+                            Xác nhận
+                          </button>
+                          <button
+                            onClick={() => handleCancelOrder(order.id)}
+                            className="btn btn-danger"
+                            style={{ marginLeft: 4 }}
+                          >
+                            Từ chối
+                          </button>
+                        </>
+                      )}
+                    </div>
                   </td>
                 </tr>
               ))}

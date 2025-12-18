@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Armchair, Save } from "lucide-react";
+import axios from "axios";
 import "../styles/SeatManager.css";
 
 type SeatType = "normal" | "vip" | "empty";
@@ -95,11 +96,8 @@ export function SeatManager() {
       try {
         setLoadingOptions(true);
         setErrorMessage("");
-        const response = await fetch(`${API_BASE_URL}/schedules`);
-        if (!response.ok) {
-          throw new Error(`Failed to load schedules (${response.status})`);
-        }
-        const data = (await response.json()) as SchedulePayload[];
+        const response = await axios.get(`${API_BASE_URL}/schedules`);
+        const data = response.data as SchedulePayload[];
         const options = data.map((schedule) => {
           const id = String(schedule.id);
           const labelParts = [schedule.vehiclePlate, schedule.routeName, schedule.departureTime].filter(
@@ -142,20 +140,20 @@ export function SeatManager() {
         let seatMap: SeatMapPayload | null = null;
 
         if (scheduleOption?.seatMapId) {
-          const response = await fetch(`${API_BASE_URL}/seatMaps/${scheduleOption.seatMapId}`);
-          if (response.ok) {
-            seatMap = (await response.json()) as SeatMapPayload;
-          }
+          try {
+            const response = await axios.get(`${API_BASE_URL}/seatMaps/${scheduleOption.seatMapId}`);
+            seatMap = response.data as SeatMapPayload;
+          } catch { /* ignore */ }
         }
 
         if (!seatMap) {
-          const response = await fetch(
-            `${API_BASE_URL}/seatMaps?scheduleId=${encodeURIComponent(selectedScheduleId)}`
-          );
-          if (response.ok) {
-            const results = (await response.json()) as SeatMapPayload[];
+          try {
+            const response = await axios.get(
+              `${API_BASE_URL}/seatMaps?scheduleId=${encodeURIComponent(selectedScheduleId)}`
+            );
+            const results = response.data as SeatMapPayload[];
             seatMap = results[0] ?? null;
-          }
+          } catch { /* ignore */ }
         }
 
         if (!seatMap) {
@@ -377,25 +375,13 @@ export function SeatManager() {
       const endpoint = seatMapId
         ? `${API_BASE_URL}/seatMaps/${payload.id}`
         : `${API_BASE_URL}/seatMaps`;
-
-      const method = seatMapId ? "PUT" : "POST";
-      const response = await fetch(endpoint, {
-        method,
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(payload),
+      const method = seatMapId ? "put" : "post";
+      const response = await axios[method](endpoint, payload, {
+        headers: { "Content-Type": "application/json" },
       });
-
-      if (!response.ok) {
-        throw new Error(`Failed to save seat map (${response.status})`);
+      if (!seatMapId && response.data?.id) {
+        setSeatMapId(response.data.id);
       }
-
-      if (!seatMapId) {
-        const saved = (await response.json()) as SeatMapPayload;
-        setSeatMapId(saved.id);
-      }
-
       setSuccessMessage("Sơ đồ ghế đã được lưu thành công!");
     } catch (error) {
       console.error("SeatManager save", error);
@@ -405,17 +391,27 @@ export function SeatManager() {
     }
   };
 
-  const getSeatColor = (type: SeatType) => {
-    switch (type) {
-      case "normal":
-        return "bg-blue-500 hover:bg-blue-600";
-      case "vip":
-        return "bg-purple-500 hover:bg-purple-600";
-      case "empty":
-        return "bg-gray-100 cursor-not-allowed";
-      default:
-        return "bg-gray-300";
-    }
+  const getSeatColor = (type: SeatType, status?: SeatStatus) => {
+    if (type === "empty") return "bg-gray-100 cursor-not-allowed";
+    if (status === "booked") return "bg-red-400 hover:bg-red-500";
+    if (type === "vip") return "bg-purple-500 hover:bg-purple-600";
+    if (type === "normal") return "bg-blue-500 hover:bg-blue-600";
+    return "bg-gray-300";
+  };
+
+  // Toggle seat status (booked <-> available)
+  const toggleSeatStatus = (key: string) => {
+    setSeats((prevSeats) =>
+      prevSeats.map((seat) => {
+        if (seat.key !== key || seat.type === "empty") {
+          return seat;
+        }
+        return {
+          ...seat,
+          status: seat.status === "booked" ? "available" : "booked",
+        };
+      })
+    );
   };
 
   const scheduleDisabled = loadingOptions || loadingSeatMap || saving;
@@ -561,11 +557,95 @@ export function SeatManager() {
           </div>
         </div>
 
-        <div className="sm-tip">
-          <p className="muted-xs text-primary">
-            💡 Mẹo: Nhấp để chuyển giữa Ghế thường → Ghế VIP → Lối đi → Ghế thường
-          </p>
-        </div>
+        {/* Removed tip line as requested */}
+            {/* Seat status management table for admin */}
+            <div className="sm-seat-status-table" style={{ marginTop: 32 }}>
+              <h3 className="sm-title mb-2">Quản lý trạng thái ghế</h3>
+              <table className="table seat-status-table-custom">
+                <thead>
+                  <tr>
+                    <th>STT</th>
+                    <th>Mã ghế</th>
+                    <th>Loại ghế</th>
+                    <th>Trạng thái</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {seats.filter(seat => seat.type !== 'empty').map((seat, idx) => (
+                    <tr key={seat.key}>
+                      <td>{idx + 1}</td>
+                      <td>{seat.label}</td>
+                      <td>{seat.type === 'vip' ? 'VIP' : 'Thường'}</td>
+                      <td>
+                        <span
+                          className={`seat-status-badge ${seat.status === 'booked' ? 'badge-booked' : 'badge-available'}`}
+                          style={{
+                            display: 'inline-block',
+                            minWidth: 70,
+                            padding: '6px 14px',
+                            borderRadius: 16,
+                            cursor: loadingSeatMap || saving ? 'not-allowed' : 'pointer',
+                            background: seat.status === 'booked' ? '#ffeaea' : '#eaffea',
+                            color: seat.status === 'booked' ? '#d32f2f' : '#388e3c',
+                            fontWeight: 600,
+                            textAlign: 'center',
+                            border: seat.status === 'booked' ? '1px solid #d32f2f' : '1px solid #388e3c',
+                            transition: 'background 0.2s, color 0.2s',
+                          }}
+                          onClick={() => !(loadingSeatMap || saving) && toggleSeatStatus(seat.key)}
+                        >
+                          {seat.status === 'booked' ? 'Đã đặt' : 'Trống'}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <style>{`
+                .seat-status-table-custom {
+                  width: 100%;
+                  border-collapse: separate;
+                  border-spacing: 0;
+                  background: #fff;
+                  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+                  border-radius: 6px;
+                  overflow: hidden;
+                }
+                .seat-status-table-custom th, .seat-status-table-custom td {
+                  padding: 12px 16px;
+                  border-bottom: 1px solid #f0f0f0;
+                  text-align: center;
+                }
+                .seat-status-table-custom th {
+                  background: #f7f7f7;
+                  font-weight: 700;
+                  color: #333;
+                  font-size: 15px;
+                }
+                .seat-status-table-custom tr:last-child td {
+                  border-bottom: none;
+                }
+                .seat-status-badge {
+                  user-select: none;
+                  min-width: 90px;
+                  max-width: 90px;
+                  width: 90px;
+                  display: inline-block;
+                  text-align: center;
+                  transition: background 0.2s, color 0.2s;
+                  box-sizing: border-box;
+                  border-radius: 5px;
+                }
+                .seat-status-badge.badge-booked:hover {
+                  background: #ffd6d6;
+                  color: #b71c1c;
+                }
+                .seat-status-badge.badge-available:hover {
+                  background: #d6ffd6;
+                  color: #1b5e20;
+                }
+              `}</style>
+            </div>
       </div>
 
       <div className="sm-list">
