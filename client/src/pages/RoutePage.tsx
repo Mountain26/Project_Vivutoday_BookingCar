@@ -1,5 +1,5 @@
 import "../styles/RoutePage.css";
-import /* useNavigate */ "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { useEffect, useState } from "react";
@@ -15,6 +15,7 @@ type RouteItem = {
 };
 
 export default function RoutePage() {
+  const navigate = useNavigate();
   const [routes, setRoutes] = useState<RouteItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
@@ -85,11 +86,11 @@ export default function RoutePage() {
   return (
     <div>
       <Header />
-      <div className="container py-5">
+      <div className="container">
         <div className="d-flex justify-content-center my-4">
           <div className="title-with-line d-flex align-items-center">
             <div className="yellow-line-vertical"></div>
-            <h1 className="fw-bold m-0 ms-3 title-text">TUYẾN ĐƯỜNG</h1>
+            <h3 className="fw-bold m-0 ms-3 title-text">TUYẾN ĐƯỜNG</h3>
           </div>
         </div>
 
@@ -100,7 +101,22 @@ export default function RoutePage() {
             <div className="row g-4">
               {routes.map((r) => (
                 <div key={r.id} className="col-12 col-sm-6 col-md-4 col-lg-3">
-                  <div className="card h-100 shadow-sm station-card">
+                  <div
+                    className="card h-100 shadow-sm station-card"
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Xem chi tiết tuyến ${r.departure} đến ${r.arrival}`}
+                    onClick={() => navigate(`/post-route/${r.id}`)}
+                    onKeyDown={(e) => {
+                      if (
+                        e.key === "Enter" ||
+                        e.key === " " ||
+                        e.key === "Spacebar"
+                      ) {
+                        navigate(`/post-route/${r.id}`);
+                      }
+                    }}
+                  >
                     <img
                       src={r.image || defaultImage}
                       alt={`${r.departure} - ${r.arrival}`}
@@ -159,7 +175,10 @@ export default function RoutePage() {
           </>
         )}
 
-        <p className=" text-muted mt-4 mx-auto" style={{ maxWidth: "700px" }}>
+        <p
+          className=" text-muted mt-4 mx-auto"
+          style={{ maxWidth: "700px", textAlign: "center" }}
+        >
           Danh sách các tuyến đường mẫu. Ảnh hiển thị mặc định nếu không có dữ
           liệu ảnh.
         </p>
