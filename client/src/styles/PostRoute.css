@@ -1,0 +1,129 @@
+.content-wrapper {
+  max-width: 820px;
+  padding-top: 24px;
+  padding-bottom: 40px;
+  margin: 0 auto;
+  /* shift content slightly to the right for visual balance on desktop */
+  transform: translateX(250px);
+  /* promote to its own layer for smoother transform */
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0) translateX(250px);
+  display: block;
+}
+
+.main-title {
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.4;
+  margin-bottom: 25px;
+}
+
+.img-box {
+  width: 100%;
+  margin: 24px 0;
+  display: flex;
+  justify-content: flex-start; /* align image left within content block */
+  align-items: center;
+}
+
+.img-placeholder {
+  width: 100%;
+  max-width: 760px; /* match paragraph width so images align with text */
+  aspect-ratio: 7 / 4; /* ~700x400 proportion */
+  height: auto;
+  background: #e6e6e6;
+  border-radius: 0; /* remove rounded corners */
+  object-fit: cover;
+  display: block;
+  border: none; /* remove frame around image */
+  margin: 0; /* align left within content block */
+}
+
+/* Headings centered within content */
+.content-wrapper .section-title,
+.content-wrapper .sub-title,
+.content-wrapper .item-title {
+  text-align: center;
+}
+
+/* Ensure headings occupy same max-width as paragraphs and align their text to the left
+   so bold lines start at the same horizontal position as paragraph text and images. */
+.content-wrapper .section-title,
+.content-wrapper .sub-title,
+.content-wrapper .item-title,
+.content-wrapper h3,
+.content-wrapper h4,
+.content-wrapper h5 {
+  max-width: 760px;
+  margin: 0 0 12px 0;
+  text-align: left; /* keep bold headings left-aligned inside centered content block */
+}
+
+/* Paragraphs remain readable but centered block-wise */
+.content-wrapper p {
+  max-width: 760px;
+  margin: 0 0 12px 0;
+  text-align: left; /* left-align paragraphs so text edges match image edges */
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .img-placeholder {
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+  .hero {
+    height: 220px;
+  }
+  .hero-title {
+    font-size: 20px;
+  }
+  /* remove shift on small screens to avoid horizontal overflow */
+  .content-wrapper {
+    transform: none;
+  }
+}
+
+/* HERO STYLES */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  overflow: hidden;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-title {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+  padding: 0 16px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+.section-title {
+  margin-top: 35px;
+  font-weight: 700;
+}
+
+.sub-title {
+  margin-top: 25px;
+  font-weight: 600;
+}
+
+.item-title {
+  font-weight: 600;
+  margin-top: 15px;
+}

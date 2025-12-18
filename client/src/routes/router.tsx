@@ -10,6 +10,7 @@ import Information from "../pages/Information.tsx";
 import CompanyDetail from "../pages/CompanyDetail.tsx";
 import CheckTicket from "../pages/CheckTicket.tsx";
 import RoutePage from "../pages/RoutePage.tsx";
+import PostRoute from "../pages/PostRoute.tsx";
 import Auth from "../pages/Auth.tsx";
 import Profile from "../pages/Profile.tsx";
 import AdminPage from "../pages/AdminPage.tsx";
@@ -67,6 +68,10 @@ const router = createBrowserRouter([
   {
     path: "/routes",
     element: <RoutePage />,
+  },
+  {
+    path: "/post-route/:id",
+    element: <PostRoute />,
   },
 
   {

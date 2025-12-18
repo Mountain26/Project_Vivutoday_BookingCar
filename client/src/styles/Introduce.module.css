@@ -59,7 +59,7 @@ h1 {
 }
 
 .follow p {
-    color: #666;
+    color: black;
     margin-bottom: 10px;
 }
 
@@ -92,6 +92,23 @@ h1 {
 .image {
     max-width: 92%;
     height: auto;
+}
+
+.edit {
+    font-size: 80px;
+    font-weight: 700;
+    line-height: 92px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif
+}
+
+.followText {
+    margin-bottom: 10px !important;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.follow {
+    color: black;
 }
 
 @media (max-width: 992px) {

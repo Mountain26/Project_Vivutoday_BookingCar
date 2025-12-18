@@ -129,7 +129,7 @@ function Introduce() {
             <section className={styles.hero}>
                 <div className={styles.container}>
                     <div className={styles.left}>
-                        <h1>
+                        <h1 className={styles.edit}>
                             <span className={styles.orange}>Tiện lợi,</span>
                             <br />
                             <span className={styles.orange}>tận tâm,</span>
@@ -137,7 +137,7 @@ function Introduce() {
                             <span className={styles.blue}>an toàn.</span>
                         </h1>
                         <div className={styles.follow}>
-                            <p>Theo dõi chúng tôi tại:</p>
+                            <p className={styles.followText}>Theo dõi chúng tôi tại:</p>
                             <div className={styles.brands}>
                                 <img src={logo} alt="Vivutoday" />
                                 <img

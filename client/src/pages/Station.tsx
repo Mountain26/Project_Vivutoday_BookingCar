@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { useEffect, useState } from "react";
+import axios from "axios";
 
 type Station = {
   id: number;
@@ -40,18 +41,22 @@ export default function BenXeContent() {
     const fetchPage = async () => {
       const url = `http://localhost:8080/stations?_page=${page}&_limit=${PAGE_SIZE}`;
       try {
-        const res = await fetch(url);
-        const totalHeader =
-          res.headers.get("x-total-count") || res.headers.get("X-Total-Count");
+        const res = await axios.get<Station[]>(url);
+        const totalHeader = (res.headers &&
+          (res.headers["x-total-count"] || res.headers["X-Total-Count"])) as
+          | string
+          | undefined;
         if (totalHeader) {
           const t = Math.max(1, Math.ceil(Number(totalHeader) / PAGE_SIZE));
           setTotalPages(t);
-          const data = (await res.json()) as Station[];
+          const data = res.data as Station[];
           setStations(data || []);
         } else {
           // fallback: get full list and compute
-          const allRes = await fetch("http://localhost:8080/stations");
-          const allData = (await allRes.json()) as Station[];
+          const allRes = await axios.get<Station[]>(
+            "http://localhost:8080/stations"
+          );
+          const allData = allRes.data as Station[];
           const total = allData.length;
           const t = Math.max(1, Math.ceil(total / PAGE_SIZE));
           setTotalPages(t);
@@ -88,11 +93,11 @@ export default function BenXeContent() {
   return (
     <div>
       <Header />
-      <div className="container py-5">
+      <div className="container">
         <div className="d-flex justify-content-center my-4">
           <div className="title-with-line d-flex align-items-center">
             <div className="yellow-line-vertical"></div>
-            <h1 className="fw-bold m-0 ms-3 title-text">BẾN XE</h1>
+            <h2 className="fw-bold m-0 ms-3 title-text">BẾN XE</h2>
           </div>
         </div>
 
@@ -152,8 +157,9 @@ export default function BenXeContent() {
                 return (
                   <button
                     key={p}
-                    className={`btn rounded-pill pagination-btn ${p === page ? "active" : ""
-                      }`}
+                    className={`btn rounded-pill pagination-btn ${
+                      p === page ? "active" : ""
+                    }`}
                     onClick={() => setPage(p)}
                   >
                     {p}
@@ -172,7 +178,10 @@ export default function BenXeContent() {
           </>
         )}
 
-        <p className=" text-muted mt-4 mx-auto" style={{ maxWidth: "700px" }}>
+        <p
+          className=" text-muted mt-4 mx-auto"
+          style={{ maxWidth: "700px", textAlign: "center" }}
+        >
           Tập hợp các bến xe và thông tin chi tiết lịch trình, giờ khởi hành của
           các nhà xe có tại bến.
         </p>
