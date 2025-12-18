@@ -163,6 +163,7 @@ header {
   border: none;
   border-radius: 20px;
   outline: none;
+  background-color: white;
 }
 
 /* VI: Responsive cho thanh nav */
@@ -192,7 +193,7 @@ header {
   }
   .navbar .logo {
     position: absolute;
-    left: 50px;
+    right: 50px;
     top: 6px;
     height: 48px;
     width: 90px;
