@@ -53,6 +53,24 @@
       "status": "confirmed",
       "bookingDate": "2025-12-18T01:45:41.378Z",
       "id": "tAP-tjx"
+    },
+    {
+      "orderCode": "VVT-1766024219535",
+      "customerName": "Nguyen Dinh Son",
+      "customerPhone": "0812013822",
+      "routeName": "Hà Nội - Quy Nhơn",
+      "companyName": "30A-001.23",
+      "departureDate": "06:00 • 2025-12-14",
+      "departureTime": "06:00 • 2025-12-14",
+      "seatNumbers": [
+        "B1",
+        "B2"
+      ],
+      "totalPrice": 440000,
+      "paymentMethod": "shopeepay",
+      "status": "confirmed",
+      "bookingDate": "2025-12-18T02:17:04.449Z",
+      "id": "VXysxBw"
     }
   ],
   "users": [
@@ -135,6 +153,18 @@
       "updated_at": "2025-12-17",
       "id": 2,
       "avatar": "https://res.cloudinary.com/dldtbezyz/image/upload/v1765933992/kgwsvtemwwiqog4531tn.png"
+    },
+    {
+      "first_name": "Son",
+      "last_name": "Nguyen",
+      "email": "sonseo15072006@gmail.com",
+      "phone": "0812013822",
+      "password": "Son1572006",
+      "status": "active",
+      "avatar": "https://res.cloudinary.com/dldtbezyz/image/upload/v1766024675/akhn1ohizyfnccnp2dzm.jpg",
+      "created_at": "2025-12-18",
+      "updated_at": "2025-12-18",
+      "id": 6
     }
   ],
   "roles": [
@@ -181,6 +211,11 @@
       "user_id": 2,
       "role_id": 1,
       "id": 2
+    },
+    {
+      "user_id": 6,
+      "role_id": 1,
+      "id": 5
     }
   ],
   "stations": [
@@ -581,13 +616,6 @@
         "Toilet"
       ],
       "status": "active"
-    },
-    {
-      "id": "trip-hanoi-danang",
-      "route": "Hà Nội → Đà Nẵng",
-      "origin": "Hà Nội",
-      "destination": "Đà Nẵng",
-      "distanceKm": 765
     }
   ],
   "schedules": [
@@ -1535,16 +1563,16 @@
           "id": "B1",
           "label": "B1",
           "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
+          "status": "booked",
+          "heldByTicketId": "82762106-6630-4d43-a30c-30c07caa972d",
           "holdExpiresAt": null
         },
         {
           "id": "B2",
           "label": "B2",
           "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
+          "status": "booked",
+          "heldByTicketId": "82762106-6630-4d43-a30c-30c07caa972d",
           "holdExpiresAt": null
         },
         {
@@ -1988,6 +2016,17 @@
       "providerResult": null,
       "createdAt": "2025-12-18T01:40:14.880Z",
       "updatedAt": "2025-12-18T01:45:41.372Z"
+    },
+    {
+      "id": "e3763d14-ba28-4932-9c89-7efc8d711443",
+      "ticketId": "82762106-6630-4d43-a30c-30c07caa972d",
+      "paymentMethodId": "shopeepay",
+      "status": "pending",
+      "amount": 440000,
+      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanShopeePay",
+      "providerResult": null,
+      "createdAt": "2025-12-18T02:16:59.535Z",
+      "updatedAt": "2025-12-18T02:17:04.439Z"
     }
   ],
   "tickets": [
@@ -3092,6 +3131,38 @@
       "createdAt": "2025-12-18T01:40:14.880Z",
       "updatedAt": "2025-12-18T01:45:41.372Z",
       "paymentId": "29806a9e-bd01-47da-8f56-6b41f4d6666d"
+    },
+    {
+      "id": "82762106-6630-4d43-a30c-30c07caa972d",
+      "ticketCode": "VVT-1766024219535",
+      "scheduleId": "13",
+      "seats": [
+        {
+          "id": "B1",
+          "label": "B1",
+          "type": "normal"
+        },
+        {
+          "id": "B2",
+          "label": "B2",
+          "type": "normal"
+        }
+      ],
+      "totalAmount": 440000,
+      "passengerInfo": {
+        "phone": "0812013822",
+        "fullName": "Nguyen Dinh Son",
+        "email": "sonseo15072006@gmail.com",
+        "pickUpStation": "Bến xe Gia Lâm",
+        "dropOffStation": "Bến xe Quy Nhơn - Bình Định",
+        "pickUpStationId": "1",
+        "dropOffStationId": "13"
+      },
+      "status": "waiting_confirmation",
+      "holdExpiresAt": null,
+      "createdAt": "2025-12-18T02:16:59.535Z",
+      "updatedAt": "2025-12-18T02:17:04.439Z",
+      "paymentId": "e3763d14-ba28-4932-9c89-7efc8d711443"
     }
   ],
   "routes": [
@@ -3261,6 +3332,15 @@
       "approved": false,
       "createdAt": "2025-12-18T00:09:06.565Z",
       "id": 11
+    },
+    {
+      "name": "Nguyen Dinh Son",
+      "country": "Việt Nam",
+      "rating": 5,
+      "comment": "Hom nay tôi đã đi xe này và có trải nhiệm rất tốt",
+      "approved": false,
+      "createdAt": "2025-12-18T02:15:27.574Z",
+      "id": 12
     }
   ],
   "contacts": [
@@ -3319,6 +3399,14 @@
       "subject": "Đức Anh Cửa Lò",
       "createdAt": "2025-12-18T00:09:06.565Z",
       "id": 7
+    },
+    {
+      "fullName": "Nguyen Dinh Son",
+      "email": "sonseo15072006@gmail.com",
+      "phone": "0812013822",
+      "subject": "Hom nay tôi đã đi xe này và có trải nhiệm rất tốt",
+      "createdAt": "2025-12-18T02:15:27.574Z",
+      "id": 8
     }
   ]
 }
