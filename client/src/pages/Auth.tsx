@@ -17,6 +17,7 @@ type User = {
   status: string;
   created_at: string;
   updated_at: string;
+  avatar?: string;
 };
 
 type UserRole = {
@@ -63,6 +64,7 @@ function isValidEmail(email: string): boolean {
   return true;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function getTodayString(): string {
   const today = new Date();
   const year = today.getFullYear();
@@ -124,6 +126,7 @@ function Auth() {
     }
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   function handleRegisterChange(e: any) {
     const name = e.target.name as keyof typeof registerData;
     const value = e.target.value as string;
@@ -140,6 +143,7 @@ function Auth() {
     }));
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   async function handleRegisterSubmit(e: any) {
     e.preventDefault();
 
@@ -204,10 +208,9 @@ function Auth() {
         return;
       }
 
-      const createdUser = res.user!;
-      setUsers((prev) => [...prev, createdUser]);
-
-      // show OTP modal for verification (client-only mock)
+      // Don't create user yet — mockAuth now keeps pending registration and
+      // returns an OTP. Show OTP modal and wait for verification which will
+      // create the user on the server.
       setRegisterOtpMock(res.mockOtp || "");
       setRegisterIdentifier(email || phone);
       setRegisterOtpError("");
@@ -243,6 +246,7 @@ function Auth() {
     }
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   async function handleLoginSubmit(e: any) {
     e.preventDefault();
 
@@ -307,9 +311,29 @@ function Auth() {
           email: user.email,
           phone: user.phone,
           status: user.status,
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          avatar: (user as any).avatar || "",
           role: roleName,
         })
       );
+      try {
+        const obj = {
+          id: user.id,
+          first_name: user.first_name,
+          last_name: user.last_name,
+          email: user.email,
+          phone: user.phone,
+          status: user.status,
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          avatar: (user as any).avatar || "",
+          role: roleName,
+        };
+        window.dispatchEvent(
+          new CustomEvent("currentUserChanged", { detail: obj })
+        );
+      } catch {
+        /* empty */
+      }
 
       setLoginIdentifier("");
       setLoginPassword("");
@@ -323,7 +347,7 @@ function Auth() {
         if (roleName === "admin") {
           window.location.href = "/admin";
         } else {
-          window.location.href = "/";
+          window.location.href = "http://localhost:5173/homepage";
         }
       }, 800);
     } catch (error) {
@@ -390,16 +414,36 @@ function Auth() {
         email: user.email,
         phone: user.phone,
         status: user.status,
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        avatar: (user as any).avatar || "",
         role: roleName,
       })
     );
+
+    try {
+      const obj = {
+        id: user.id,
+        first_name: user.first_name,
+        last_name: user.last_name,
+        email: user.email,
+        phone: user.phone,
+        status: user.status,
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        avatar: (user as any).avatar || "",
+        role: roleName,
+      };
+      window.dispatchEvent(
+        new CustomEvent("currentUserChanged", { detail: obj })
+      );
+      // eslint-disable-next-line no-empty
+    } catch {}
 
     showSuccess("Đăng nhập bằng OTP thành công");
     setShowOtpModal(false);
     setOtpMock("");
     setTimeout(() => {
       if (roleName === "admin") window.location.href = "/admin";
-      else window.location.href = "/";
+      else window.location.href = "http://localhost:5173/homepage";
     }, 700);
   }
 
@@ -428,9 +472,29 @@ function Auth() {
         email: user.email,
         phone: user.phone,
         status: user.status,
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        avatar: (user as any).avatar || "",
         role: roleName,
       })
     );
+
+    try {
+      const obj = {
+        id: user.id,
+        first_name: user.first_name,
+        last_name: user.last_name,
+        email: user.email,
+        phone: user.phone,
+        status: user.status,
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        avatar: (user as any).avatar || "",
+        role: roleName,
+      };
+      window.dispatchEvent(
+        new CustomEvent("currentUserChanged", { detail: obj })
+      );
+      // eslint-disable-next-line no-empty
+    } catch {}
 
     showSuccess("Đăng ký và xác thực OTP thành công");
     setShowRegisterOtpModal(false);
@@ -446,7 +510,7 @@ function Auth() {
 
     setTimeout(() => {
       if (roleName === "admin") window.location.href = "/admin";
-      else window.location.href = "/";
+      else window.location.href = "http://localhost:5173/homepage";
     }, 700);
   }
 
@@ -454,6 +518,13 @@ function Auth() {
     setShowRegisterOtpModal(false);
     setRegisterOtpMock("");
     setRegisterOtpError("");
+    try {
+      // cancel pending registration on mockAuth so stale pending entries are removed
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore
+      mockAuth.cancelPending(registerIdentifier);
+      // eslint-disable-next-line no-empty
+    } catch {}
   }
 
   const containerClassName = `container${isRegisterMode ? " active" : ""}`;
