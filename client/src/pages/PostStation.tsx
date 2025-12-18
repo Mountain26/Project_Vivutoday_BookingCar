@@ -19,12 +19,10 @@ export default function BenXeContent() {
         <div className="container content-wrapper">
           {/* THÔNG TIN */}
           <p>
-            <strong>Điện thoại: 02433 271 529</strong>
+            <b>Điện thoại: 02433 271 529</b>
           </p>
           <p>
-            <strong>
-              Địa chỉ: Số 9 Phố Ngô Gia Khảm, Q. Long Biên, Hà Nội
-            </strong>
+            <b>Địa chỉ: Số 9 Phố Ngô Gia Khảm, Q. Long Biên, Hà Nội</b>
           </p>
 
           <p>
@@ -66,23 +64,9 @@ export default function BenXeContent() {
           </div>
 
           {/* DANH SÁCH NHÀ XE */}
-          <p>
-            <h3>
-              <strong>
-                *Các tuyến đường và nhà xe hoạt động chính tại bến
-              </strong>
-            </h3>
-          </p>
-          <p>
-            <h4>
-              <strong>+Bến xe Gia Lâm Hà Nội đi Hải Phòng</strong>
-            </h4>
-          </p>
-          <p>
-            <h5>
-              <strong>1. Nhà xe Ô Hô</strong>
-            </h5>
-          </p>
+          <h3>Các tuyến đường và nhà xe hoạt động chính tại bến</h3>
+          <h4>+Bến xe Gia Lâm Hà Nội đi Hải Phòng</h4>
+          <h5>1. Nhà xe Ô Hô</h5>
           <p>
             Hoạt động chuyên chở từ Xe Hà Nội đi Hải Phòng bằng xe ghế ngồi 29
             chỗ đời mới được nhiều khách hàng cho đánh giá tốt là hãng xe Ô Hô.
@@ -104,18 +88,10 @@ export default function BenXeContent() {
           <div className="img-box">
             <img src={img3} alt="ảnh 4" className="img-placeholder" />
           </div>
-          <p style={{ textAlign: "center" }}>Nhà xe Ô Hô Hà Nội Hải Phòng</p>
+          <p style={{ textAlign: "center" }}>Nhà xe Ô Hô Hà Nội Hải Phong</p>
 
-          <p>
-            <h4>
-              <strong>+Bến xe Gia Lâm Hà Nội đi Lào Cai</strong>
-            </h4>
-          </p>
-          <p>
-            <h5>
-              <strong>2. Nhà xe Nam Thắng</strong>
-            </h5>
-          </p>
+          <h4>+Bến xe Gia Lâm Hà Nội đi Lào Cai</h4>
+          <h5>2. Nhà xe Nam Thắng</h5>
           <p>
             Hãng xe Nam Thắng Limousine chỉ mới được thành lập vài năm gần đây
             trên tuyến từ Xe Hà Nội đi Lào Cai nhưng khá được khách yêu thích.

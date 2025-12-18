@@ -3,6 +3,7 @@ import /* useNavigate */ "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { useEffect, useState } from "react";
+import axios from "axios";
 
 type RouteItem = {
   id: number;
@@ -22,20 +23,47 @@ export default function RoutePage() {
 
   useEffect(() => {
     const fetchPage = async () => {
-      const url = `http://localhost:8080/routes?_page=${page}&_limit=${PAGE_SIZE}`;
       try {
-        const res = await fetch(url);
-        const totalHeader =
-          res.headers.get("x-total-count") || res.headers.get("X-Total-Count");
+        const routesUrl = `http://localhost:8080/routes?_page=${page}&_limit=${PAGE_SIZE}`;
+        const [routesRes, stationsRes] = await Promise.all([
+          axios.get<any[]>(routesUrl),
+          axios.get<any[]>("http://localhost:8080/stations"),
+        ]);
+
+        const totalHeader = (routesRes.headers &&
+          (routesRes.headers["x-total-count"] ||
+            routesRes.headers["X-Total-Count"])) as string | undefined;
+
+        const stations = stationsRes.data as any[];
+        const stationById = new Map<string, any>();
+        stations.forEach((s) => stationById.set(String(s.id), s));
+
+        const mapRoute = (r: any): RouteItem => {
+          const from = stationById.get(String(r.fromStationId));
+          const to = stationById.get(String(r.toStationId));
+          const departure =
+            from?.location || from?.stations_name || r.fromStation || "";
+          const arrival =
+            to?.location || to?.stations_name || r.toStation || "";
+          return {
+            id: String(r.id),
+            departure,
+            arrival,
+            distance: Number(r.distance ?? 0),
+            estimatedTime: r.estimatedTime || "",
+            image: r.image || undefined,
+          };
+        };
+
         if (totalHeader) {
           const t = Math.max(1, Math.ceil(Number(totalHeader) / PAGE_SIZE));
           setTotalPages(t);
-          const data = (await res.json()) as RouteItem[];
-          setRoutes(data || []);
+          const dataRaw = routesRes.data as any[];
+          setRoutes((dataRaw || []).map(mapRoute));
         } else {
-          const allRes = await fetch("http://localhost:8080/routes");
-          const allData = (await allRes.json()) as RouteItem[];
-          const total = allData.length;
+          const allRes = await axios.get<any[]>("http://localhost:8080/routes");
+          const allDataRaw = allRes.data as any[];
+          const total = allDataRaw.length;
           const t = Math.max(1, Math.ceil(total / PAGE_SIZE));
           setTotalPages(t);
           const slice = allData.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
