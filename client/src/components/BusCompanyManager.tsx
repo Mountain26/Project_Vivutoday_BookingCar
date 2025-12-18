@@ -250,7 +250,7 @@ export function BusCompanyManager() {
               </div>
               <div className="bcm-row">
                 <span className="label">Điện thoại:</span>
-                  className={`input ${wasSubmitted && errors.image ? "error" : ""}`}
+                className={`input ${wasSubmitted && errors.image ? "error" : ""}`}
               </div>
               <div className="bcm-row">
                 {formData.image?.trim() && (
