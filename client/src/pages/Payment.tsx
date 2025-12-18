@@ -614,7 +614,7 @@ const Payment = () => {
   }, [ticketRecord?.ticketCode]);
 
   const handleViewTicket = () => {
-    if (!ticketRecord || !scheduleInfo || ticketRecord.status !== "paid") {
+    if (!ticketRecord || !scheduleInfo || orderStatus !== "confirmed") {
       void Swal.fire({
         icon: "info",
         title: "Vé chưa khả dụng",

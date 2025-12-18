@@ -71,6 +71,42 @@
       "status": "confirmed",
       "bookingDate": "2025-12-18T02:17:04.449Z",
       "id": "VXysxBw"
+    },
+    {
+      "orderCode": "VVT-1766025176299",
+      "customerName": "Yến Hoàng",
+      "customerPhone": "0393189677",
+      "routeName": "Hà Nội - Quy Nhơn",
+      "companyName": "30A-001.23",
+      "departureDate": "06:00 • 2025-12-14",
+      "departureTime": "06:00 • 2025-12-14",
+      "seatNumbers": [
+        "B3",
+        "B4"
+      ],
+      "totalPrice": 440000,
+      "paymentMethod": "paypal",
+      "status": "confirmed",
+      "bookingDate": "2025-12-18T02:33:02.576Z",
+      "id": "CUFXPdU"
+    },
+    {
+      "orderCode": "VVT-1766026239043",
+      "customerName": "Như Chu",
+      "customerPhone": "0393189677",
+      "routeName": "Hà Nội - Quy Nhơn",
+      "companyName": "30A-001.23",
+      "departureDate": "06:00 • 2025-12-14",
+      "departureTime": "06:00 • 2025-12-14",
+      "seatNumbers": [
+        "A3",
+        "A4"
+      ],
+      "totalPrice": 600000,
+      "paymentMethod": "momo",
+      "status": "confirmed",
+      "bookingDate": "2025-12-18T02:50:40.905Z",
+      "id": "Lr7YXHo"
     }
   ],
   "users": [
@@ -120,51 +156,6 @@
       "updated_at": "2025-12-17",
       "id": 4,
       "avatar": "https://res.cloudinary.com/dldtbezyz/image/upload/v1765980439/dz4wi6ksc7sfa1brimvc.png"
-    },
-    {
-      "first_name": "Huy",
-      "last_name": "Đinh Quang",
-      "email": "Huy@gmail.com",
-      "phone": "1234567890",
-      "password": "1",
-      "status": "active",
-      "created_at": "2025-12-17",
-      "updated_at": "2025-12-17",
-      "id": 5
-    },
-    {
-      "first_name": "Trung",
-      "last_name": "Nguyễn Việt",
-      "email": "Trung@gmail.com",
-      "phone": "0213456789",
-      "password": "1",
-      "status": "active",
-      "created_at": "2025-12-10",
-      "updated_at": "2025-12-10"
-    },
-    {
-      "first_name": "Việt Trung",
-      "last_name": "Nguyễn",
-      "email": "vtrungdzvcl123@gmail.com",
-      "phone": "0336187077",
-      "password": "trung123",
-      "status": "active",
-      "created_at": "2025-12-17",
-      "updated_at": "2025-12-17",
-      "id": 2,
-      "avatar": "https://res.cloudinary.com/dldtbezyz/image/upload/v1765933992/kgwsvtemwwiqog4531tn.png"
-    },
-    {
-      "first_name": "Son",
-      "last_name": "Nguyen",
-      "email": "sonseo15072006@gmail.com",
-      "phone": "0812013822",
-      "password": "Son1572006",
-      "status": "active",
-      "avatar": "https://res.cloudinary.com/dldtbezyz/image/upload/v1766024675/akhn1ohizyfnccnp2dzm.jpg",
-      "created_at": "2025-12-18",
-      "updated_at": "2025-12-18",
-      "id": 6
     }
   ],
   "roles": [
@@ -201,21 +192,6 @@
       "user_id": 4,
       "role_id": 1,
       "id": 4
-    },
-    {
-      "id": "67c0",
-      "user_id": "b187",
-      "role_id": 1
-    },
-    {
-      "user_id": 2,
-      "role_id": 1,
-      "id": 2
-    },
-    {
-      "user_id": 6,
-      "role_id": 1,
-      "id": 5
     }
   ],
   "stations": [
@@ -1547,16 +1523,16 @@
           "id": "A3",
           "label": "A3",
           "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
+          "status": "booked",
+          "heldByTicketId": "c9b99d9e-abd8-4514-abd1-0d3865f969d6",
           "holdExpiresAt": null
         },
         {
           "id": "A4",
           "label": "A4",
           "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
+          "status": "booked",
+          "heldByTicketId": "c9b99d9e-abd8-4514-abd1-0d3865f969d6",
           "holdExpiresAt": null
         },
         {
@@ -1579,16 +1555,16 @@
           "id": "B3",
           "label": "B3",
           "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
+          "status": "booked",
+          "heldByTicketId": "5ab35550-529d-47ad-94d3-5813bce559a3",
           "holdExpiresAt": null
         },
         {
           "id": "B4",
           "label": "B4",
           "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
+          "status": "booked",
+          "heldByTicketId": "5ab35550-529d-47ad-94d3-5813bce559a3",
           "holdExpiresAt": null
         }
       ]
@@ -2027,6 +2003,28 @@
       "providerResult": null,
       "createdAt": "2025-12-18T02:16:59.535Z",
       "updatedAt": "2025-12-18T02:17:04.439Z"
+    },
+    {
+      "id": "b56e0a83-23d4-486d-a667-a617c45fceb3",
+      "ticketId": "5ab35550-529d-47ad-94d3-5813bce559a3",
+      "paymentMethodId": "paypal",
+      "status": "pending",
+      "amount": 440000,
+      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanPayPal",
+      "providerResult": null,
+      "createdAt": "2025-12-18T02:32:56.299Z",
+      "updatedAt": "2025-12-18T02:33:02.569Z"
+    },
+    {
+      "id": "fe663b69-2b6c-402c-ab76-80045b3eb1df",
+      "ticketId": "c9b99d9e-abd8-4514-abd1-0d3865f969d6",
+      "paymentMethodId": "momo",
+      "status": "pending",
+      "amount": 600000,
+      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanMoMo",
+      "providerResult": null,
+      "createdAt": "2025-12-18T02:50:39.043Z",
+      "updatedAt": "2025-12-18T02:50:40.900Z"
     }
   ],
   "tickets": [
@@ -3163,6 +3161,70 @@
       "createdAt": "2025-12-18T02:16:59.535Z",
       "updatedAt": "2025-12-18T02:17:04.439Z",
       "paymentId": "e3763d14-ba28-4932-9c89-7efc8d711443"
+    },
+    {
+      "id": "5ab35550-529d-47ad-94d3-5813bce559a3",
+      "ticketCode": "VVT-1766025176299",
+      "scheduleId": "13",
+      "seats": [
+        {
+          "id": "B3",
+          "label": "B3",
+          "type": "normal"
+        },
+        {
+          "id": "B4",
+          "label": "B4",
+          "type": "normal"
+        }
+      ],
+      "totalAmount": 440000,
+      "passengerInfo": {
+        "phone": "0393189677",
+        "fullName": "Yến Hoàng",
+        "email": "yenhoang@gmail.com",
+        "pickUpStation": "Bến xe Gia Lâm",
+        "dropOffStation": "Bến xe Quy Nhơn - Bình Định",
+        "pickUpStationId": "1",
+        "dropOffStationId": "13"
+      },
+      "status": "waiting_confirmation",
+      "holdExpiresAt": null,
+      "createdAt": "2025-12-18T02:32:56.299Z",
+      "updatedAt": "2025-12-18T02:33:02.569Z",
+      "paymentId": "b56e0a83-23d4-486d-a667-a617c45fceb3"
+    },
+    {
+      "id": "c9b99d9e-abd8-4514-abd1-0d3865f969d6",
+      "ticketCode": "VVT-1766026239043",
+      "scheduleId": "13",
+      "seats": [
+        {
+          "id": "A3",
+          "label": "A3",
+          "type": "vip"
+        },
+        {
+          "id": "A4",
+          "label": "A4",
+          "type": "vip"
+        }
+      ],
+      "totalAmount": 600000,
+      "passengerInfo": {
+        "phone": "0393189677",
+        "fullName": "Như Chu",
+        "email": "chunhu2302@gmail.com",
+        "pickUpStation": "Bến xe Gia Lâm",
+        "dropOffStation": "Bến xe Quy Nhơn - Bình Định",
+        "pickUpStationId": "1",
+        "dropOffStationId": "13"
+      },
+      "status": "waiting_confirmation",
+      "holdExpiresAt": null,
+      "createdAt": "2025-12-18T02:50:39.043Z",
+      "updatedAt": "2025-12-18T02:50:40.900Z",
+      "paymentId": "fe663b69-2b6c-402c-ab76-80045b3eb1df"
     }
   ],
   "routes": [
@@ -3305,15 +3367,6 @@
       "approved": false,
       "createdAt": "2025-12-17T15:56:47.080Z",
       "id": 8
-    },
-    {
-      "name": "Huy Scubidu",
-      "country": "Việt Nam",
-      "rating": 4,
-      "comment": "Huy ăn lonzn",
-      "approved": false,
-      "createdAt": "2025-12-18T00:01:17.720Z",
-      "id": 9
     },
     {
       "name": "Trung",
