@@ -8,6 +8,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { useEffect, useState, useCallback } from "react";
 import Swal from "sweetalert2";
+import emailjs from "@emailjs/browser";
 import VanNAm from "../assets/img/VanNam.png";
 import ThanhNhung from "../assets/img/ThanhNhung.png";
 import XuanQuynh from "../assets/img/XuanQuynh.png";
@@ -19,6 +20,7 @@ import avatar2 from "../assets/img/avatar2.jpg";
 import avatar3 from "../assets/img/avatar3.jpg";
 import avatar4 from "../assets/img/avatar4.jpg";
 import avatar6 from "../assets/img/avatar6.jpeg";
+
 type Review = {
     id: number;
     name: string;
@@ -47,21 +49,11 @@ const AVATAR_MAP: Record<string, string> = {
 };
 function Introduce() {
     const [activeIndex, setActiveIndex] = useState(0);
-    const [menuOpenIndex, setMenuOpenIndex] = useState<number | null>(null);
     const [reviews, setReviews] = useState<Review[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
-    const [isEditOpen, setIsEditOpen] = useState(false);
-    const [editingIndex, setEditingIndex] = useState<number | null>(null);
-    const [editForm, setEditForm] = useState<{ name: string; country: string; rating: number; comment: string }>({
-        name: "",
-        country: "",
-        rating: 5,
-        comment: "",
-    });
+
     const [contactRating, setContactRating] = useState<number>(5);
-    const [isDeleteOpen, setIsDeleteOpen] = useState(false);
-    const [deletingIndex, setDeletingIndex] = useState<number | null>(null);
     const apiBase = import.meta.env.VITE_API_URL || "http://localhost:8080";
     type Contact = { fullName: string; email: string; phone: string; subject: string; createdAt: string };
     const clampIndex = useCallback((i: number) => {
@@ -101,6 +93,13 @@ function Introduce() {
     useEffect(() => {
         loadReviews();
     }, [loadReviews]);
+
+    // Khởi tạo EmailJS với public key một lần
+    useEffect(() => {
+        try {
+            emailjs.init({ publicKey: "hUKSeeh0dXYKRoFmn" });
+        } catch { /* ignore */ }
+    }, []);
 
     // Refresh when admin toggles visibility (custom event or storage) and on window focus
     useEffect(() => {
@@ -311,38 +310,7 @@ function Introduce() {
                                         <span key={i} className={i < (reviews[activeIndex]?.rating ?? 0) ? styles.starActive : styles.starInactive}>★</span>
                                     ))}
                                 </div>
-                                <div className={styles.moreWrap}>
-                                    <button
-                                        type="button"
-                                        className={styles.moreBtn}
-                                        aria-label="Tuỳ chọn đánh giá"
-                                        onClick={() => setMenuOpenIndex(menuOpenIndex === activeIndex ? null : activeIndex)}
-                                    >
-                                        ⋮
-                                    </button>
-                                    {menuOpenIndex === activeIndex && (
-                                        <div className={styles.moreMenu}>
-                                            <button
-                                                type="button"
-                                                onClick={() => {
-                                                    const r = reviews[activeIndex];
-                                                    setEditingIndex(activeIndex);
-                                                    setEditForm({ name: r.name, country: r.country, rating: r.rating, comment: r.comment });
-                                                    setIsEditOpen(true);
-                                                    setMenuOpenIndex(null);
-                                                }}
-                                            >Chỉnh sửa review</button>
-                                            <button
-                                                type="button"
-                                                onClick={() => {
-                                                    setDeletingIndex(activeIndex);
-                                                    setIsDeleteOpen(true);
-                                                    setMenuOpenIndex(null);
-                                                }}
-                                            >Xóa review</button>
-                                        </div>
-                                    )}
-                                </div>
+                                {/* Removed edit/delete options as requested */}
                             </div>
                             <div className={styles.testimonialBody}>
                                 <div className={styles.fadeSwap} key={activeIndex}>
@@ -377,6 +345,7 @@ function Introduce() {
                 <div className={styles.contactContainer}>
                     <h2 className={styles.contactTitle}>Liên hệ với chúng tôi</h2>
                     <form
+
                         className={styles.contactForm}
                         onSubmit={(e) => {
                             e.preventDefault();
@@ -436,6 +405,30 @@ function Introduce() {
                                         showConfirmButton: false,
                                         timer: 1800,
                                     });
+                                    // Gửi email cảm ơn tới khách hàng qua EmailJS
+                                    // Sử dụng các biến từ form đã nhập
+                                    const companyName = "Vivutoday.com";
+                                    emailjs
+                                        .send(
+                                            "service_khy7ki3",
+                                            "template_n17jyhn",
+                                            {
+                                                // Khớp với template: To Email => {{email}}
+                                                email: email,
+                                                // Nội dung: {{company_name}}
+                                                company_name: companyName,
+                                                // Tuỳ chọn: nếu template có dùng lời chào
+                                                user_name: fullName,
+                                            }
+                                        )
+                                        .then(
+                                            () => {
+                                                console.log("EmailJS: gửi mail cảm ơn thành công");
+                                            },
+                                            (error) => {
+                                                console.log("EmailJS: gửi mail thất bại", error);
+                                            }
+                                        );
                                 })
                                 .catch(() => {
                                     Swal.fire({
@@ -496,137 +489,7 @@ function Introduce() {
 
                 </div>
             </section>
-            {/* Modal chỉnh sửa review */}
-            {isEditOpen && (
-                <div className={styles.modalBackdrop} onClick={() => setIsEditOpen(false)}>
-                    <div className={styles.modalWrap} onClick={(e) => e.stopPropagation()}>
-                        <div className={styles.modalHeader}>
-                            <h3 className={styles.modalTitle}>Chỉnh sửa đánh giá</h3>
-                        </div>
-                        <div className={styles.modalBody}>
-                            <form
-                                className={styles.modalForm}
-                                onSubmit={(e) => {
-                                    e.preventDefault();
-                                    if (editingIndex == null) return;
-                                    const current = reviews[editingIndex];
-                                    if (!current) return;
-                                    const payload = { ...current, ...editForm } as Review;
-                                    fetch(`${apiBase}/customerReviews/${current.id}`, {
-                                        method: "PATCH",
-                                        headers: { "Content-Type": "application/json" },
-                                        body: JSON.stringify(payload),
-                                    })
-                                        .then((res) => {
-                                            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                                            return res.json();
-                                        })
-                                        .then((updated: Review) => {
-                                            const next = reviews.map((item, idx) => (idx === editingIndex ? { ...item, ...updated } : item));
-                                            setReviews(next);
-                                            setIsEditOpen(false);
-                                        })
-                                        .catch((err) => {
-                                            alert(`Không lưu được chỉnh sửa: ${String(err)}`);
-                                        });
-                                }}
-                            >
-                                <label>
-                                    <span>Họ tên</span>
-                                    <input
-                                        value={editForm.name}
-                                        onChange={(e) => setEditForm((f) => ({ ...f, name: e.target.value }))}
-                                    />
-                                </label>
-                                <label>
-                                    <span>Quốc gia</span>
-                                    <input
-                                        value={editForm.country}
-                                        onChange={(e) => setEditForm((f) => ({ ...f, country: e.target.value }))}
-                                    />
-                                </label>
-                                <label>
-                                    <span>Đánh giá (1-5)</span>
-                                    <input
-                                        type="number"
-                                        min={1}
-                                        max={5}
-                                        value={editForm.rating}
-                                        onChange={(e) =>
-                                            setEditForm((f) => ({ ...f, rating: Math.min(5, Math.max(1, Number(e.target.value))) }))
-                                        }
-                                    />
-                                </label>
-                                <label className={styles.modalFullRow}>
-                                    <span>Nội dung</span>
-                                    <textarea
-                                        rows={3}
-                                        value={editForm.comment}
-                                        onChange={(e) => setEditForm((f) => ({ ...f, comment: e.target.value }))}
-                                    />
-                                </label>
-                                <div className={styles.modalActions}>
-                                    <button type="submit" className={styles.modalPrimary}>Lưu</button>
-                                    <button type="button" className={styles.modalSecondary} onClick={() => setIsEditOpen(false)}>
-                                        Huỷ
-                                    </button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            )}
-            {/* Modal xác nhận xóa review */}
-            {isDeleteOpen && (
-                <div className={styles.modalBackdrop} onClick={() => setIsDeleteOpen(false)}>
-                    <div className={styles.modalWrap} onClick={(e) => e.stopPropagation()}>
-                        <div className={styles.modalHeader}>
-                            <h3 className={styles.modalTitle}>Xóa đánh giá</h3>
-                        </div>
-                        <div className={styles.modalBody}>
-                            <div className={styles.modalForm}>
-                                <p>Bạn có chắc muốn xóa đánh giá này? Hành động không thể hoàn tác.</p>
-                                <div className={styles.modalActions}>
-                                    <button
-                                        type="button"
-                                        className={styles.modalDanger}
-                                        onClick={() => {
-                                            if (deletingIndex == null) return;
-                                            const current = reviews[deletingIndex];
-                                            if (!current) return;
-                                            fetch(`${apiBase}/customerReviews/${current.id}`, { method: "DELETE" })
-                                                .then((res) => {
-                                                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                                                })
-                                                .then(() => {
-                                                    const next = reviews.filter((_, idx) => idx !== deletingIndex);
-                                                    setReviews(next);
-                                                    setActiveIndex((i) => {
-                                                        if (next.length === 0) return 0;
-                                                        return Math.min(i, next.length - 1);
-                                                    });
-                                                    setIsDeleteOpen(false);
-                                                    setDeletingIndex(null);
-                                                })
-                                                .catch((err) => {
-                                                    alert(`Không thể xóa: ${String(err)}`);
-                                                });
-                                        }}
-                                    >Xóa</button>
-                                    <button
-                                        type="button"
-                                        className={styles.modalSecondary}
-                                        onClick={() => {
-                                            setIsDeleteOpen(false);
-                                            setDeletingIndex(null);
-                                        }}
-                                    >Huỷ</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            )}
+            {/* Removed edit/delete modals as requested */}
             <Footer />
         </>
     );
