@@ -93,11 +93,11 @@ export default function BenXeContent() {
   return (
     <div>
       <Header />
-      <div className="container py-5">
+      <div className="container">
         <div className="d-flex justify-content-center my-4">
           <div className="title-with-line d-flex align-items-center">
             <div className="yellow-line-vertical"></div>
-            <h1 className="fw-bold m-0 ms-3 title-text">BẾN XE</h1>
+            <h2 className="fw-bold m-0 ms-3 title-text">BẾN XE</h2>
           </div>
         </div>
 
@@ -157,8 +157,9 @@ export default function BenXeContent() {
                 return (
                   <button
                     key={p}
-                    className={`btn rounded-pill pagination-btn ${p === page ? "active" : ""
-                      }`}
+                    className={`btn rounded-pill pagination-btn ${
+                      p === page ? "active" : ""
+                    }`}
                     onClick={() => setPage(p)}
                   >
                     {p}
@@ -177,7 +178,10 @@ export default function BenXeContent() {
           </>
         )}
 
-        <p className=" text-muted mt-4 mx-auto" style={{ maxWidth: "700px" }}>
+        <p
+          className=" text-muted mt-4 mx-auto"
+          style={{ maxWidth: "700px", textAlign: "center" }}
+        >
           Tập hợp các bến xe và thông tin chi tiết lịch trình, giờ khởi hành của
           các nhà xe có tại bến.
         </p>
