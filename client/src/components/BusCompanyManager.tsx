@@ -3,6 +3,7 @@ import axios from "axios";
 import "../styles/BusCompanyManager.css";
 import type { FormEvent } from "react";
 import { Search, Plus, Edit2, Trash2, Bus, FileText } from "lucide-react";
+import Swal from "sweetalert2";
 
 interface BusCompany {
   id: string;
@@ -23,6 +24,8 @@ export function BusCompanyManager() {
   const [searchTerm, setSearchTerm] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingCompany, setEditingCompany] = useState<BusCompany | null>(null);
+  const [wasSubmitted, setWasSubmitted] = useState(false);
+  const [errors, setErrors] = useState<Record<string, boolean>>({});
 
   const [formData, setFormData] = useState({
     name: "",
@@ -56,6 +59,8 @@ export function BusCompanyManager() {
       licenseExpiry: "",
       status: "active",
     });
+    setWasSubmitted(false);
+    setErrors({});
     setIsModalOpen(true);
   };
 
@@ -72,6 +77,8 @@ export function BusCompanyManager() {
       licenseExpiry: company.licenseExpiry,
       status: company.status,
     });
+    setWasSubmitted(false);
+    setErrors({});
     setIsModalOpen(true);
   };
 
@@ -86,7 +93,24 @@ export function BusCompanyManager() {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
+    setWasSubmitted(true);
+    const newErrors: Record<string, boolean> = {
+      name: !formData.name.trim(),
+      email: !formData.email.trim(),
+      phone: !formData.phone.trim(),
+      address: !formData.address.trim(),
+      description: !formData.description.trim(),
+      image: !formData.image.trim(),
+      licenseNumber: !formData.licenseNumber.trim(),
+      licenseExpiry: !formData.licenseExpiry.trim(),
+      status: !String(formData.status).trim(),
+    };
+    setErrors(newErrors);
+    if (Object.values(newErrors).some(Boolean)) {
+      return;
+    }
     if (editingCompany) {
+
       const id = editingCompany.id;
       const base = "http://localhost:8080";
       // Verify resource exists to avoid 404
@@ -101,6 +125,12 @@ export function BusCompanyManager() {
           setCompanies((prev) =>
             prev.map((c) => (c.id === id ? { ...c, ...formData } : c))
           );
+          Swal.fire({
+            title: "Good job!",
+            text: "You are already done!",
+            icon: "success",
+          });
+          setIsModalOpen(false);
         })
         .catch(() => {
           // If PATCH/GET fails (likely 404), try PUT with full object
@@ -113,6 +143,12 @@ export function BusCompanyManager() {
               setCompanies((prev) =>
                 prev.map((c) => (c.id === id ? res.data : c))
               );
+              Swal.fire({
+                title: "Good job!",
+                text: "You are already done!",
+                icon: "success",
+              });
+              setIsModalOpen(false);
             })
             .catch((error) => {
               console.error("Cập nhật nhà xe thất bại", error);
@@ -125,10 +161,17 @@ export function BusCompanyManager() {
       const newCompany: Omit<BusCompany, "id"> = { ...formData };
       axios
         .post("http://localhost:8080/companies", newCompany)
-        .then((res) => setCompanies((prev) => [...prev, res.data]))
+        .then((res) => {
+          setCompanies((prev) => [...prev, res.data]);
+          Swal.fire({
+            title: "Good job!",
+            text: "You are already done!",
+            icon: "success",
+          });
+          setIsModalOpen(false);
+        })
         .catch(() => { });
     }
-    setIsModalOpen(false);
   };
 
   useEffect(() => {
@@ -207,9 +250,22 @@ export function BusCompanyManager() {
               </div>
               <div className="bcm-row">
                 <span className="label">Điện thoại:</span>
-                <span className="text-strong-sm">{company.phone || "-"}</span>
+                className={`input ${wasSubmitted && errors.image ? "error" : ""}`}
               </div>
               <div className="bcm-row">
+                {formData.image?.trim() && (
+                  <div style={{ marginTop: 8 }}>
+                    <div style={{ fontSize: 12, color: "#6B7280", marginBottom: 6 }}>
+                      Dán link ảnh trực tiếp (jpg/png/webp). Link tìm kiếm Google sẽ không hiển thị.
+                    </div>
+                    <img
+                      src={formData.image}
+                      alt="Xem trước ảnh"
+                      style={{ width: 160, height: 90, objectFit: "cover", borderRadius: 8, border: "1px solid #E5E7EB" }}
+                      onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
+                    />
+                  </div>
+                )}
                 <span className="label">Địa chỉ:</span>
                 <span className="text-strong-sm">{company.address || "-"}</span>
               </div>
@@ -281,8 +337,9 @@ export function BusCompanyManager() {
                     onChange={(e) =>
                       setFormData({ ...formData, name: e.target.value })
                     }
-                    className="input"
-                    required
+                    className={`input ${wasSubmitted && errors.name ? "error" : ""}`}
+
+
                   />
                 </div>
                 <div>
@@ -293,8 +350,8 @@ export function BusCompanyManager() {
                     onChange={(e) =>
                       setFormData({ ...formData, email: e.target.value })
                     }
-                    className="input"
-                    required
+                    className={`input ${wasSubmitted && errors.email ? "error" : ""}`}
+
                   />
                 </div>
                 <div>
@@ -305,8 +362,8 @@ export function BusCompanyManager() {
                     onChange={(e) =>
                       setFormData({ ...formData, phone: e.target.value })
                     }
-                    className="input"
-                    required
+                    className={`input ${wasSubmitted && errors.phone ? "error" : ""}`}
+
                   />
                 </div>
                 <div>
@@ -320,8 +377,8 @@ export function BusCompanyManager() {
                         licenseNumber: e.target.value,
                       })
                     }
-                    className="input"
-                    required
+                    className={`input ${wasSubmitted && errors.licenseNumber ? "error" : ""}`}
+
                   />
                 </div>
               </div>
@@ -331,8 +388,9 @@ export function BusCompanyManager() {
                   type="url"
                   value={formData.image}
                   onChange={(e) => setFormData({ ...formData, image: e.target.value })}
-                  className="input"
+                  className={`input ${wasSubmitted && errors.image ? "error" : ""}`}
                   placeholder="Ví dụ: https://example.com/logo.png"
+
                 />
               </div>
               <div className="form-row">
@@ -343,8 +401,8 @@ export function BusCompanyManager() {
                   onChange={(e) =>
                     setFormData({ ...formData, address: e.target.value })
                   }
-                  className="input"
-                  required
+                  className={`input ${wasSubmitted && errors.address ? "error" : ""}`}
+
                 />
               </div>
               <div className="form-row">
@@ -355,8 +413,9 @@ export function BusCompanyManager() {
                   onChange={(e) =>
                     setFormData({ ...formData, description: e.target.value })
                   }
-                  className="input"
+                  className={`input ${wasSubmitted && errors.description ? "error" : ""}`}
                   placeholder="Ví dụ: 123 Phố Huế, Hai Bà Trưng, Hà Nội"
+
                 />
               </div>
               <div className="form-row form-row--two">
@@ -371,8 +430,8 @@ export function BusCompanyManager() {
                         licenseExpiry: e.target.value,
                       })
                     }
-                    className="input"
-                    required
+                    className={`input ${wasSubmitted && errors.licenseExpiry ? "error" : ""}`}
+
                   />
                 </div>
                 <div>
@@ -385,7 +444,7 @@ export function BusCompanyManager() {
                         status: e.target.value as "active" | "inactive",
                       })
                     }
-                    className="select"
+                    className={`select ${wasSubmitted && errors.status ? "error" : ""}`}
                   >
                     <option value="active">Hoạt động</option>
                     <option value="inactive">Ngưng hoạt động</option>
@@ -395,7 +454,7 @@ export function BusCompanyManager() {
               <div className="flex justify-end gap-3 pt-4">
                 <button
                   type="button"
-                  onClick={() => setIsModalOpen(false)}
+                  onClick={() => { setIsModalOpen(false); setWasSubmitted(false); }}
                   className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
                 >
                   Hủy
