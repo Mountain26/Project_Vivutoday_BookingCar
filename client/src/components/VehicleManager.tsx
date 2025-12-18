@@ -108,7 +108,7 @@ export function VehicleManager() {
       companyId: vehicle.companyId as any,
       name: vehicle.name,
       seatCount: vehicle.seatCount,
-      amenities: vehicle.amenities,
+      amenities: Array.isArray(vehicle.amenities) ? vehicle.amenities : [],
       status: vehicle.status,
     });
     setIsModalOpen(true);
@@ -248,14 +248,26 @@ export function VehicleManager() {
                   </td>
                   <td className="vm-td vm-td--amenities">
                     <div className="vm-amenities">
-                      {vehicle.amenities.slice(0, 3).map((amenity, index) => (
-                        <span key={index} className="chip chip--blue">
-                          {amenity}
-                        </span>
-                      ))}
-                      {vehicle.amenities.length > 3 && (
+                      {(Array.isArray(vehicle.amenities)
+                        ? vehicle.amenities
+                        : []
+                      )
+                        .slice(0, 3)
+                        .map((amenity, index) => (
+                          <span key={index} className="chip chip--blue">
+                            {amenity}
+                          </span>
+                        ))}
+                      {(Array.isArray(vehicle.amenities)
+                        ? vehicle.amenities
+                        : []
+                      ).length > 3 && (
                         <span className="chip chip--gray">
-                          +{vehicle.amenities.length - 3}
+                          +
+                          {(Array.isArray(vehicle.amenities)
+                            ? vehicle.amenities
+                            : []
+                          ).length - 3}
                         </span>
                       )}
                     </div>

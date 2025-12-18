@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { useEffect, useState } from "react";
+import axios from "axios";
 
 type Station = {
   id: number;
@@ -40,18 +41,22 @@ export default function BenXeContent() {
     const fetchPage = async () => {
       const url = `http://localhost:8080/stations?_page=${page}&_limit=${PAGE_SIZE}`;
       try {
-        const res = await fetch(url);
-        const totalHeader =
-          res.headers.get("x-total-count") || res.headers.get("X-Total-Count");
+        const res = await axios.get<Station[]>(url);
+        const totalHeader = (res.headers &&
+          (res.headers["x-total-count"] || res.headers["X-Total-Count"])) as
+          | string
+          | undefined;
         if (totalHeader) {
           const t = Math.max(1, Math.ceil(Number(totalHeader) / PAGE_SIZE));
           setTotalPages(t);
-          const data = (await res.json()) as Station[];
+          const data = res.data as Station[];
           setStations(data || []);
         } else {
           // fallback: get full list and compute
-          const allRes = await fetch("http://localhost:8080/stations");
-          const allData = (await allRes.json()) as Station[];
+          const allRes = await axios.get<Station[]>(
+            "http://localhost:8080/stations"
+          );
+          const allData = allRes.data as Station[];
           const total = allData.length;
           const t = Math.max(1, Math.ceil(total / PAGE_SIZE));
           setTotalPages(t);

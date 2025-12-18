@@ -1,8 +1,8 @@
 import "../styles/Route.css";
-import /* useNavigate */ "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { useEffect, useState } from "react";
+import axios from "axios";
 
 type RouteItem = {
   id: number;
@@ -24,17 +24,21 @@ export default function RoutePage() {
     const fetchPage = async () => {
       const url = `http://localhost:8080/routes?_page=${page}&_limit=${PAGE_SIZE}`;
       try {
-        const res = await fetch(url);
-        const totalHeader =
-          res.headers.get("x-total-count") || res.headers.get("X-Total-Count");
+        const res = await axios.get<RouteItem[]>(url);
+        const totalHeader = (res.headers &&
+          (res.headers["x-total-count"] || res.headers["X-Total-Count"])) as
+          | string
+          | undefined;
         if (totalHeader) {
           const t = Math.max(1, Math.ceil(Number(totalHeader) / PAGE_SIZE));
           setTotalPages(t);
-          const data = (await res.json()) as RouteItem[];
+          const data = res.data as RouteItem[];
           setRoutes(data || []);
         } else {
-          const allRes = await fetch("http://localhost:8080/routes");
-          const allData = (await allRes.json()) as RouteItem[];
+          const allRes = await axios.get<RouteItem[]>(
+            "http://localhost:8080/routes"
+          );
+          const allData = allRes.data as RouteItem[];
           const total = allData.length;
           const t = Math.max(1, Math.ceil(total / PAGE_SIZE));
           setTotalPages(t);
