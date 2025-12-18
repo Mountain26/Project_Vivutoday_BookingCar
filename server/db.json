@@ -8,10 +8,7 @@
       "companyName": "30A-001.23",
       "departureDate": "06:00 • 2025-12-14",
       "departureTime": "06:00 • 2025-12-14",
-      "seatNumbers": [
-        "B1",
-        "B2"
-      ],
+      "seatNumbers": ["B1", "B2"],
       "totalPrice": 440000,
       "paymentMethod": "momo",
       "status": "confirmed",
@@ -26,10 +23,7 @@
       "companyName": "30A-001.23",
       "departureDate": "06:00 • 2025-12-14",
       "departureTime": "06:00 • 2025-12-14",
-      "seatNumbers": [
-        "B3",
-        "B4"
-      ],
+      "seatNumbers": ["B3", "B4"],
       "totalPrice": 440000,
       "paymentMethod": "momo",
       "status": "confirmed",
@@ -44,10 +38,7 @@
       "companyName": "30A-001.23",
       "departureDate": "06:00 • 2025-12-14",
       "departureTime": "06:00 • 2025-12-14",
-      "seatNumbers": [
-        "A1",
-        "A2"
-      ],
+      "seatNumbers": ["A1", "A2"],
       "totalPrice": 600000,
       "paymentMethod": "momo",
       "status": "confirmed",
@@ -102,39 +93,6 @@
       "updated_at": "2025-12-17",
       "id": 4,
       "avatar": "https://res.cloudinary.com/dldtbezyz/image/upload/v1765980439/dz4wi6ksc7sfa1brimvc.png"
-    },
-    {
-      "first_name": "Huy",
-      "last_name": "Đinh Quang",
-      "email": "Huy@gmail.com",
-      "phone": "1234567890",
-      "password": "1",
-      "status": "active",
-      "created_at": "2025-12-17",
-      "updated_at": "2025-12-17",
-      "id": 5
-    },
-    {
-      "first_name": "Trung",
-      "last_name": "Nguyễn Việt",
-      "email": "Trung@gmail.com",
-      "phone": "0213456789",
-      "password": "1",
-      "status": "active",
-      "created_at": "2025-12-10",
-      "updated_at": "2025-12-10"
-    },
-    {
-      "first_name": "Việt Trung",
-      "last_name": "Nguyễn",
-      "email": "vtrungdzvcl123@gmail.com",
-      "phone": "0336187077",
-      "password": "trung123",
-      "status": "active",
-      "created_at": "2025-12-17",
-      "updated_at": "2025-12-17",
-      "id": 2,
-      "avatar": "https://res.cloudinary.com/dldtbezyz/image/upload/v1765933992/kgwsvtemwwiqog4531tn.png"
     }
   ],
   "roles": [
@@ -171,16 +129,6 @@
       "user_id": 4,
       "role_id": 1,
       "id": 4
-    },
-    {
-      "id": "67c0",
-      "user_id": "b187",
-      "role_id": 1
-    },
-    {
-      "user_id": 2,
-      "role_id": 1,
-      "id": 2
     }
   ],
   "stations": [
@@ -388,11 +336,7 @@
       "seatCount": 9,
       "vip": true,
       "plate": "30A-001.23",
-      "amenities": [
-        "Wi-Fi",
-        "Nước suối",
-        "Điều hoà"
-      ],
+      "amenities": ["Wi-Fi", "Nước suối", "Điều hoà"],
       "status": "active"
     },
     {
@@ -402,11 +346,7 @@
       "seatCount": 9,
       "vip": true,
       "plate": "15B-123.45",
-      "amenities": [
-        "Sạc USB",
-        "Khăn lạnh",
-        "Điều hoà"
-      ],
+      "amenities": ["Sạc USB", "Khăn lạnh", "Điều hoà"],
       "status": "active"
     },
     {
@@ -416,10 +356,7 @@
       "seatCount": 45,
       "vip": false,
       "plate": "51C-234.56",
-      "amenities": [
-        "Điều hoà",
-        "TV"
-      ],
+      "amenities": ["Điều hoà", "TV"],
       "status": "active"
     },
     {
@@ -429,10 +366,7 @@
       "seatCount": 16,
       "vip": true,
       "plate": "51D-345.67",
-      "amenities": [
-        "Ghế massage",
-        "Điều hoà"
-      ],
+      "amenities": ["Ghế massage", "Điều hoà"],
       "status": "inactive"
     },
     {
@@ -442,11 +376,7 @@
       "seatCount": 40,
       "vip": false,
       "plate": "51E-890.12",
-      "amenities": [
-        "Chăn mền",
-        "Nước suối",
-        "Điều hoà"
-      ],
+      "amenities": ["Chăn mền", "Nước suối", "Điều hoà"],
       "status": "active"
     },
     {
@@ -456,9 +386,7 @@
       "seatCount": 45,
       "vip": false,
       "plate": "51K-334.22",
-      "amenities": [
-        "Điều hoà"
-      ],
+      "amenities": ["Điều hoà"],
       "status": "active"
     },
     {
@@ -468,10 +396,7 @@
       "seatCount": 40,
       "vip": false,
       "plate": "51G-112.23",
-      "amenities": [
-        "Ghế ngả",
-        "Điều hoà"
-      ],
+      "amenities": ["Ghế ngả", "Điều hoà"],
       "status": "active"
     },
     {
@@ -481,11 +406,7 @@
       "seatCount": 16,
       "vip": true,
       "plate": "15C-678.90",
-      "amenities": [
-        "Ghế massage",
-        "Wi-Fi",
-        "Điều hoà"
-      ],
+      "amenities": ["Ghế massage", "Wi-Fi", "Điều hoà"],
       "status": "active"
     },
     {
@@ -495,11 +416,7 @@
       "seatCount": 12,
       "vip": true,
       "plate": "29F-555.66",
-      "amenities": [
-        "Wi-Fi",
-        "Sạc USB",
-        "Điều hoà"
-      ],
+      "amenities": ["Wi-Fi", "Sạc USB", "Điều hoà"],
       "status": "active"
     },
     {
@@ -509,11 +426,7 @@
       "seatCount": 34,
       "vip": true,
       "plate": "88C-999.00",
-      "amenities": [
-        "Rèm riêng",
-        "Chăn mền",
-        "Wi-Fi"
-      ],
+      "amenities": ["Rèm riêng", "Chăn mền", "Wi-Fi"],
       "status": "active"
     },
     {
@@ -523,10 +436,7 @@
       "seatCount": 28,
       "vip": false,
       "plate": "30B-456.78",
-      "amenities": [
-        "Điều hoà",
-        "TV"
-      ],
+      "amenities": ["Điều hoà", "TV"],
       "status": "maintenance"
     },
     {
@@ -536,10 +446,7 @@
       "seatCount": 50,
       "vip": false,
       "plate": "29E-333.44",
-      "amenities": [
-        "Điều hoà",
-        "Ổ cắm điện"
-      ],
+      "amenities": ["Điều hoà", "Ổ cắm điện"],
       "status": "active"
     },
     {
@@ -549,11 +456,7 @@
       "seatCount": 20,
       "vip": true,
       "plate": "15D-222.11",
-      "amenities": [
-        "Ghế massage",
-        "Wi-Fi",
-        "Sạc USB"
-      ],
+      "amenities": ["Ghế massage", "Wi-Fi", "Sạc USB"],
       "status": "active"
     },
     {
@@ -563,10 +466,7 @@
       "seatCount": 16,
       "vip": false,
       "plate": "30C-777.88",
-      "amenities": [
-        "Điều hoà",
-        "Nước suối"
-      ],
+      "amenities": ["Điều hoà", "Nước suối"],
       "status": "active"
     },
     {
@@ -576,10 +476,7 @@
       "seatCount": 40,
       "vip": false,
       "plate": "51H-998.77",
-      "amenities": [
-        "Điều hoà",
-        "Toilet"
-      ],
+      "amenities": ["Điều hoà", "Toilet"],
       "status": "active"
     },
     {
@@ -748,27 +645,9 @@
       "id": "seatmap-schedule-1",
       "scheduleId": "1",
       "seatLayout": [
-        [
-          "A1",
-          "A2",
-          "A3",
-          "S4-1",
-          "S5-1"
-        ],
-        [
-          "B1",
-          "B2",
-          "B3",
-          "S4-2",
-          "S5-2"
-        ],
-        [
-          "S1-3",
-          "S2-3",
-          "S3-3",
-          "S4-3",
-          "S5-3"
-        ]
+        ["A1", "A2", "A3", "S4-1", "S5-1"],
+        ["B1", "B2", "B3", "S4-2", "S5-2"],
+        ["S1-3", "S2-3", "S3-3", "S4-3", "S5-3"]
       ],
       "seatCatalog": [
         {
@@ -897,18 +776,8 @@
       "id": "seatmap-schedule-2",
       "scheduleId": "2",
       "seatLayout": [
-        [
-          "A1",
-          "A2",
-          "A3",
-          "A4"
-        ],
-        [
-          "B1",
-          "B2",
-          "B3",
-          "B4"
-        ]
+        ["A1", "A2", "A3", "A4"],
+        ["B1", "B2", "B3", "B4"]
       ],
       "seatCatalog": [
         {
@@ -981,18 +850,8 @@
       "id": "seatmap-schedule-3",
       "scheduleId": "3",
       "seatLayout": [
-        [
-          "A1",
-          "A2",
-          "A3",
-          "A4"
-        ],
-        [
-          "B1",
-          "B2",
-          "B3",
-          "B4"
-        ]
+        ["A1", "A2", "A3", "A4"],
+        ["B1", "B2", "B3", "B4"]
       ],
       "seatCatalog": [
         {
@@ -1065,18 +924,8 @@
       "id": "seatmap-schedule-5",
       "scheduleId": "5",
       "seatLayout": [
-        [
-          "A1",
-          "A2",
-          "A3",
-          "A4"
-        ],
-        [
-          "B1",
-          "B2",
-          "B3",
-          "B4"
-        ]
+        ["A1", "A2", "A3", "A4"],
+        ["B1", "B2", "B3", "B4"]
       ],
       "seatCatalog": [
         {
@@ -1149,18 +998,8 @@
       "id": "seatmap-schedule-8",
       "scheduleId": "8",
       "seatLayout": [
-        [
-          "A1",
-          "A2",
-          "A3",
-          "A4"
-        ],
-        [
-          "B1",
-          "B2",
-          "B3",
-          "B4"
-        ]
+        ["A1", "A2", "A3", "A4"],
+        ["B1", "B2", "B3", "B4"]
       ],
       "seatCatalog": [
         {
@@ -1233,18 +1072,8 @@
       "id": "seatmap-schedule-9",
       "scheduleId": "9",
       "seatLayout": [
-        [
-          "A1",
-          "A2",
-          "A3",
-          "A4"
-        ],
-        [
-          "B1",
-          "B2",
-          "B3",
-          "B4"
-        ]
+        ["A1", "A2", "A3", "A4"],
+        ["B1", "B2", "B3", "B4"]
       ],
       "seatCatalog": [
         {
@@ -1317,18 +1146,8 @@
       "id": "seatmap-schedule-11",
       "scheduleId": "11",
       "seatLayout": [
-        [
-          "A1",
-          "A2",
-          "A3",
-          "A4"
-        ],
-        [
-          "B1",
-          "B2",
-          "B3",
-          "B4"
-        ]
+        ["A1", "A2", "A3", "A4"],
+        ["B1", "B2", "B3", "B4"]
       ],
       "seatCatalog": [
         {
@@ -1401,18 +1220,8 @@
       "id": "seatmap-schedule-12",
       "scheduleId": "12",
       "seatLayout": [
-        [
-          "A1",
-          "A2",
-          "A3",
-          "A4"
-        ],
-        [
-          "B1",
-          "B2",
-          "B3",
-          "B4"
-        ]
+        ["A1", "A2", "A3", "A4"],
+        ["B1", "B2", "B3", "B4"]
       ],
       "seatCatalog": [
         {
@@ -1485,18 +1294,8 @@
       "id": "seatmap-schedule-13",
       "scheduleId": "13",
       "seatLayout": [
-        [
-          "A1",
-          "A2",
-          "A3",
-          "A4"
-        ],
-        [
-          "B1",
-          "B2",
-          "B3",
-          "B4"
-        ]
+        ["A1", "A2", "A3", "A4"],
+        ["B1", "B2", "B3", "B4"]
       ],
       "seatCatalog": [
         {
@@ -1569,18 +1368,8 @@
       "id": "seatmap-schedule-14",
       "scheduleId": "14",
       "seatLayout": [
-        [
-          "A1",
-          "A2",
-          "A3",
-          "A4"
-        ],
-        [
-          "B1",
-          "B2",
-          "B3",
-          "B4"
-        ]
+        ["A1", "A2", "A3", "A4"],
+        ["B1", "B2", "B3", "B4"]
       ],
       "seatCatalog": [
         {
