@@ -58,5 +58,28 @@
   }
 }
 
+/* Rounder pagination buttons */
+.pagination-btn {
+  border-radius: 999px !important;
+  padding: 0.25rem 0.6rem !important;
+  min-width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pagination-btn.rounded-circle,
+.pagination-btn.rounded-circle.btn {
+  width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+}
+
+.pagination-btn.rounded-pill {
+  border-radius: 999px !important;
+}
+
 
 

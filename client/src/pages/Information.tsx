@@ -13,7 +13,7 @@ import QuangGiang from "../assets/img/QuangGiang.jpg";
 import Logo from "../assets/img/logoxin.png";
 import BinhHa from "../assets/img/BinhHa.jpg";
 import KhangPhat from "../assets/img/KhangPhat.jpg";
-type Company = { id: string | number; name: string; address: string; imgKey?: keyof typeof imgMap; phone?: string; description?: string; email?: string; licenseNumber?: string; licenseExpiry?: string; status?: string; } & { img?: string };
+type Company = { id: string | number; name: string; address: string; imgKey?: keyof typeof imgMap; phone?: string; description?: string; email?: string; licenseNumber?: string; licenseExpiry?: string; status?: string; image?: string; } & { img?: string };
 const imgMap = {
     ThanhNhung,
     VanNam,
@@ -40,12 +40,20 @@ function Information() {
                 const apiUrl = (import.meta as unknown as { env?: { VITE_API_URL?: string } }).env?.VITE_API_URL || "http://localhost:8080";
                 const res = await fetch(`${apiUrl}/companies`);
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                const data: Omit<Company, "img">[] = await res.json();
+                const data: Array<Omit<Company, "img"> & { image?: string }> = await res.json();
                 const fallbackList = ["ThanhNhung", "VanNam", "XuanQuynh", "HongThinh", "ChiTam", "QuangGiang", "BinhHa", "KhangPhat"] as const;
+                const resolveImage = (src?: string, fallback?: string) => {
+                    if (!src) return fallback || imgMap.Logo;
+                    const s = src.trim();
+                    if (/^https?:\/\//.test(s) || s.startsWith("/")) return s;
+                    const asset = (imgMap as Record<string, string>)[s];
+                    return asset || fallback || imgMap.Logo;
+                };
                 const withImg = data.map((c, idx) => {
-                    const img = c.imgKey ? imgMap[c.imgKey] : undefined;
+                    const keyImg = c.imgKey ? imgMap[c.imgKey] : undefined;
                     const fallbackKey = fallbackList[idx % fallbackList.length];
-                    return { ...c, img: img || imgMap[fallbackKey] || imgMap.Logo };
+                    const fallback = keyImg || imgMap[fallbackKey] || imgMap.Logo;
+                    return { ...c, img: resolveImage(c.image, fallback) };
                 });
                 setCompanies(withImg);
                 setError(null);
@@ -95,7 +103,12 @@ function Information() {
                     {pageData.map((company) => (
                         <article key={company.id} className={styles.card}>
                             <div className={styles.cardImageWrap}>
-                                <img className={styles.cardImage} src={company.img} alt={company.name} />
+                                <img
+                                    className={styles.cardImage}
+                                    src={company.img}
+                                    alt={company.name}
+                                    onError={(e) => { (e.currentTarget as HTMLImageElement).src = imgMap.Logo; }}
+                                />
                             </div>
                             <div className={styles.cardBody}>
                                 <h3 className={styles.cardTitle}>

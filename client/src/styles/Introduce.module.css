@@ -27,7 +27,7 @@
 
 h1 {
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 84px;
+    font-size: 100px;
     line-height: 1.02;
     /* tighter lines so phrases sit closer */
     margin: 6px 0 18px;
@@ -59,7 +59,7 @@ h1 {
 }
 
 .follow p {
-    color: #666;
+    color: black;
     margin-bottom: 10px;
 }
 
@@ -94,9 +94,26 @@ h1 {
     height: auto;
 }
 
+.edit {
+    font-size: 80px;
+    font-weight: 700;
+    line-height: 92px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif
+}
+
+.followText {
+    margin-bottom: 10px !important;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.follow {
+    color: black;
+}
+
 @media (max-width: 992px) {
     h1 {
-        font-size: 64px;
+        font-size: 76px;
     }
 
     .container {
@@ -118,7 +135,7 @@ h1 {
     }
 
     h1 {
-        font-size: 48px;
+        font-size: 56px;
     }
 
     .brands img {

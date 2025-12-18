@@ -10,9 +10,11 @@ import Information from "../pages/Information.tsx";
 import CompanyDetail from "../pages/CompanyDetail.tsx";
 import CheckTicket from "../pages/CheckTicket.tsx";
 import RoutePage from "../pages/RoutePage.tsx";
+import PostRoute from "../pages/PostRoute.tsx";
 import Auth from "../pages/Auth.tsx";
 import Profile from "../pages/Profile.tsx";
 import AdminPage from "../pages/AdminPage.tsx";
+import ProtectedRoute from "../components/ProtectedRoute";
 import Homepage from "../pages/Homepage.tsx";
 
 const router = createBrowserRouter([
@@ -68,6 +70,10 @@ const router = createBrowserRouter([
     path: "/routes",
     element: <RoutePage />,
   },
+  {
+    path: "/post-route/:id",
+    element: <PostRoute />,
+  },
 
   {
     path: "/login",
@@ -79,7 +85,11 @@ const router = createBrowserRouter([
   },
   {
     path: "/admin",
-    element: <AdminPage />,
+    element: (
+      <ProtectedRoute>
+        <AdminPage />
+      </ProtectedRoute>
+    ),
   },
 ]);
 
