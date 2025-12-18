@@ -68,37 +68,73 @@
       "updated_at": "2025-01-01"
     },
     {
-      "id": "5bb0",
-      "first_name": "Đỗ Hoàng",
-      "last_name": "Anh",
+      "first_name": "Anh",
+      "last_name": "Đỗ Hoàng",
       "email": "dohoanganh.russia@gmail.com",
-      "password": "123456",
       "phone": "0366687388",
+      "password": "1",
       "status": "active",
-      "created_at": "2025-12-10",
-      "updated_at": "2025-12-10"
+      "created_at": "2025-12-17",
+      "updated_at": "2025-12-17",
+      "id": 2,
+      "avatar": "https://res.cloudinary.com/dldtbezyz/image/upload/v1765980003/xqalijdvgufl7bbvjmko.jpg"
     },
     {
-      "id": "b187",
-      "first_name": "Nguyễn Đình",
-      "last_name": "Sơn",
+      "first_name": "Anh",
+      "last_name": "Nguyễn Đức",
+      "email": "ducanhcualo@gmail.com",
+      "phone": "0333666888",
+      "password": "123456",
+      "status": "active",
+      "created_at": "2025-12-17",
+      "updated_at": "2025-12-17",
+      "id": 3,
+      "avatar": "https://res.cloudinary.com/dldtbezyz/image/upload/v1765980580/qdwvdinbf7e7lalgcc6i.jpg"
+    },
+    {
+      "first_name": "Sơn",
+      "last_name": "Nguyễn ĐÌnh",
       "email": "Son@gmail.com",
-      "password": "12",
+      "phone": "0987654321",
+      "password": "123456",
+      "status": "active",
+      "created_at": "2025-12-17",
+      "updated_at": "2025-12-17",
+      "id": 4,
+      "avatar": "https://res.cloudinary.com/dldtbezyz/image/upload/v1765980439/dz4wi6ksc7sfa1brimvc.png"
+    },
+    {
+      "first_name": "Huy",
+      "last_name": "Đinh Quang",
+      "email": "Huy@gmail.com",
+      "phone": "1234567890",
+      "password": "1",
+      "status": "active",
+      "created_at": "2025-12-17",
+      "updated_at": "2025-12-17",
+      "id": 5
+    },
+    {
+      "first_name": "Trung",
+      "last_name": "Nguyễn Việt",
+      "email": "Trung@gmail.com",
       "phone": "0213456789",
+      "password": "1",
       "status": "active",
       "created_at": "2025-12-10",
       "updated_at": "2025-12-10"
     },
     {
-      "id": "a27e",
-      "first_name": "Nguyễn",
-      "last_name": "Sơn",
-      "email": "sonseo15072006@gmail.com",
-      "password": "Son1572006",
-      "phone": "0812013822",
+      "first_name": "Việt Trung",
+      "last_name": "Nguyễn",
+      "email": "vtrungdzvcl123@gmail.com",
+      "phone": "0336187077",
+      "password": "trung123",
       "status": "active",
-      "created_at": "2025-12-12",
-      "updated_at": "2025-12-12"
+      "created_at": "2025-12-17",
+      "updated_at": "2025-12-17",
+      "id": 2,
+      "avatar": "https://res.cloudinary.com/dldtbezyz/image/upload/v1765933992/kgwsvtemwwiqog4531tn.png"
     }
   ],
   "roles": [
@@ -122,9 +158,19 @@
       "role_id": 2
     },
     {
-      "id": "c707",
-      "user_id": "d0d1",
-      "role_id": 1
+      "user_id": 2,
+      "role_id": 1,
+      "id": 2
+    },
+    {
+      "user_id": 3,
+      "role_id": 1,
+      "id": 3
+    },
+    {
+      "user_id": 4,
+      "role_id": 1,
+      "id": 4
     },
     {
       "id": "67c0",
@@ -132,9 +178,9 @@
       "role_id": 1
     },
     {
-      "id": "fc07",
-      "user_id": "a27e",
-      "role_id": 1
+      "user_id": 2,
+      "role_id": 1,
+      "id": 2
     }
   ],
   "stations": [
@@ -320,6 +366,18 @@
       "status": "active",
       "description": "136 Mai Thúc Loan",
       "id": "PT7WcR5"
+    },
+    {
+      "name": "Nhà văn Văn Minh",
+      "email": "ducanhcualo2403@gmail.com",
+      "phone": "0393189244",
+      "address": "Nghệ An",
+      "description": "136 Mai Thúc Loan",
+      "image": "https://www.google.com/search?q=%E1%BA%A3nh+ronaldo&oq=%E1%BA%A3nh+ronaldo&gs_lcrp=EgZjaHJvbWUyCQgAEEUYORiABDIMCAEQABhDGIAEGIoFMgwIAhAAGEMYgAQYigUyBwgDEAAYgAQyBwgEEAAYgAQyBwgFEAAYgAQyDAgGEAAYQxiABBiKBTIHCAcQABiABDIHCAgQABiABDIHCAkQABiPAtIBCDI4MjFqMGo3qAIAsAIA&sourceid=chrome&ie=UTF-8#sv=CAMSZxowKg51VW1yc3J1ZUpRZU5ZTTIOdVVtcnNydWVKUWVOWU06DmtQeFF1ckVkUFB0TW9NIAQqLwobX3ZsQkRhYXZ0REtLYzAta1AyWnJ3OEFzXzYyEg51VW1yc3J1ZUpRZU5ZTRgAMAEYByDaz5OBBTACSgoIARACGAIgAigC",
+      "licenseNumber": "GPLX-123879",
+      "licenseExpiry": "2025-12-17",
+      "status": "active",
+      "id": "r6e8KIc"
     }
   ],
   "vehicles": [
@@ -3140,7 +3198,127 @@
       "comment": "Thanh toán nhanh gọn, nhận vé ngay trên điện thoại.",
       "avatarKey": "avatar4",
       "approved": true
+    },
+    {
+      "name": "Đức Anh",
+      "country": "Việt Nam",
+      "rating": 4,
+      "comment": "Em yêu nhà xe",
+      "approved": false,
+      "createdAt": "2025-12-17T15:44:56.383Z",
+      "id": 5
+    },
+    {
+      "name": "Đức Anh",
+      "country": "Việt Nam",
+      "rating": 5,
+      "comment": "Em yêu nhà xe",
+      "approved": false,
+      "createdAt": "2025-12-17T15:49:44.386Z",
+      "id": 6
+    },
+    {
+      "name": "Đức Anh",
+      "country": "Việt Nam",
+      "rating": 5,
+      "comment": "Em yêu nhà xe",
+      "approved": false,
+      "createdAt": "2025-12-17T15:55:46.429Z",
+      "id": 7
+    },
+    {
+      "name": "Son",
+      "country": "Việt Nam",
+      "rating": 5,
+      "comment": "Goodddd",
+      "approved": false,
+      "createdAt": "2025-12-17T15:56:47.080Z",
+      "id": 8
+    },
+    {
+      "name": "Huy Scubidu",
+      "country": "Việt Nam",
+      "rating": 4,
+      "comment": "Huy ăn lonzn",
+      "approved": false,
+      "createdAt": "2025-12-18T00:01:17.720Z",
+      "id": 9
+    },
+    {
+      "name": "Trung",
+      "country": "Việt Nam",
+      "rating": 5,
+      "comment": "Dịch vụ tốt 10/10",
+      "approved": false,
+      "createdAt": "2025-12-18T00:08:06.164Z",
+      "id": 10
+    },
+    {
+      "name": "Trung",
+      "country": "Việt Nam",
+      "rating": 5,
+      "comment": "Đức Anh Cửa Lò",
+      "approved": false,
+      "createdAt": "2025-12-18T00:09:06.565Z",
+      "id": 11
     }
   ],
-  "contacts": []
+  "contacts": [
+    {
+      "fullName": "Đức Anh",
+      "email": "ducanhcualo2403@gmail.com",
+      "phone": "0393189244",
+      "subject": "Em yêu nhà xe",
+      "createdAt": "2025-12-17T15:44:56.383Z",
+      "id": 1
+    },
+    {
+      "fullName": "Đức Anh",
+      "email": "ducanhcualo2403@gmail.com",
+      "phone": "0393189244",
+      "subject": "Em yêu nhà xe",
+      "createdAt": "2025-12-17T15:49:44.386Z",
+      "id": 2
+    },
+    {
+      "fullName": "Đức Anh",
+      "email": "ducanhcualo2403@gmail.com",
+      "phone": "0393189244",
+      "subject": "Em yêu nhà xe",
+      "createdAt": "2025-12-17T15:55:46.429Z",
+      "id": 3
+    },
+    {
+      "fullName": "Son",
+      "email": "sonseo15072006@gmail.com",
+      "phone": "0373249177",
+      "subject": "Goodddd",
+      "createdAt": "2025-12-17T15:56:47.080Z",
+      "id": 4
+    },
+    {
+      "fullName": "Huy Scubidu",
+      "email": "quanghuy432006@gmail.com",
+      "phone": "0393189244",
+      "subject": "Huy ăn lonzn",
+      "createdAt": "2025-12-18T00:01:17.720Z",
+      "id": 5
+    },
+    {
+      "fullName": "Trung",
+      "email": "vtrungdzvcl250906@gmail.com",
+      "phone": "0393189244",
+      "subject": "Dịch vụ tốt 10/10",
+      "createdAt": "2025-12-18T00:08:06.164Z",
+      "id": 6
+    },
+    {
+      "fullName": "Trung",
+      "email": "dvnjg250906@gmail.com",
+      "phone": "0373249177",
+      "subject": "Đức Anh Cửa Lò",
+      "createdAt": "2025-12-18T00:09:06.565Z",
+      "id": 7
+    }
+  ]
 }

@@ -69,7 +69,12 @@ export default function CompanyDetail() {
 
                         {company.image && (
                             <figure style={{ margin: "16px 0", borderRadius: 12, overflow: "hidden", border: "1px solid #E5E7EB" }}>
-                                <img src={company.image} alt={company.name} style={{ width: "100%", display: "block", maxHeight: 360, objectFit: "cover" }} />
+                                <img
+                                    src={company.image}
+                                    alt={company.name}
+                                    style={{ width: "100%", display: "block", maxHeight: 360, objectFit: "cover" }}
+                                    onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
+                                />
                             </figure>
                         )}
 
