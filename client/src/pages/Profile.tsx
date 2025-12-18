@@ -90,6 +90,7 @@ function Profile() {
     newPassword: "",
     confirmPassword: "",
   });
+  const [showOldPassword, setShowOldPassword] = useState(false);
 
   useEffect(() => {
     const raw = localStorage.getItem("currentUser");
@@ -105,6 +106,7 @@ function Profile() {
       return;
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let parsed: any;
     try {
       parsed = JSON.parse(raw);
@@ -154,6 +156,13 @@ function Profile() {
           phone: data.phone || "",
           status: data.status || "",
         });
+        // Prefill current password so user can see it and use when changing
+        setPasswordForm({
+          oldPassword: data.password || "",
+          newPassword: "",
+          confirmPassword: "",
+        });
+        setShowOldPassword(false);
       } catch (error) {
         console.error("Lỗi load user profile", error);
         Swal.fire({
@@ -168,6 +177,7 @@ function Profile() {
     fetchUser();
   }, []);
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   function handleInfoChange(e: any) {
     const name = e.target.name as keyof typeof infoForm;
     const value = e.target.value as string;
@@ -177,6 +187,7 @@ function Profile() {
     }));
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   function handleFileChange(e: any) {
     const f = e.target.files && e.target.files[0];
     if (f) {
@@ -184,6 +195,7 @@ function Profile() {
       if (previousObjectUrlRef.current) {
         try {
           URL.revokeObjectURL(previousObjectUrlRef.current);
+          // eslint-disable-next-line no-empty
         } catch {}
         previousObjectUrlRef.current = null;
       }
@@ -260,6 +272,7 @@ function Profile() {
       if (previousObjectUrlRef.current) {
         try {
           URL.revokeObjectURL(previousObjectUrlRef.current);
+          // eslint-disable-next-line no-empty
         } catch {}
         previousObjectUrlRef.current = null;
       }
@@ -271,6 +284,13 @@ function Profile() {
           const parsed = JSON.parse(raw);
           const updated = { ...parsed, avatar: finalUrl };
           localStorage.setItem("currentUser", JSON.stringify(updated));
+          try {
+            window.dispatchEvent(
+              new CustomEvent("currentUserChanged", { detail: updated })
+            );
+            // eslint-disable-next-line no-empty
+          } catch {}
+          // eslint-disable-next-line no-empty
         } catch {}
       }
 
@@ -306,6 +326,7 @@ function Profile() {
       if (previousObjectUrlRef.current) {
         try {
           URL.revokeObjectURL(previousObjectUrlRef.current);
+          // eslint-disable-next-line no-empty
         } catch {}
         previousObjectUrlRef.current = null;
       }
@@ -317,6 +338,13 @@ function Profile() {
           const parsed = JSON.parse(raw);
           const updated = { ...parsed, avatar: "" };
           localStorage.setItem("currentUser", JSON.stringify(updated));
+          try {
+            window.dispatchEvent(
+              new CustomEvent("currentUserChanged", { detail: updated })
+            );
+            // eslint-disable-next-line no-empty
+          } catch {}
+          // eslint-disable-next-line no-empty
         } catch {}
       }
 
@@ -327,6 +355,7 @@ function Profile() {
     }
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   function handlePasswordChange(e: any) {
     const name = e.target.name as keyof typeof passwordForm;
     const value = e.target.value as string;
@@ -336,6 +365,7 @@ function Profile() {
     }));
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   async function handleInfoSubmit(e: any) {
     e.preventDefault();
     if (!userData) return;
@@ -401,6 +431,13 @@ function Profile() {
             status,
           };
           localStorage.setItem("currentUser", JSON.stringify(updated));
+          try {
+            window.dispatchEvent(
+              new CustomEvent("currentUserChanged", { detail: updated })
+            );
+            // eslint-disable-next-line no-empty
+          } catch {}
+          // eslint-disable-next-line no-empty
         } catch {}
       }
 
@@ -411,6 +448,7 @@ function Profile() {
     }
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   async function handlePasswordSubmit(e: any) {
     e.preventDefault();
     if (!userData) return;
@@ -522,6 +560,7 @@ function Profile() {
 
               <div className="avatar-controls">
                 <input
+                  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
                   //@ts-ignore
                   ref={(el) => (fileInputRef.current = el)}
                   type="file"
@@ -649,14 +688,37 @@ function Profile() {
                 <label className="profile-label" htmlFor="oldPassword">
                   Mật khẩu hiện tại
                 </label>
-                <input
-                  id="oldPassword"
-                  name="oldPassword"
-                  className="profile-input"
-                  type="password"
-                  value={passwordForm.oldPassword}
-                  onChange={handlePasswordChange}
-                />
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <input
+                    id="oldPassword"
+                    name="oldPassword"
+                    className="profile-input"
+                    type={showOldPassword ? "text" : "password"}
+                    value={passwordForm.oldPassword}
+                    onChange={handlePasswordChange}
+                    style={{ flex: 1 }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowOldPassword((v) => !v)}
+                    aria-label={
+                      showOldPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"
+                    }
+                    style={{
+                      background: "transparent",
+                      border: "none",
+                      cursor: "pointer",
+                      fontSize: 18,
+                      color: "#374151",
+                    }}
+                  >
+                    {showOldPassword ? (
+                      <i className="fa-regular fa-eye-slash" />
+                    ) : (
+                      <i className="fa-regular fa-eye" />
+                    )}
+                  </button>
+                </div>
               </div>
 
               <div className="profile-form-group">
