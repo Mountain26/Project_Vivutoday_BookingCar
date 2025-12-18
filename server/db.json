@@ -65,10 +65,20 @@
       "phone": "0213456789",
       "password": "1",
       "status": "active",
-      "avatar": "https://res.cloudinary.com/dldtbezyz/image/upload/v1765982692/ljwha0bchohyszng3w2b.jpg",
+      "created_at": "2025-12-10",
+      "updated_at": "2025-12-10"
+    },
+    {
+      "first_name": "Việt Trung",
+      "last_name": "Nguyễn",
+      "email": "vtrungdzvcl123@gmail.com",
+      "phone": "0336187077",
+      "password": "trung123",
+      "status": "active",
       "created_at": "2025-12-17",
       "updated_at": "2025-12-17",
-      "id": 6
+      "id": 2,
+      "avatar": "https://res.cloudinary.com/dldtbezyz/image/upload/v1765933992/kgwsvtemwwiqog4531tn.png"
     }
   ],
   "roles": [
@@ -107,14 +117,14 @@
       "id": 4
     },
     {
-      "user_id": 5,
-      "role_id": 1,
-      "id": 5
+      "id": "67c0",
+      "user_id": "b187",
+      "role_id": 1
     },
     {
-      "user_id": 6,
+      "user_id": 2,
       "role_id": 1,
-      "id": 6
+      "id": 2
     }
   ],
   "stations": [

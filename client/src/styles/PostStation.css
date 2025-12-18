@@ -3,6 +3,11 @@
   padding-top: 24px;
   padding-bottom: 40px;
   margin: 0 auto;
+  /* shift content slightly to the right for visual balance on desktop */
+  transform: translateX(250px);
+  /* promote to its own layer for smoother transform */
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0) translateX(250px);
   display: block;
 }
 
@@ -18,7 +23,7 @@
   width: 100%;
   margin: 24px 0;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start; /* align image left within content block */
   align-items: center;
 }
 
@@ -32,20 +37,34 @@
   object-fit: cover;
   display: block;
   border: none; /* remove frame around image */
+  margin: 0; /* align left within content block */
 }
 
-/* Make headings centered for a clean, balanced look */
+/* Headings centered within content */
 .content-wrapper .section-title,
 .content-wrapper .sub-title,
 .content-wrapper .item-title {
   text-align: center;
 }
 
+/* Ensure headings occupy same max-width as paragraphs and align their text to the left
+   so bold lines start at the same horizontal position as paragraph text and images. */
+.content-wrapper .section-title,
+.content-wrapper .sub-title,
+.content-wrapper .item-title,
+.content-wrapper h3,
+.content-wrapper h4,
+.content-wrapper h5 {
+  max-width: 760px;
+  margin: 0 0 12px 0;
+  text-align: left; /* keep bold headings left-aligned inside centered content block */
+}
+
 /* Paragraphs remain readable but centered block-wise */
 .content-wrapper p {
   max-width: 760px;
-  margin: 0 auto 12px;
-  text-align: justify;
+  margin: 0 0 12px 0;
+  text-align: left; /* left-align paragraphs so text edges match image edges */
   line-height: 1.6;
 }
 
@@ -59,6 +78,10 @@
   }
   .hero-title {
     font-size: 20px;
+  }
+  /* remove shift on small screens to avoid horizontal overflow */
+  .content-wrapper {
+    transform: none;
   }
 }
 
