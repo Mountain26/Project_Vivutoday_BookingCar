@@ -12,23 +12,58 @@
       "updated_at": "2025-01-01"
     },
     {
-      "id": "5bb0",
-      "first_name": "Đỗ Hoàng",
-      "last_name": "Anh",
+      "first_name": "Anh",
+      "last_name": "Đỗ Hoàng",
       "email": "dohoanganh.russia@gmail.com",
-      "password": "123456",
       "phone": "0366687388",
+      "password": "1",
       "status": "active",
-      "created_at": "2025-12-10",
-      "updated_at": "2025-12-10"
+      "created_at": "2025-12-17",
+      "updated_at": "2025-12-17",
+      "id": 2,
+      "avatar": "https://res.cloudinary.com/dldtbezyz/image/upload/v1765980003/xqalijdvgufl7bbvjmko.jpg"
     },
     {
-      "id": "b187",
-      "first_name": "Nguyễn Đình",
-      "last_name": "Sơn",
+      "first_name": "Anh",
+      "last_name": "Nguyễn Đức",
+      "email": "ducanhcualo@gmail.com",
+      "phone": "0333666888",
+      "password": "123456",
+      "status": "active",
+      "created_at": "2025-12-17",
+      "updated_at": "2025-12-17",
+      "id": 3,
+      "avatar": "https://res.cloudinary.com/dldtbezyz/image/upload/v1765980580/qdwvdinbf7e7lalgcc6i.jpg"
+    },
+    {
+      "first_name": "Sơn",
+      "last_name": "Nguyễn ĐÌnh",
       "email": "Son@gmail.com",
-      "password": "12",
+      "phone": "0987654321",
+      "password": "123456",
+      "status": "active",
+      "created_at": "2025-12-17",
+      "updated_at": "2025-12-17",
+      "id": 4,
+      "avatar": "https://res.cloudinary.com/dldtbezyz/image/upload/v1765980439/dz4wi6ksc7sfa1brimvc.png"
+    },
+    {
+      "first_name": "Huy",
+      "last_name": "Đinh Quang",
+      "email": "Huy@gmail.com",
+      "phone": "1234567890",
+      "password": "1",
+      "status": "active",
+      "created_at": "2025-12-17",
+      "updated_at": "2025-12-17",
+      "id": 5
+    },
+    {
+      "first_name": "Trung",
+      "last_name": "Nguyễn Việt",
+      "email": "Trung@gmail.com",
       "phone": "0213456789",
+      "password": "1",
       "status": "active",
       "created_at": "2025-12-10",
       "updated_at": "2025-12-10"
@@ -67,9 +102,19 @@
       "role_id": 2
     },
     {
-      "id": "c707",
-      "user_id": "d0d1",
-      "role_id": 1
+      "user_id": 2,
+      "role_id": 1,
+      "id": 2
+    },
+    {
+      "user_id": 3,
+      "role_id": 1,
+      "id": 3
+    },
+    {
+      "user_id": 4,
+      "role_id": 1,
+      "id": 4
     },
     {
       "id": "67c0",
@@ -195,6 +240,7 @@
       "email": "info@phuonghuy.vn",
       "phone": "0900 000 001",
       "address": "Hà Nội",
+      "description": "123 Phố Huế, Hai Bà Trưng, Hà Nội",
       "licenseNumber": "GPKD-001234",
       "licenseExpiry": "2026-12-31",
       "status": "active"
@@ -205,6 +251,7 @@
       "email": "contact@hoanganh.vn",
       "phone": "0900 000 002",
       "address": "Hải Phòng",
+      "description": "25 Lạch Tray, Ngô Quyền, Hải Phòng",
       "licenseNumber": "GPKD-001235",
       "licenseExpiry": "2026-11-30",
       "status": "active"
@@ -215,6 +262,7 @@
       "email": "support@anhhuy.vn",
       "phone": "0900 000 003",
       "address": "Hải Phòng",
+      "description": "102 Trần Phú, Ngô Quyền, Hải Phòng",
       "licenseNumber": "GPKD-001236",
       "licenseExpiry": "2025-10-15",
       "status": "active"
@@ -225,6 +273,7 @@
       "email": "info@catbaexpress.vn",
       "phone": "0900 000 004",
       "address": "Hải Phòng",
+      "description": "12 Bến Bính, Hồng Bàng, Hải Phòng",
       "licenseNumber": "GPKD-001237",
       "licenseExpiry": "2025-09-01",
       "status": "inactive"
@@ -235,6 +284,7 @@
       "email": "info@bangphan.vn",
       "phone": "0900 000 005",
       "address": "Hà Nội",
+      "description": "45 Trần Duy Hưng, Cầu Giấy, Hà Nội",
       "licenseNumber": "GPKD-001238",
       "licenseExpiry": "2025-08-20",
       "status": "active"
@@ -245,9 +295,21 @@
       "email": "info@hoanglong.vn",
       "phone": "0900 000 006",
       "address": "Hà Nội",
+      "description": "56 Nguyễn Trãi, Thanh Xuân, Hà Nội",
       "licenseNumber": "GPKD-001239",
       "licenseExpiry": "2026-01-31",
       "status": "active"
+    },
+    {
+      "name": "Nhà Xe Văn Minh",
+      "email": "ducanhcualo2403@gmail.com",
+      "phone": "0393189244",
+      "address": "Cửa Lò Nghệ An",
+      "licenseNumber": "GPKD-1231283",
+      "licenseExpiry": "2025-12-17",
+      "status": "active",
+      "description": "136 Mai Thúc Loan",
+      "id": "PT7WcR5"
     }
   ],
   "vehicles": [
@@ -316,6 +378,139 @@
         "Chăn mền",
         "Nước suối",
         "Điều hoà"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "6",
+      "companyId": 6,
+      "name": "Ghế ngồi",
+      "seatCount": 45,
+      "vip": false,
+      "plate": "51K-334.22",
+      "amenities": [
+        "Điều hoà"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "7",
+      "companyId": 6,
+      "name": "Ghế ngồi chất lượng cao",
+      "seatCount": 40,
+      "vip": false,
+      "plate": "51G-112.23",
+      "amenities": [
+        "Ghế ngả",
+        "Điều hoà"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "8",
+      "companyId": 2,
+      "name": "Limousine 16 chỗ VIP",
+      "seatCount": 16,
+      "vip": true,
+      "plate": "15C-678.90",
+      "amenities": [
+        "Ghế massage",
+        "Wi-Fi",
+        "Điều hoà"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "9",
+      "companyId": 1,
+      "name": "Limousine 12 chỗ",
+      "seatCount": 12,
+      "vip": true,
+      "plate": "29F-555.66",
+      "amenities": [
+        "Wi-Fi",
+        "Sạc USB",
+        "Điều hoà"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "10",
+      "companyId": 3,
+      "name": "Giường nằm cao cấp",
+      "seatCount": 34,
+      "vip": true,
+      "plate": "88C-999.00",
+      "amenities": [
+        "Rèm riêng",
+        "Chăn mền",
+        "Wi-Fi"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "11",
+      "companyId": 5,
+      "name": "Ghế ngồi 28 chỗ",
+      "seatCount": 28,
+      "vip": false,
+      "plate": "30B-456.78",
+      "amenities": [
+        "Điều hoà",
+        "TV"
+      ],
+      "status": "maintenance"
+    },
+    {
+      "id": "12",
+      "companyId": 6,
+      "name": "Ghế ngồi 50 chỗ",
+      "seatCount": 50,
+      "vip": false,
+      "plate": "29E-333.44",
+      "amenities": [
+        "Điều hoà",
+        "Ổ cắm điện"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "13",
+      "companyId": 2,
+      "name": "Limousine VIP 20 chỗ",
+      "seatCount": 20,
+      "vip": true,
+      "plate": "15D-222.11",
+      "amenities": [
+        "Ghế massage",
+        "Wi-Fi",
+        "Sạc USB"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "14",
+      "companyId": 1,
+      "name": "Mini Bus 16 chỗ",
+      "seatCount": 16,
+      "vip": false,
+      "plate": "30C-777.88",
+      "amenities": [
+        "Điều hoà",
+        "Nước suối"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "15",
+      "companyId": 3,
+      "name": "Coach Bus 40 chỗ",
+      "seatCount": 40,
+      "vip": false,
+      "plate": "51H-998.77",
+      "amenities": [
+        "Điều hoà",
+        "Toilet"
       ],
       "status": "active"
     },
@@ -390,36 +585,6 @@
       "status": "active"
     },
     {
-      "id": "6",
-      "routeId": 4,
-      "companyId": 6,
-      "vehicleId": 7,
-      "date": "2025-12-14",
-      "routeName": "Hà Nội - Hà Nội",
-      "companyName": "Hoàng Long",
-      "vehiclePlate": "51F-765.43",
-      "departureTime": "06:00",
-      "arrivalTime": "08:30",
-      "standardPrice": 150000,
-      "vipPrice": 220000,
-      "status": "active"
-    },
-    {
-      "id": "7",
-      "routeId": 4,
-      "companyId": 6,
-      "vehicleId": 7,
-      "date": "2025-12-14",
-      "routeName": "Hà Nội - Hà Nội",
-      "companyName": "Hoàng Long",
-      "vehiclePlate": "51G-112.23",
-      "departureTime": "09:30",
-      "arrivalTime": "12:00",
-      "standardPrice": 210000,
-      "vipPrice": 280000,
-      "status": "active"
-    },
-    {
       "id": "8",
       "routeId": 5,
       "companyId": 5,
@@ -447,21 +612,6 @@
       "arrivalTime": "18:10",
       "standardPrice": 185000,
       "vipPrice": 260000,
-      "status": "active"
-    },
-    {
-      "id": "10",
-      "routeId": 4,
-      "companyId": 6,
-      "vehicleId": 6,
-      "date": "2025-12-14",
-      "routeName": "Hà Nội - Hà Nội",
-      "companyName": "Hoàng Long",
-      "vehiclePlate": "51K-334.22",
-      "departureTime": "19:00",
-      "arrivalTime": "21:30",
-      "standardPrice": 240000,
-      "vipPrice": 320000,
       "status": "active"
     },
     {
@@ -523,81 +673,6 @@
       "standardPrice": 230000,
       "vipPrice": 320000,
       "status": "active"
-    },
-    {
-      "id": "15",
-      "routeId": 8,
-      "companyId": 3,
-      "vehicleId": 3,
-      "date": "2025-12-14",
-      "routeName": "Hà Nội - Vũng Tàu",
-      "companyName": "Anh Huy",
-      "vehiclePlate": "88C-999.00",
-      "departureTime": "07:00",
-      "arrivalTime": "10:00",
-      "standardPrice": 180000,
-      "vipPrice": 260000,
-      "status": "active"
-    },
-    {
-      "id": "16",
-      "routeId": 8,
-      "companyId": 6,
-      "vehicleId": 6,
-      "date": "2025-12-14",
-      "routeName": "Hà Nội - Vũng Tàu",
-      "companyName": "Hoàng Long",
-      "vehiclePlate": "89D-111.22",
-      "departureTime": "12:00",
-      "arrivalTime": "15:00",
-      "standardPrice": 190000,
-      "vipPrice": 280000,
-      "status": "active"
-    },
-    {
-      "id": "17",
-      "routeId": 9,
-      "companyId": 6,
-      "vehicleId": 7,
-      "date": "2025-12-14",
-      "routeName": "Hà Nội - Hà Nội",
-      "companyName": "Hoàng Long",
-      "vehiclePlate": "29E-333.44",
-      "departureTime": "10:30",
-      "arrivalTime": "12:00",
-      "standardPrice": 150000,
-      "vipPrice": 220000,
-      "status": "active"
-    },
-    {
-      "id": "18",
-      "routeId": 9,
-      "companyId": 1,
-      "vehicleId": 1,
-      "date": "2025-12-14",
-      "routeName": "Hà Nội - Hà Nội",
-      "companyName": "Phương Huy",
-      "vehiclePlate": "29F-555.66",
-      "departureTime": "16:00",
-      "arrivalTime": "17:30",
-      "standardPrice": 160000,
-      "vipPrice": 240000,
-      "status": "active"
-    },
-    {
-      "id": "3370",
-      "routeName": "",
-      "routeId": "1",
-      "vehicleId": "1",
-      "vehiclePlate": "30A-001.23",
-      "companyId": "1",
-      "companyName": "Phương Huy",
-      "departureTime": "17:51",
-      "arrivalTime": "05:51",
-      "standardPrice": 198000,
-      "vipPrice": 242000,
-      "status": "active",
-      "date": "2025-12-14"
     }
   ],
   "seatMaps": [
@@ -648,16 +723,16 @@
           "id": "S1-3",
           "label": "S1-3",
           "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
+          "status": "booked",
+          "heldByTicketId": "23737991-c8b1-449d-a603-f1aa7293b3c2",
           "holdExpiresAt": null
         },
         {
           "id": "A2",
           "label": "A2",
           "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
+          "status": "booked",
+          "heldByTicketId": "cc8457cc-11a1-4eee-9ec5-a79268cbf7cf",
           "holdExpiresAt": null
         },
         {
@@ -672,8 +747,8 @@
           "id": "S2-3",
           "label": "S2-3",
           "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
+          "status": "booked",
+          "heldByTicketId": "23737991-c8b1-449d-a603-f1aa7293b3c2",
           "holdExpiresAt": null
         },
         {
@@ -696,16 +771,16 @@
           "id": "S3-3",
           "label": "S3-3",
           "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
+          "status": "booked",
+          "heldByTicketId": "fc6eab36-882a-428f-8e2c-6a3b61e4fe0d",
           "holdExpiresAt": null
         },
         {
           "id": "S4-1",
           "label": "S4-1",
           "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
+          "status": "booked",
+          "heldByTicketId": "cc8457cc-11a1-4eee-9ec5-a79268cbf7cf",
           "holdExpiresAt": null
         },
         {
@@ -919,260 +994,8 @@
       ]
     },
     {
-      "id": "seatmap-schedule-4",
-      "scheduleId": "4",
-      "seatLayout": [
-        [
-          "A1",
-          "A2",
-          "A3",
-          "A4"
-        ],
-        [
-          "B1",
-          "B2",
-          "B3",
-          "B4"
-        ]
-      ],
-      "seatCatalog": [
-        {
-          "id": "A1",
-          "label": "A1",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A2",
-          "label": "A2",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A3",
-          "label": "A3",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A4",
-          "label": "A4",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B1",
-          "label": "B1",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B2",
-          "label": "B2",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B3",
-          "label": "B3",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B4",
-          "label": "B4",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        }
-      ]
-    },
-    {
       "id": "seatmap-schedule-5",
       "scheduleId": "5",
-      "seatLayout": [
-        [
-          "A1",
-          "A2",
-          "A3",
-          "A4"
-        ],
-        [
-          "B1",
-          "B2",
-          "B3",
-          "B4"
-        ]
-      ],
-      "seatCatalog": [
-        {
-          "id": "A1",
-          "label": "A1",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A2",
-          "label": "A2",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A3",
-          "label": "A3",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A4",
-          "label": "A4",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B1",
-          "label": "B1",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B2",
-          "label": "B2",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B3",
-          "label": "B3",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B4",
-          "label": "B4",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        }
-      ]
-    },
-    {
-      "id": "seatmap-schedule-6",
-      "scheduleId": "6",
-      "seatLayout": [
-        [
-          "A1",
-          "A2",
-          "A3",
-          "A4"
-        ],
-        [
-          "B1",
-          "B2",
-          "B3",
-          "B4"
-        ]
-      ],
-      "seatCatalog": [
-        {
-          "id": "A1",
-          "label": "A1",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A2",
-          "label": "A2",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A3",
-          "label": "A3",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A4",
-          "label": "A4",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B1",
-          "label": "B1",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B2",
-          "label": "B2",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B3",
-          "label": "B3",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B4",
-          "label": "B4",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        }
-      ]
-    },
-    {
-      "id": "seatmap-schedule-7",
-      "scheduleId": "7",
       "seatLayout": [
         [
           "A1",
@@ -1423,90 +1246,6 @@
       ]
     },
     {
-      "id": "seatmap-schedule-10",
-      "scheduleId": "10",
-      "seatLayout": [
-        [
-          "A1",
-          "A2",
-          "A3",
-          "A4"
-        ],
-        [
-          "B1",
-          "B2",
-          "B3",
-          "B4"
-        ]
-      ],
-      "seatCatalog": [
-        {
-          "id": "A1",
-          "label": "A1",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A2",
-          "label": "A2",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A3",
-          "label": "A3",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A4",
-          "label": "A4",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B1",
-          "label": "B1",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B2",
-          "label": "B2",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B3",
-          "label": "B3",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B4",
-          "label": "B4",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        }
-      ]
-    },
-    {
       "id": "seatmap-schedule-11",
       "scheduleId": "11",
       "seatLayout": [
@@ -1612,8 +1351,8 @@
           "id": "A1",
           "label": "A1",
           "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
+          "status": "booked",
+          "heldByTicketId": "9017596e-9487-4bce-870f-03de42070377",
           "holdExpiresAt": null
         },
         {
@@ -1644,16 +1383,16 @@
           "id": "B1",
           "label": "B1",
           "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
+          "status": "booked",
+          "heldByTicketId": "9017596e-9487-4bce-870f-03de42070377",
           "holdExpiresAt": null
         },
         {
           "id": "B2",
           "label": "B2",
           "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
+          "status": "booked",
+          "heldByTicketId": "9017596e-9487-4bce-870f-03de42070377",
           "holdExpiresAt": null
         },
         {
@@ -1696,8 +1435,8 @@
           "id": "A1",
           "label": "A1",
           "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
+          "status": "booked",
+          "heldByTicketId": "3cc9b99e-188b-4be1-80df-bf9bdcbb8783",
           "holdExpiresAt": null
         },
         {
@@ -1736,16 +1475,16 @@
           "id": "B2",
           "label": "B2",
           "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
+          "status": "booked",
+          "heldByTicketId": "bd19848a-eee8-4899-9d86-ac7fc5cb5343",
           "holdExpiresAt": null
         },
         {
           "id": "B3",
           "label": "B3",
           "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
+          "status": "booked",
+          "heldByTicketId": "bd19848a-eee8-4899-9d86-ac7fc5cb5343",
           "holdExpiresAt": null
         },
         {
@@ -1841,602 +1580,6 @@
           "holdExpiresAt": null
         }
       ]
-    },
-    {
-      "id": "seatmap-schedule-15",
-      "scheduleId": "15",
-      "seatLayout": [
-        [
-          "A1",
-          "A2",
-          "A3",
-          "A4"
-        ],
-        [
-          "B1",
-          "B2",
-          "B3",
-          "B4"
-        ]
-      ],
-      "seatCatalog": [
-        {
-          "id": "A1",
-          "label": "A1",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A2",
-          "label": "A2",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A3",
-          "label": "A3",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A4",
-          "label": "A4",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B1",
-          "label": "B1",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B2",
-          "label": "B2",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B3",
-          "label": "B3",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B4",
-          "label": "B4",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        }
-      ]
-    },
-    {
-      "id": "seatmap-schedule-16",
-      "scheduleId": "16",
-      "seatLayout": [
-        [
-          "A1",
-          "A2",
-          "A3",
-          "A4"
-        ],
-        [
-          "B1",
-          "B2",
-          "B3",
-          "B4"
-        ]
-      ],
-      "seatCatalog": [
-        {
-          "id": "A1",
-          "label": "A1",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A2",
-          "label": "A2",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A3",
-          "label": "A3",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A4",
-          "label": "A4",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B1",
-          "label": "B1",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B2",
-          "label": "B2",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B3",
-          "label": "B3",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B4",
-          "label": "B4",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        }
-      ]
-    },
-    {
-      "id": "seatmap-schedule-17",
-      "scheduleId": "17",
-      "seatLayout": [
-        [
-          "A1",
-          "A2",
-          "A3",
-          "A4"
-        ],
-        [
-          "B1",
-          "B2",
-          "B3",
-          "B4"
-        ]
-      ],
-      "seatCatalog": [
-        {
-          "id": "A1",
-          "label": "A1",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A2",
-          "label": "A2",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A3",
-          "label": "A3",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A4",
-          "label": "A4",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B1",
-          "label": "B1",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B2",
-          "label": "B2",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B3",
-          "label": "B3",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B4",
-          "label": "B4",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        }
-      ]
-    },
-    {
-      "id": "seatmap-schedule-18",
-      "scheduleId": "18",
-      "seatLayout": [
-        [
-          "A1",
-          "A2",
-          "A3",
-          "A4"
-        ],
-        [
-          "B1",
-          "B2",
-          "B3",
-          "B4"
-        ]
-      ],
-      "seatCatalog": [
-        {
-          "id": "A1",
-          "label": "A1",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A2",
-          "label": "A2",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A3",
-          "label": "A3",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A4",
-          "label": "A4",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B1",
-          "label": "B1",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B2",
-          "label": "B2",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B3",
-          "label": "B3",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B4",
-          "label": "B4",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        }
-      ]
-    },
-    {
-      "id": "seatmap-schedule-3370",
-      "scheduleId": "3370",
-      "seatLayout": [
-        [
-          "A1",
-          "A2",
-          "A3",
-          "A4"
-        ],
-        [
-          "B1",
-          "B2",
-          "B3",
-          "B4"
-        ]
-      ],
-      "seatCatalog": [
-        {
-          "id": "A1",
-          "label": "A1",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A2",
-          "label": "A2",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A3",
-          "label": "A3",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A4",
-          "label": "A4",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B1",
-          "label": "B1",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B2",
-          "label": "B2",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B3",
-          "label": "B3",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B4",
-          "label": "B4",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        }
-      ]
-    },
-    {
-      "id": "seatmap-schedule-hanoi-danang-20251212",
-      "scheduleId": "schedule-hanoi-danang-20251212",
-      "seatLayout": [
-        [
-          "B1",
-          "B2",
-          "B3",
-          "B4",
-          "B5",
-          "B6"
-        ],
-        [
-          "D1",
-          "D2",
-          "D3",
-          "D4",
-          "D5",
-          "D6"
-        ],
-        [
-          "F1",
-          "F2",
-          "F3",
-          "F4",
-          "F5",
-          "F6"
-        ]
-      ],
-      "seatCatalog": [
-        {
-          "id": "B1",
-          "label": "B1",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B2",
-          "label": "B2",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B3",
-          "label": "B3",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B4",
-          "label": "B4",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B5",
-          "label": "B5",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "B6",
-          "label": "B6",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "D1",
-          "label": "D1",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "D2",
-          "label": "D2",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "D3",
-          "label": "D3",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "D4",
-          "label": "D4",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "D5",
-          "label": "D5",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "D6",
-          "label": "D6",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "F1",
-          "label": "F1",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "F2",
-          "label": "F2",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "F3",
-          "label": "F3",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "F4",
-          "label": "F4",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "F5",
-          "label": "F5",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "F6",
-          "label": "F6",
-          "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        }
-      ]
     }
   ],
   "paymentMethods": [
@@ -2471,50 +1614,114 @@
   ],
   "payments": [
     {
-      "id": "payment-ticket-b1",
-      "ticketId": "ticket-b1-paid",
+      "id": "bd9a88c6-8018-4345-aabd-59d59db08b9b",
+      "ticketId": "bd19848a-eee8-4899-9d86-ac7fc5cb5343",
+      "paymentMethodId": "paypal",
+      "status": "success",
+      "amount": 440000,
+      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanPayPal",
+      "providerResult": null,
+      "createdAt": "2025-12-16T02:25:46.595Z",
+      "updatedAt": "2025-12-16T02:25:58.805Z"
+    },
+    {
+      "id": "bfdb504d-3f47-4ad6-9072-a4c83a96811e",
+      "ticketId": "3cc9b99e-188b-4be1-80df-bf9bdcbb8783",
       "paymentMethodId": "momo",
       "status": "success",
-      "amount": 250000,
+      "amount": 300000,
       "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanMoMo",
-      "providerResult": {
-        "transactionId": "MO123456789"
-      },
-      "createdAt": "2025-12-01T08:00:05.000Z",
-      "updatedAt": "2025-12-01T08:05:05.000Z"
-    },
-    {
-      "id": "f5da28fd-88c1-4290-807c-dc93419815c2",
-      "ticketId": "8f8c80d0-5861-4e1d-b895-d8ef158678b3",
-      "paymentMethodId": "shopeepay",
-      "status": "success",
-      "amount": 890000,
-      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanShopeePay",
       "providerResult": null,
-      "createdAt": "2025-12-15T00:05:36.157Z",
-      "updatedAt": "2025-12-15T00:06:06.721Z"
+      "createdAt": "2025-12-16T02:37:41.047Z",
+      "updatedAt": "2025-12-16T02:37:46.516Z"
     },
     {
-      "id": "c3799a03-e75d-4258-89f0-b24ad6a06e64",
-      "ticketId": "4f54fda6-8545-4f9a-84bb-01826e5a9edc",
-      "paymentMethodId": "shopeepay",
+      "id": "e76b0c33-7fc4-414c-87f4-daf8092b4c69",
+      "ticketId": "9017596e-9487-4bce-870f-03de42070377",
+      "paymentMethodId": "zalopay",
+      "status": "success",
+      "amount": 560000,
+      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanZaloPay",
+      "providerResult": null,
+      "createdAt": "2025-12-16T03:09:10.163Z",
+      "updatedAt": "2025-12-16T03:09:15.334Z"
+    },
+    {
+      "id": "0b26d87e-f9b5-4526-a3b1-747b2abd2611",
+      "ticketId": "23737991-c8b1-449d-a603-f1aa7293b3c2",
+      "paymentMethodId": "momo",
+      "status": "success",
+      "amount": 440000,
+      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanMoMo",
+      "providerResult": null,
+      "createdAt": "2025-12-16T03:23:14.916Z",
+      "updatedAt": "2025-12-16T03:23:19.198Z"
+    },
+    {
+      "id": "736d4c36-d6d9-4bf4-b233-97b352263e03",
+      "ticketId": "fc6eab36-882a-428f-8e2c-6a3b61e4fe0d",
+      "paymentMethodId": "momo",
+      "status": "success",
+      "amount": 220000,
+      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanMoMo",
+      "providerResult": null,
+      "createdAt": "2025-12-16T03:27:54.732Z",
+      "updatedAt": "2025-12-16T03:27:57.004Z"
+    },
+    {
+      "id": "3241e4c2-7e2b-415e-b717-c4a695928686",
+      "ticketId": "4059d92a-ef81-442c-a100-31cf3abd0754",
+      "paymentMethodId": "momo",
+      "status": "pending",
+      "amount": 220000,
+      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanMoMo",
+      "providerResult": null,
+      "createdAt": "2025-12-16T03:28:12.478Z",
+      "updatedAt": "2025-12-16T03:28:12.478Z"
+    },
+    {
+      "id": "4f39017a-323b-42a8-acb4-2ca98f67db44",
+      "ticketId": "cc8457cc-11a1-4eee-9ec5-a79268cbf7cf",
+      "paymentMethodId": "momo",
+      "status": "success",
+      "amount": 520000,
+      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanMoMo",
+      "providerResult": null,
+      "createdAt": "2025-12-16T03:33:05.999Z",
+      "updatedAt": "2025-12-16T03:33:08.382Z"
+    },
+    {
+      "id": "e41eec36-4521-45b7-9584-5e33b14d1479",
+      "ticketId": "6d1cb708-09d4-4ddf-b4e4-39225a9daa03",
+      "paymentMethodId": "momo",
       "status": "failed",
-      "amount": 570000,
-      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanShopeePay",
+      "amount": 440000,
+      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanMoMo",
       "providerResult": null,
-      "createdAt": "2025-12-15T00:17:39.047Z",
-      "updatedAt": "2025-12-15T00:17:43.218Z"
+      "createdAt": "2025-12-16T04:00:23.173Z",
+      "updatedAt": "2025-12-16T04:00:39.592Z"
     },
     {
-      "id": "48cc3b33-8a74-42f2-8b2b-a6d558c3baf6",
-      "ticketId": "e63f469a-3da6-43ba-8755-d376793df552",
-      "paymentMethodId": "shopeepay",
-      "status": "success",
-      "amount": 570000,
-      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanShopeePay",
+      "id": "8ed76578-1a62-4d33-b04a-2b9512b9e036",
+      "ticketId": "14f64141-5f30-45d3-b7f1-ee94ba52488e",
+      "paymentMethodId": "momo",
+      "status": "failed",
+      "amount": 600000,
+      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanMoMo",
       "providerResult": null,
-      "createdAt": "2025-12-15T00:17:49.762Z",
-      "updatedAt": "2025-12-15T00:17:52.415Z"
+      "createdAt": "2025-12-16T18:03:41.187Z",
+      "updatedAt": "2025-12-16T18:03:47.135Z"
+    },
+    {
+      "id": "f4c7e3e5-48b2-4d89-bb8d-b8489903d8cd",
+      "ticketId": "b8a71f82-39d7-402f-b260-ea102a79ad85",
+      "paymentMethodId": "momo",
+      "status": "failed",
+      "amount": 300000,
+      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanMoMo",
+      "providerResult": null,
+      "createdAt": "2025-12-16T19:49:40.455Z",
+      "updatedAt": "2025-12-16T19:49:43.913Z"
     }
   ],
   "tickets": [
@@ -2555,18 +1762,6 @@
       "reviews": 120
     },
     {
-      "id": "4",
-      "companyId": 4,
-      "vehicleId": 4,
-      "routeId": 3,
-      "scheduleId": 4,
-      "price": 350000,
-      "seatsLeft": 12,
-      "date": "2025-12-20",
-      "rating": 4.7,
-      "reviews": 540
-    },
-    {
       "id": "5",
       "companyId": 5,
       "vehicleId": 5,
@@ -2577,30 +1772,6 @@
       "date": "2025-12-20",
       "rating": 4.1,
       "reviews": 210
-    },
-    {
-      "id": "6",
-      "companyId": 6,
-      "vehicleId": 7,
-      "routeId": 4,
-      "scheduleId": 6,
-      "price": 150000,
-      "seatsLeft": 30,
-      "date": "2025-12-21",
-      "rating": 3.9,
-      "reviews": 65
-    },
-    {
-      "id": "7",
-      "companyId": 6,
-      "vehicleId": 7,
-      "routeId": 4,
-      "scheduleId": 7,
-      "price": 210000,
-      "seatsLeft": 18,
-      "date": "2025-12-21",
-      "rating": 4.2,
-      "reviews": 180
     },
     {
       "id": "8",
@@ -2625,54 +1796,6 @@
       "date": "2025-12-21",
       "rating": 4.1,
       "reviews": 140
-    },
-    {
-      "id": "10",
-      "companyId": 6,
-      "vehicleId": 6,
-      "routeId": 4,
-      "scheduleId": 10,
-      "price": 240000,
-      "seatsLeft": 4,
-      "date": "2025-12-21",
-      "rating": 4.5,
-      "reviews": 500
-    },
-    {
-      "id": "11",
-      "companyId": 2,
-      "vehicleId": 8,
-      "routeId": 1,
-      "scheduleId": 2,
-      "price": 420000,
-      "seatsLeft": 2,
-      "date": "2025-12-21",
-      "rating": 4.7,
-      "reviews": 600
-    },
-    {
-      "id": "12",
-      "companyId": 6,
-      "vehicleId": 6,
-      "routeId": 1,
-      "scheduleId": 2,
-      "price": 190000,
-      "seatsLeft": 9,
-      "date": "2025-12-20",
-      "rating": 4.4,
-      "reviews": 275
-    },
-    {
-      "id": "13",
-      "companyId": 6,
-      "vehicleId": 6,
-      "routeId": 4,
-      "scheduleId": 6,
-      "price": 170000,
-      "seatsLeft": 16,
-      "date": "2025-12-22",
-      "rating": 4,
-      "reviews": 95
     },
     {
       "id": "14",
@@ -2747,18 +1870,6 @@
       "reviews": 190
     },
     {
-      "id": "20",
-      "companyId": 2,
-      "vehicleId": 8,
-      "routeId": 5,
-      "scheduleId": 8,
-      "price": 380000,
-      "seatsLeft": 3,
-      "date": "2025-12-22",
-      "rating": 4.8,
-      "reviews": 720
-    },
-    {
       "id": "21",
       "companyId": 2,
       "vehicleId": 2,
@@ -2831,64 +1942,309 @@
       "reviews": 25
     },
     {
-      "id": "27",
-      "companyId": 3,
-      "vehicleId": 3,
-      "routeId": 8,
-      "scheduleId": 15,
-      "price": 180000,
-      "seatsLeft": 45,
-      "date": "2025-12-14",
-      "rating": 4.1,
-      "reviews": 30
+      "id": "bd19848a-eee8-4899-9d86-ac7fc5cb5343",
+      "ticketCode": "VVT-1765851946595",
+      "scheduleId": "13",
+      "seats": [
+        {
+          "id": "B2",
+          "label": "B2",
+          "type": "normal"
+        },
+        {
+          "id": "B3",
+          "label": "B3",
+          "type": "normal"
+        }
+      ],
+      "totalAmount": 440000,
+      "passengerInfo": {
+        "phone": "0812013822",
+        "fullName": "Nguyen Dinh Son",
+        "email": "sonseo15072006@gmail.com",
+        "pickUpStation": "Bến xe Gia Lâm",
+        "dropOffStation": "Bến xe Quy Nhơn - Bình Định",
+        "pickUpStationId": "1",
+        "dropOffStationId": "13"
+      },
+      "status": "paid",
+      "holdExpiresAt": null,
+      "createdAt": "2025-12-16T02:25:46.595Z",
+      "updatedAt": "2025-12-16T02:25:58.805Z",
+      "paymentId": "bd9a88c6-8018-4345-aabd-59d59db08b9b"
     },
     {
-      "id": "28",
-      "companyId": 6,
-      "vehicleId": 6,
-      "routeId": 8,
-      "scheduleId": 16,
-      "price": 190000,
-      "seatsLeft": 45,
-      "date": "2025-12-14",
-      "rating": 4.4,
-      "reviews": 60
+      "id": "3cc9b99e-188b-4be1-80df-bf9bdcbb8783",
+      "ticketCode": "VVT-1765852661047",
+      "scheduleId": "13",
+      "seats": [
+        {
+          "id": "A1",
+          "label": "A1",
+          "type": "vip"
+        }
+      ],
+      "totalAmount": 300000,
+      "passengerInfo": {
+        "phone": "1234567890",
+        "fullName": "mounatin",
+        "email": "sonseo15072006@gmail.com",
+        "pickUpStation": "Bến xe Gia Lâm",
+        "dropOffStation": "Bến xe Quy Nhơn - Bình Định",
+        "pickUpStationId": "1",
+        "dropOffStationId": "13"
+      },
+      "status": "paid",
+      "holdExpiresAt": null,
+      "createdAt": "2025-12-16T02:37:41.047Z",
+      "updatedAt": "2025-12-16T02:37:46.516Z",
+      "paymentId": "bfdb504d-3f47-4ad6-9072-a4c83a96811e"
     },
     {
-      "id": "29",
-      "companyId": 6,
-      "vehicleId": 7,
-      "routeId": 9,
-      "scheduleId": 17,
-      "price": 150000,
-      "seatsLeft": 40,
-      "date": "2025-12-14",
-      "rating": 4,
-      "reviews": 12
+      "id": "9017596e-9487-4bce-870f-03de42070377",
+      "ticketCode": "VVT-1765854550163",
+      "scheduleId": "12",
+      "seats": [
+        {
+          "id": "A1",
+          "label": "A1",
+          "type": "vip"
+        },
+        {
+          "id": "B1",
+          "label": "B1",
+          "type": "normal"
+        },
+        {
+          "id": "B2",
+          "label": "B2",
+          "type": "normal"
+        }
+      ],
+      "totalAmount": 560000,
+      "passengerInfo": {
+        "phone": "0812013822",
+        "fullName": "Steve Nguyen",
+        "email": "sonseo15072006@gmail.com",
+        "pickUpStation": "Bến xe Gia Lâm",
+        "dropOffStation": "Bến xe Hải Phòng",
+        "pickUpStationId": "1",
+        "dropOffStationId": "15"
+      },
+      "status": "paid",
+      "holdExpiresAt": null,
+      "createdAt": "2025-12-16T03:09:10.163Z",
+      "updatedAt": "2025-12-16T03:09:15.334Z",
+      "paymentId": "e76b0c33-7fc4-414c-87f4-daf8092b4c69"
     },
     {
-      "id": "30",
-      "companyId": 1,
-      "vehicleId": 1,
-      "routeId": 9,
-      "scheduleId": 18,
-      "price": 160000,
-      "seatsLeft": 9,
-      "date": "2025-12-14",
-      "rating": 4.2,
-      "reviews": 20
+      "id": "23737991-c8b1-449d-a603-f1aa7293b3c2",
+      "ticketCode": "VVT-1765855394916",
+      "scheduleId": "1",
+      "seats": [
+        {
+          "id": "S1-3",
+          "label": "S1-3",
+          "type": "normal"
+        },
+        {
+          "id": "S2-3",
+          "label": "S2-3",
+          "type": "normal"
+        }
+      ],
+      "totalAmount": 440000,
+      "passengerInfo": {
+        "phone": "0363189244",
+        "fullName": "Đức Anh",
+        "email": "anhcualocuto123@gmail.com",
+        "pickUpStation": "Bến xe Nước Ngầm",
+        "dropOffStation": "Bến xe Quy Nhơn - Bình Định",
+        "pickUpStationId": "9",
+        "dropOffStationId": "13"
+      },
+      "status": "paid",
+      "holdExpiresAt": null,
+      "createdAt": "2025-12-16T03:23:14.916Z",
+      "updatedAt": "2025-12-16T03:23:19.198Z",
+      "paymentId": "0b26d87e-f9b5-4526-a3b1-747b2abd2611"
     },
     {
-      "id": "8588",
-      "companyId": 1,
-      "vehicleId": 1,
-      "routeId": 1,
-      "scheduleId": 3370,
-      "price": 100000,
-      "seatsLeft": 9,
-      "date": "2025-12-14",
-      "rating": 4.5,
-      "reviews": 0
+      "id": "fc6eab36-882a-428f-8e2c-6a3b61e4fe0d",
+      "ticketCode": "VVT-1765855674732",
+      "scheduleId": "1",
+      "seats": [
+        {
+          "id": "S3-3",
+          "label": "S3-3",
+          "type": "normal"
+        }
+      ],
+      "totalAmount": 220000,
+      "passengerInfo": {
+        "phone": "0363189244",
+        "fullName": "Đức Anh",
+        "email": "anhcualocuto123@gmail.com",
+        "pickUpStation": "Bến xe Nước Ngầm",
+        "dropOffStation": "Bến xe Quy Nhơn - Bình Định",
+        "pickUpStationId": "9",
+        "dropOffStationId": "13"
+      },
+      "status": "paid",
+      "holdExpiresAt": null,
+      "createdAt": "2025-12-16T03:27:54.732Z",
+      "updatedAt": "2025-12-16T03:27:57.004Z",
+      "paymentId": "736d4c36-d6d9-4bf4-b233-97b352263e03"
+    },
+    {
+      "id": "4059d92a-ef81-442c-a100-31cf3abd0754",
+      "ticketCode": "VVT-1765855692478",
+      "scheduleId": "1",
+      "seats": [
+        {
+          "id": "B2",
+          "label": "B2",
+          "type": "normal"
+        }
+      ],
+      "totalAmount": 220000,
+      "passengerInfo": {
+        "phone": "0363189244",
+        "fullName": "Đức Anh",
+        "email": "anhcualocuto123@gmail.com",
+        "pickUpStation": "Bến xe Nước Ngầm",
+        "dropOffStation": "Bến xe Quy Nhơn - Bình Định",
+        "pickUpStationId": "9",
+        "dropOffStationId": "13"
+      },
+      "status": "expired",
+      "holdExpiresAt": "2025-12-16T03:38:12.478Z",
+      "createdAt": "2025-12-16T03:28:12.478Z",
+      "updatedAt": "2025-12-16T03:38:50.028Z",
+      "paymentId": "3241e4c2-7e2b-415e-b717-c4a695928686"
+    },
+    {
+      "id": "cc8457cc-11a1-4eee-9ec5-a79268cbf7cf",
+      "ticketCode": "VVT-1765855985999",
+      "scheduleId": "1",
+      "seats": [
+        {
+          "id": "A2",
+          "label": "A2",
+          "type": "vip"
+        },
+        {
+          "id": "S4-1",
+          "label": "S4-1",
+          "type": "normal"
+        }
+      ],
+      "totalAmount": 520000,
+      "passengerInfo": {
+        "phone": "0363189244",
+        "fullName": "Đức Anh",
+        "email": "anhcualocuto123@gmail.com",
+        "pickUpStation": "Bến xe Nước Ngầm",
+        "dropOffStation": "Bến xe Quy Nhơn - Bình Định",
+        "pickUpStationId": "9",
+        "dropOffStationId": "13"
+      },
+      "status": "paid",
+      "holdExpiresAt": null,
+      "createdAt": "2025-12-16T03:33:05.999Z",
+      "updatedAt": "2025-12-16T03:33:08.382Z",
+      "paymentId": "4f39017a-323b-42a8-acb4-2ca98f67db44"
+    },
+    {
+      "id": "6d1cb708-09d4-4ddf-b4e4-39225a9daa03",
+      "ticketCode": "VVT-1765857623173",
+      "scheduleId": "1",
+      "seats": [
+        {
+          "id": "B3",
+          "label": "B3",
+          "type": "normal"
+        },
+        {
+          "id": "S4-2",
+          "label": "S4-2",
+          "type": "normal"
+        }
+      ],
+      "totalAmount": 440000,
+      "passengerInfo": {
+        "phone": "0812013822",
+        "fullName": "Steve Nguyen",
+        "email": "sonseo15072006@gmail.com",
+        "pickUpStation": "Bến xe Nước Ngầm",
+        "dropOffStation": "Bến xe Quy Nhơn - Bình Định",
+        "pickUpStationId": "9",
+        "dropOffStationId": "13"
+      },
+      "status": "cancelled",
+      "holdExpiresAt": null,
+      "createdAt": "2025-12-16T04:00:23.173Z",
+      "updatedAt": "2025-12-16T04:00:39.592Z",
+      "paymentId": "e41eec36-4521-45b7-9584-5e33b14d1479"
+    },
+    {
+      "id": "14f64141-5f30-45d3-b7f1-ee94ba52488e",
+      "ticketCode": "VVT-1765908221187",
+      "scheduleId": "13",
+      "seats": [
+        {
+          "id": "A3",
+          "label": "A3",
+          "type": "vip"
+        },
+        {
+          "id": "A4",
+          "label": "A4",
+          "type": "vip"
+        }
+      ],
+      "totalAmount": 600000,
+      "passengerInfo": {
+        "phone": "0812013822",
+        "fullName": "Son Nguyen",
+        "email": "sonseo15072006@gmail.com",
+        "pickUpStation": "Bến xe Gia Lâm",
+        "dropOffStation": "Bến xe Quy Nhơn - Bình Định",
+        "pickUpStationId": "1",
+        "dropOffStationId": "13"
+      },
+      "status": "cancelled",
+      "holdExpiresAt": null,
+      "createdAt": "2025-12-16T18:03:41.187Z",
+      "updatedAt": "2025-12-16T18:03:47.135Z",
+      "paymentId": "8ed76578-1a62-4d33-b04a-2b9512b9e036"
+    },
+    {
+      "id": "b8a71f82-39d7-402f-b260-ea102a79ad85",
+      "ticketCode": "VVT-1765914580455",
+      "scheduleId": "13",
+      "seats": [
+        {
+          "id": "A2",
+          "label": "A2",
+          "type": "vip"
+        }
+      ],
+      "totalAmount": 300000,
+      "passengerInfo": {
+        "phone": "0812013822",
+        "fullName": "Son Nguyen",
+        "email": "sonseo@gmail.com",
+        "pickUpStation": "Bến xe Gia Lâm",
+        "dropOffStation": "Bến xe Quy Nhơn - Bình Định",
+        "pickUpStationId": "1",
+        "dropOffStationId": "13"
+      },
+      "status": "cancelled",
+      "holdExpiresAt": null,
+      "createdAt": "2025-12-16T19:49:40.455Z",
+      "updatedAt": "2025-12-16T19:49:43.913Z",
+      "paymentId": "f4c7e3e5-48b2-4d89-bb8d-b8489903d8cd"
     }
   ],
   "routes": [
@@ -2957,6 +2313,114 @@
       "price": 600000,
       "status": "active",
       "image": "https://motortrip.vn/wp-content/uploads/2021/07/xe-khach-ha-noi-quy-nhon-23.jpg"
+    }
+  ],
+  "customerReviews": [
+    {
+      "id": 1,
+      "name": "Cristiano Ronaldo",
+      "country": "Việt Nam",
+      "rating": 5,
+      "comment": "Dịch vụ rất tốt, đặt vé nhanh và hỗ trợ nhiệt tình.",
+      "avatarKey": "avatar1",
+      "approved": true
+    },
+    {
+      "id": 2,
+      "name": "Leonel Messi",
+      "country": "Việt Nam",
+      "rating": 4,
+      "comment": "Xe sạch sẽ, tài xế thân thiện. Sẽ ủng hộ tiếp!",
+      "avatarKey": "avatar2",
+      "approved": true
+    },
+    {
+      "id": 3,
+      "name": "Neymar Jr",
+      "country": "Việt Nam",
+      "rating": 5,
+      "comment": "Giá hợp lý, có nhiều lựa chọn nhà xe uy tín.",
+      "avatarKey": "avatar3",
+      "approved": true
+    },
+    {
+      "id": 4,
+      "name": "Ronaldo De Lima",
+      "country": "Việt Nam",
+      "rating": 4,
+      "comment": "Thanh toán nhanh gọn, nhận vé ngay trên điện thoại.",
+      "avatarKey": "avatar4",
+      "approved": true
+    },
+    {
+      "name": "Đức Anh",
+      "country": "Việt Nam",
+      "rating": 4,
+      "comment": "Em yêu nhà xe",
+      "approved": false,
+      "createdAt": "2025-12-17T15:44:56.383Z",
+      "id": 5
+    },
+    {
+      "name": "Đức Anh",
+      "country": "Việt Nam",
+      "rating": 5,
+      "comment": "Em yêu nhà xe",
+      "approved": false,
+      "createdAt": "2025-12-17T15:49:44.386Z",
+      "id": 6
+    },
+    {
+      "name": "Đức Anh",
+      "country": "Việt Nam",
+      "rating": 5,
+      "comment": "Em yêu nhà xe",
+      "approved": false,
+      "createdAt": "2025-12-17T15:55:46.429Z",
+      "id": 7
+    },
+    {
+      "name": "Son",
+      "country": "Việt Nam",
+      "rating": 5,
+      "comment": "Goodddd",
+      "approved": false,
+      "createdAt": "2025-12-17T15:56:47.080Z",
+      "id": 8
+    }
+  ],
+  "contacts": [
+    {
+      "fullName": "Đức Anh",
+      "email": "ducanhcualo2403@gmail.com",
+      "phone": "0393189244",
+      "subject": "Em yêu nhà xe",
+      "createdAt": "2025-12-17T15:44:56.383Z",
+      "id": 1
+    },
+    {
+      "fullName": "Đức Anh",
+      "email": "ducanhcualo2403@gmail.com",
+      "phone": "0393189244",
+      "subject": "Em yêu nhà xe",
+      "createdAt": "2025-12-17T15:49:44.386Z",
+      "id": 2
+    },
+    {
+      "fullName": "Đức Anh",
+      "email": "ducanhcualo2403@gmail.com",
+      "phone": "0393189244",
+      "subject": "Em yêu nhà xe",
+      "createdAt": "2025-12-17T15:55:46.429Z",
+      "id": 3
+    },
+    {
+      "fullName": "Son",
+      "email": "sonseo15072006@gmail.com",
+      "phone": "0373249177",
+      "subject": "Goodddd",
+      "createdAt": "2025-12-17T15:56:47.080Z",
+      "id": 4
     }
   ]
 }

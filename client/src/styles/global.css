@@ -1,0 +1,46 @@
+/* Global font enforcement to avoid rendering issues */
+/* VI: Ép phông chữ an toàn cho toàn bộ ứng dụng */
+
+:root {
+  --app-font: "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+html,
+body {
+  font-family: var(--app-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Apply to common text elements */
+body,
+p,
+span,
+a,
+li,
+input,
+button,
+textarea,
+label,
+div {
+  font-family: var(--app-font);
+}
+
+/* Headings keep their current styles but use safe fallback */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--app-font);
+}
+
+/* Ensure form controls adopt the same font */
+input,
+select,
+textarea,
+button {
+  font-family: var(--app-font);
+}

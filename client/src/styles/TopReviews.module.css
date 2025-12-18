@@ -1,0 +1,159 @@
+/* Kiểu dáng: Đánh giá hàng đầu */
+
+/* Vùng chứa của phần (section) */
+.section {
+  padding: 24px 0;
+  font-family: Arial, Helvetica, sans-serif;
+  margin-bottom: 32px;
+}
+
+/* Hàng tiêu đề của phần */
+.sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+/* Bao tiêu đề (độ rộng) */
+.sectionTitleWrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 80%;
+  max-width: 1200px;
+}
+
+/* Vạch nhấn tiêu đề */
+.sectionAccent {
+  width: 8px;
+  height: 24px;
+  border-radius: 4px;
+  background: #ffb300;
+}
+
+/* Chữ tiêu đề phần */
+.sectionTitle {
+  font-size: 24px;
+  font-weight: 900;
+  color: #222;
+}
+
+/* Vùng chứa lưới mosaic */
+.mosaic {
+  width: 80%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  --gap: 12px;
+  --row-h: 380px;
+}
+
+/* Hàng các mục */
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+}
+
+/* Cột bên trong hàng */
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: var(--row-h);
+}
+
+/* Khối rộng 70% */
+.w70 {
+  flex: 0 0 70%;
+}
+
+/* Khối rộng 30% */
+.w30 {
+  flex: 0 0 30%;
+}
+
+/* Ô ảnh/nội dung */
+.cell {
+  position: relative;
+  background: #fff;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+/* Ảnh trong ô chiếm đầy */
+.cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Nền giữ chỗ (placeholder) */
+.placeholder {
+  width: 100%;
+  height: 100%;
+  background: #e9eef5;
+}
+
+/* Tiện ích: cao bằng cả hàng */
+.rowFill {
+  height: var(--row-h);
+}
+
+/* Tiện ích: cao nửa hàng */
+.half {
+  height: calc((var(--row-h) - var(--gap)) / 2);
+}
+
+/* Chữ phủ trên ảnh */
+.overlayText {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* Tên thành phố */
+.city {
+  font-weight: 900;
+  font-size: 24px;
+}
+
+/* Số bài viết */
+.posts {
+  font-size: 16px;
+}
+
+/* Tinh chỉnh cho máy tính bảng (tablet) */
+@media (max-width: 900px) {
+  .sectionTitleWrap,
+  .mosaic {
+    width: 90%;
+  }
+  .mosaic {
+    --row-h: 200px;
+  }
+}
+
+/* Bố cục cho di động (xếp dọc) */
+@media (max-width: 560px) {
+  .sectionTitleWrap,
+  .mosaic {
+    width: 94%;
+  }
+  .row {
+    flex-direction: column;
+  }
+  .w70,
+  .w30 {
+    flex: 0 0 100%;
+  }
+  .mosaic {
+    --row-h: 200px;
+  }
+}

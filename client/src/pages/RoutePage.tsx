@@ -6,11 +6,11 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 
 type RouteItem = {
-  id: string;
+  id: number;
   departure: string;
   arrival: string;
   distance: number;
-  estimatedTime: string;
+  estimated_time: number; // in hours
   image?: string;
 };
 
@@ -66,11 +66,8 @@ export default function RoutePage() {
           const total = allDataRaw.length;
           const t = Math.max(1, Math.ceil(total / PAGE_SIZE));
           setTotalPages(t);
-          const slice = allDataRaw.slice(
-            (page - 1) * PAGE_SIZE,
-            page * PAGE_SIZE
-          );
-          setRoutes(slice.map(mapRoute));
+          const slice = allData.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+          setRoutes(slice || []);
         }
       } catch (err) {
         console.error("Failed to load routes", err);
@@ -79,6 +76,7 @@ export default function RoutePage() {
         setLoading(false);
       }
     };
+
     fetchPage();
   }, [page]);
 
@@ -120,11 +118,6 @@ export default function RoutePage() {
                         Bạn đang tìm kiếm một chuyến xe chất lượng cao từ
                         {r.departure} đến {r.arrival}...
                       </p>
-                      {r.estimatedTime && (
-                        <p className="card-text">
-                          <small>Thời gian ước tính: {r.estimatedTime}</small>
-                        </p>
-                      )}
                     </div>
                   </div>
                 </div>

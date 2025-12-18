@@ -157,9 +157,8 @@ export default function BenXeContent() {
                 return (
                   <button
                     key={p}
-                    className={`btn rounded-pill pagination-btn ${
-                      p === page ? "active" : ""
-                    }`}
+                    className={`btn rounded-pill pagination-btn ${p === page ? "active" : ""
+                      }`}
                     onClick={() => setPage(p)}
                   >
                     {p}
