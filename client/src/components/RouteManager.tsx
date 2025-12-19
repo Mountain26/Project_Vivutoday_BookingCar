@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import "../styles/RouteManager.css";
 import type { FormEvent } from "react";
 import { Search, Plus, Edit2, Trash2, Route, MapPin } from "lucide-react";
+import Swal from "sweetalert2";
 import axios from "axios";
 
 interface RouteItem {
@@ -132,12 +133,32 @@ export function RouteManager() {
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Bạn có chắc chắn muốn xóa tuyến đường này?")) return;
+    const confirm = await Swal.fire({
+      title: "Xóa tuyến đường?",
+      text: "Hành động này không thể hoàn tác.",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Xóa",
+      cancelButtonText: "Hủy",
+      confirmButtonColor: "#d33",
+    });
+    if (!confirm.isConfirmed) return;
     try {
       await axios.delete(base + "/routes/" + id);
       setRoutes((prev) => prev.filter((r) => r.id !== id));
+      await Swal.fire({
+        title: "Đã xóa",
+        icon: "success",
+        timer: 1200,
+        showConfirmButton: false,
+      });
     } catch {
       setError("Xóa tuyến đường thất bại");
+      await Swal.fire({
+        title: "Lỗi",
+        text: "Không thể xóa tuyến đường.",
+        icon: "error",
+      });
     }
   };
 

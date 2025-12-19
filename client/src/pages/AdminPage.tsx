@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import logo from "../assets/img/logoxin.png";
 import "../styles/AdminPage.css";
 import { Dashboard } from "../components/Dashboard";
@@ -48,7 +49,13 @@ type PageType =
   | "users";
 
 export default function AdminPage() {
-  const [currentPage, setCurrentPage] = useState<PageType>("dashboard");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialTab = useMemo(() => {
+    const fromUrl = (searchParams.get("tab") as PageType) || null;
+    const fromStorage = (localStorage.getItem("adminTab") as PageType) || null;
+    return fromUrl || fromStorage || "dashboard";
+  }, [searchParams]);
+  const [currentPage, setCurrentPage] = useState<PageType>(initialTab);
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
   const menuItems = [
@@ -99,6 +106,13 @@ export default function AdminPage() {
         return <Dashboard />;
     }
   };
+
+  useEffect(() => {
+    try {
+      setSearchParams({ tab: currentPage });
+      localStorage.setItem("adminTab", currentPage);
+    } catch {}
+  }, [currentPage, setSearchParams]);
 
   return (
     <div className="admin-page">
