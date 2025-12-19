@@ -1,3 +1,7 @@
+// Xóa đơn (admin)
+export async function deleteOrder(orderId: string): Promise<void> {
+  await axios.delete(`${API_BASE_URL}/orders/${orderId}`);
+}
 // Lấy order theo ticketCode (orderCode)
 export async function fetchOrderByTicketCode(ticketCode: string): Promise<Order | null> {
   const response = await axios.get(`${API_BASE_URL}/orders?orderCode=${encodeURIComponent(ticketCode)}`);

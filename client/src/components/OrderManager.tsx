@@ -4,11 +4,36 @@ import "../styles/OrderManager.css";
 import { Search, Download, Eye } from "lucide-react";
 
 import { fetchOrders, confirmOrder, cancelOrder } from "../api/orderApi";
+import Swal from "sweetalert2";
+import "sweetalert2/dist/sweetalert2.min.css";
 import type { Order } from "../api/orderApi";
 
 // ...existing code...
 
 export function OrderManager() {
+    // Xóa đơn
+    const handleDeleteOrder = async (orderId: string) => {
+      const result = await Swal.fire({
+        title: "Bạn có chắc chắn muốn xóa đơn này?",
+        text: "Thao tác này không thể hoàn tác!",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Xóa",
+        cancelButtonText: "Hủy"
+      });
+      if (result.isConfirmed) {
+        try {
+          await import("../api/orderApi").then(api => api.deleteOrder(orderId));
+          Swal.fire("Đã xóa!", "Đơn đã được xóa thành công.", "success");
+          const data = await fetchOrders();
+          setOrders(data);
+        } catch {
+          Swal.fire("Lỗi!", "Xóa đơn thất bại.", "error");
+        }
+      }
+    };
   const [orders, setOrders] = useState<Order[]>([]);
   useEffect(() => {
     let cancelled = false;
@@ -240,9 +265,16 @@ export function OrderManager() {
                     </p>
                   </td>
                   <td className="om-td">
-                    <span className={`status ${getStatusColor(order.status)}`}>
-                      {getStatusLabel(order.status)}
-                    </span>
+                      <span
+                        className={`status ${getStatusColor(order.status)}`}
+                        style={
+                          ["confirmed", "cancelled"].includes(order.status)
+                            ? { textAlign: "center", display: "inline-block", width: "100%" }
+                            : undefined
+                        }
+                      >
+                        {getStatusLabel(order.status)}
+                      </span>
                   </td>
                   <td className="om-td">
                     <div style={{ display: "flex", gap: 8 }}>
@@ -252,19 +284,26 @@ export function OrderManager() {
                       >
                         <Eye className="w-4 h-4" />
                       </button>
+                        <button
+                          onClick={() => handleDeleteOrder(order.id)}
+                          className="btn btn-outline-danger"
+                          style={{ textAlign: "center" }}
+                        >
+                          Xóa
+                        </button>
                       {order.status === "pending" && (
                         <>
                           <button
                             onClick={() => handleConfirmOrder(order.id)}
                             className="btn btn-success"
-                            style={{ marginLeft: 4 }}
+                              style={{ marginLeft: 4, textAlign: "center" }}
                           >
                             Xác nhận
                           </button>
                           <button
                             onClick={() => handleCancelOrder(order.id)}
                             className="btn btn-danger"
-                            style={{ marginLeft: 4 }}
+                              style={{ marginLeft: 4, textAlign: "center" }}
                           >
                             Từ chối
                           </button>
@@ -285,8 +324,11 @@ export function OrderManager() {
 
       {/* Order Detail Modal */}
       {selectedOrder && (
-        <div className="fixed inset-0 bg-gray-900/30 flex items-center justify-center p-4 z-50 overflow-y-auto">
-          <div className="bg-white rounded-xl max-w-xl w-full p-6 my-8">
+        <div className="fixed inset-0 bg-gray-900/30 flex items-center justify-center p-4 z-50">
+          <div
+            className="bg-white rounded-xl max-w-xl w-full p-6 my-8"
+            style={{ maxHeight: "80vh", overflowY: "auto" }}
+          >
             <h3 className="text-gray-900 mb-4">Chi tiết đơn đặt vé</h3>
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">

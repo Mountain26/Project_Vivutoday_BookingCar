@@ -55,24 +55,6 @@
       "id": "tAP-tjx"
     },
     {
-      "orderCode": "VVT-1766024219535",
-      "customerName": "Nguyen Dinh Son",
-      "customerPhone": "0812013822",
-      "routeName": "Hà Nội - Quy Nhơn",
-      "companyName": "30A-001.23",
-      "departureDate": "06:00 • 2025-12-14",
-      "departureTime": "06:00 • 2025-12-14",
-      "seatNumbers": [
-        "B1",
-        "B2"
-      ],
-      "totalPrice": 440000,
-      "paymentMethod": "shopeepay",
-      "status": "confirmed",
-      "bookingDate": "2025-12-18T02:17:04.449Z",
-      "id": "VXysxBw"
-    },
-    {
       "orderCode": "VVT-1766025176299",
       "customerName": "Yến Hoàng",
       "customerPhone": "0393189677",
@@ -114,7 +96,7 @@
       "id": 1,
       "first_name": "Admin",
       "last_name": "System",
-      "email": "admin@example.com",
+      "email": "admin@gmail.com",
       "password": "admin",
       "phone": "0123456789",
       "status": "active",
@@ -2048,6 +2030,17 @@
       "providerResult": null,
       "createdAt": "2025-12-18T02:50:39.043Z",
       "updatedAt": "2025-12-18T02:50:40.900Z"
+    },
+    {
+      "id": "b971f930-fd09-4767-a77e-f268404744ed",
+      "ticketId": "3e1d6d2d-7a6c-4991-b94f-d8e3fd0eeae3",
+      "paymentMethodId": "momo",
+      "status": "pending",
+      "amount": 220000,
+      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanMoMo",
+      "providerResult": null,
+      "createdAt": "2025-12-19T02:38:30.937Z",
+      "updatedAt": "2025-12-19T02:38:30.937Z"
     }
   ],
   "tickets": [
@@ -3248,6 +3241,33 @@
       "createdAt": "2025-12-18T02:50:39.043Z",
       "updatedAt": "2025-12-18T02:50:40.900Z",
       "paymentId": "fe663b69-2b6c-402c-ab76-80045b3eb1df"
+    },
+    {
+      "id": "3e1d6d2d-7a6c-4991-b94f-d8e3fd0eeae3",
+      "ticketCode": "VVT-1766111910937",
+      "scheduleId": "1",
+      "seats": [
+        {
+          "id": "S1-3",
+          "label": "S1-3",
+          "type": "normal"
+        }
+      ],
+      "totalAmount": 220000,
+      "passengerInfo": {
+        "phone": "0812013822",
+        "fullName": "Sơn Nguyễn",
+        "email": "sonseo15072006@gmail.com",
+        "pickUpStation": "Bến xe Nước Ngầm",
+        "dropOffStation": "Bến xe Quy Nhơn - Bình Định",
+        "pickUpStationId": "9",
+        "dropOffStationId": "13"
+      },
+      "status": "expired",
+      "holdExpiresAt": "2025-12-19T02:48:30.937Z",
+      "createdAt": "2025-12-19T02:38:30.937Z",
+      "updatedAt": "2025-12-19T03:16:39.085Z",
+      "paymentId": "b971f930-fd09-4767-a77e-f268404744ed"
     }
   ],
   "routes": [
@@ -3484,5 +3504,6 @@
       "createdAt": "2025-12-18T02:15:27.574Z",
       "id": 8
     }
-  ]
+  ],
+  "banners": []
 }

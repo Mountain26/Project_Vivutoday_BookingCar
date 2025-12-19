@@ -273,19 +273,24 @@ export function VehicleManager() {
                     </div>
                   </td>
                   <td className="vm-td vm-td--status">
-                    <span
-                      className={`chip ${
-                        vehicle.status === "active"
-                          ? "chip--green"
-                          : vehicle.status === "maintenance"
-                          ? "chip--yellow"
-                          : "chip--gray"
-                      }`}
-                    >
-                      {vehicle.status === "active" && "Hoạt động"}
-                      {vehicle.status === "maintenance" && "Bảo trì"}
-                      {vehicle.status === "inactive" && "Ngưng hoạt động"}
-                    </span>
+                      <span
+                        className={`chip ${
+                          vehicle.status === "active"
+                            ? "chip--green"
+                            : vehicle.status === "maintenance"
+                            ? "chip--yellow"
+                            : "chip--gray"
+                        }`}
+                        style={
+                          vehicle.status === "inactive"
+                            ? { textAlign: "center", display: "inline-block", width: "100%" }
+                            : undefined
+                        }
+                      >
+                        {vehicle.status === "active" && "Hoạt động"}
+                        {vehicle.status === "maintenance" && "Bảo trì"}
+                        {vehicle.status === "inactive" && "Ngưng hoạt động"}
+                      </span>
                   </td>
                   <td className="vm-td vm-td--actions">
                     <div className="vm-actions">
