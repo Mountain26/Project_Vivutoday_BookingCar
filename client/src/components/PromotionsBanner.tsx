@@ -1,34 +1,103 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import styles from '../styles/PromotionsBanner.module.css';
-import UD1 from '../assets/img/banner-2.png';
-import UD2 from '../assets/img/banner-1.png';
-// VI: Tạm để khung hiển thị, ảnh sẽ upload sau
-// Khi có ảnh, chỉ cần gán đường dẫn vào field image bên dưới
-const promos = [
-  { title: 'Ưu đãi 1', image: UD1 },
-  { title: 'Ưu đãi 2', image: UD2 },
-];
+
+function resolveApiBase() {
+  const env = (import.meta as unknown as { env?: Record<string, string> }).env ?? {};
+  return (
+    env.VITE_API_URL ||
+    env.VITE_API_BASE ||
+    env.VITE_API_BASE_URL ||
+    'http://localhost:8080'
+  );
+}
+
+type BannerItem = {
+  id: string;
+  title: string;
+  subtitle: string;
+  imageUrl: string;
+  link: string;
+};
 
 function PromotionsBanner() {
+  const apiUrl = resolveApiBase();
+
+  const [promos, setPromos] = useState<BannerItem[]>([]);
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState<'next' | 'prev'>('next');
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  const current = useMemo(() => promos[index], [index]);
-
-  const next = () => { setDirection('next'); setIndex((i) => (i + 1) % promos.length); };
-  const prev = () => { setDirection('prev'); setIndex((i) => (i - 1 + promos.length) % promos.length); };
-
-  // Auto-advance every 5s; pause on hover; keep clickable
   const timerRef = useRef<number | null>(null);
-  const stopAuto = () => { if (timerRef.current != null) { clearInterval(timerRef.current); timerRef.current = null; } };
-  const startAuto = () => {
+
+  const stopAuto = useCallback(() => {
+    if (timerRef.current != null) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+  }, []);
+
+  const startAuto = useCallback(() => {
     stopAuto();
+    if (promos.length <= 1) return;
     timerRef.current = window.setInterval(() => {
       setDirection('next');
       setIndex((i) => (i + 1) % promos.length);
-    }, 5000);
+    }, 4000);
+  }, [promos.length, stopAuto]);
+
+  const loadPromos = useCallback(async () => {
+    setLoading(true);
+    try {
+      const res = await fetch(
+        `${apiUrl}/banners?isActive=true&_sort=position&_order=asc`
+      );
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = (await res.json()) as BannerItem[];
+      const normalized = data.map((item) => ({
+        ...item,
+        id: String(item.id),
+      }));
+      setPromos(normalized);
+      setError(null);
+    } catch (err) {
+      console.error('Failed to load promotions', err);
+      setPromos([]);
+      setError('Không tải được ưu đãi. Kiểm tra API.');
+    } finally {
+      setLoading(false);
+    }
+  }, [apiUrl]);
+
+  useEffect(() => {
+    loadPromos();
+  }, [loadPromos]);
+
+  useEffect(() => {
+    if (promos.length === 0) {
+      setIndex(0);
+      stopAuto();
+      return;
+    }
+    if (index >= promos.length) {
+      setIndex(0);
+    }
+    startAuto();
+    return () => stopAuto();
+  }, [promos.length, index, startAuto, stopAuto]);
+
+  const next = () => {
+    if (promos.length === 0) return;
+    setDirection('next');
+    setIndex((i) => (i + 1) % promos.length);
   };
-  useEffect(() => { startAuto(); return () => stopAuto(); }, []);
+  const prev = () => {
+    if (promos.length === 0) return;
+    setDirection('prev');
+    setIndex((i) => (i - 1 + promos.length) % promos.length);
+  };
+
+  const current = useMemo(() => promos[index], [index, promos]);
 
   return (
     <section className={styles.section}>
@@ -39,23 +108,71 @@ function PromotionsBanner() {
         </div>
       </div>
 
-      <div className={styles.carouselWrap} onMouseEnter={stopAuto} onMouseLeave={startAuto}>
-        <button className={`${styles.navBtn} ${styles.left}`} onClick={() => { stopAuto(); prev(); startAuto(); }} aria-label="Prev">
-          <i className="fa-solid fa-chevron-left"></i>
-        </button>
+      {error && (
+        <p className={styles.errorText}>{error}</p>
+      )}
 
-        <div key={index} className={`${styles.imageBox} ${direction === 'next' ? styles.slideLeft : styles.slideRight}`}>
-          {current.image ? (
-            <img src={current.image} alt={current.title} className={styles.promoImage} />
-          ) : (
-            <div className={styles.placeholderBox} aria-label={current.title}></div>
-          )}
+      {loading ? (
+        <div className={styles.placeholderBox} aria-live="polite">
+          Đang tải ưu đãi...
         </div>
+      ) : promos.length === 0 ? (
+        <div className={styles.placeholderBox} aria-live="polite">
+          Chưa có ưu đãi nào.
+        </div>
+      ) : (
+        <div
+          className={styles.carouselWrap}
+          onMouseEnter={stopAuto}
+          onMouseLeave={startAuto}
+        >
+          <button
+            className={`${styles.navBtn} ${styles.left}`}
+            onClick={() => {
+              stopAuto();
+              prev();
+              startAuto();
+            }}
+            aria-label="Prev"
+          >
+            <i className="fa-solid fa-chevron-left"></i>
+          </button>
 
-        <button className={`${styles.navBtn} ${styles.right}`} onClick={() => { stopAuto(); next(); startAuto(); }} aria-label="Next">
-          <i className="fa-solid fa-chevron-right"></i>
-        </button>
-      </div>
+          <div
+            key={current?.id ?? index}
+            className={`${styles.imageBox} ${
+              direction === 'next' ? styles.slideLeft : styles.slideRight
+            }`}
+          >
+            {current?.imageUrl ? (
+              <a
+                href={current.link || '#'}
+                style={{ display: 'block' }}
+              >
+                <img
+                  src={current.imageUrl}
+                  alt={current.title}
+                  className={styles.promoImage}
+                />
+              </a>
+            ) : (
+              <div className={styles.placeholderBox} aria-label={current?.title}></div>
+            )}
+          </div>
+
+          <button
+            className={`${styles.navBtn} ${styles.right}`}
+            onClick={() => {
+              stopAuto();
+              next();
+              startAuto();
+            }}
+            aria-label="Next"
+          >
+            <i className="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      )}
     </section>
   );
 }

@@ -130,7 +130,7 @@ export default function MediaMentions() {
     stopAuto();
     timerRef.current = window.setInterval(() => {
       goNext();
-    }, 5000);
+    }, 4000);
   };
   useEffect(() => {
     startAuto();

@@ -60,7 +60,7 @@ function PopularBuses() {
     timerRef.current = window.setInterval(() => {
       setDirection('next');
       setStart((s) => (s + 1) % buses.length);
-    }, 5000);
+    }, 4000);
   };
   useEffect(() => { startAuto(); return () => stopAuto(); }, []);
 
@@ -82,7 +82,7 @@ function PopularBuses() {
           {visibleItems.map((b) => (
             <Link
               key={b.title}
-              to={`/ticket?bus=${encodeURIComponent(b.title)}`}
+              to={{ pathname: '/information', search: `?focus=${encodeURIComponent(b.title)}` }}
               style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
               className={styles.card}
             >

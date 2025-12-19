@@ -169,28 +169,6 @@
       "id": 5
     },
     {
-      "first_name": "Trung",
-      "last_name": "Nguyễn Việt",
-      "email": "Trung@gmail.com",
-      "phone": "0213456789",
-      "password": "1",
-      "status": "active",
-      "created_at": "2025-12-10",
-      "updated_at": "2025-12-10"
-    },
-    {
-      "first_name": "Việt Trung",
-      "last_name": "Nguyễn",
-      "email": "vtrungdzvcl123@gmail.com",
-      "phone": "0336187077",
-      "password": "trung123",
-      "status": "active",
-      "created_at": "2025-12-17",
-      "updated_at": "2025-12-17",
-      "id": 2,
-      "avatar": "https://res.cloudinary.com/dldtbezyz/image/upload/v1765933992/kgwsvtemwwiqog4531tn.png"
-    },
-    {
       "first_name": "Son",
       "last_name": "Nguyen",
       "email": "sonseo15072006@gmail.com",
@@ -237,21 +215,6 @@
       "user_id": 4,
       "role_id": 1,
       "id": 4
-    },
-    {
-      "id": "67c0",
-      "user_id": "b187",
-      "role_id": 1
-    },
-    {
-      "user_id": 2,
-      "role_id": 1,
-      "id": 2
-    },
-    {
-      "user_id": 6,
-      "role_id": 1,
-      "id": 5
     }
   ],
   "stations": [

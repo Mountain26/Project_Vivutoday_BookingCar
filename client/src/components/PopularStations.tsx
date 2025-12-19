@@ -45,7 +45,7 @@ function PopularStations() {
         {stations.map((s) => (
           <Link
             key={s.title}
-            to={`/ticket?station=${encodeURIComponent(s.title)}`}
+            to={{ pathname: '/station', search: `?focus=${encodeURIComponent(s.title)}` }}
             style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
             className={styles.card}
           >
