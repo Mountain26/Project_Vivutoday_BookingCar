@@ -8,7 +8,10 @@
       "companyName": "30A-001.23",
       "departureDate": "06:00 • 2025-12-14",
       "departureTime": "06:00 • 2025-12-14",
-      "seatNumbers": ["B1", "B2"],
+      "seatNumbers": [
+        "B1",
+        "B2"
+      ],
       "totalPrice": 440000,
       "paymentMethod": "momo",
       "status": "confirmed",
@@ -23,7 +26,10 @@
       "companyName": "30A-001.23",
       "departureDate": "06:00 • 2025-12-14",
       "departureTime": "06:00 • 2025-12-14",
-      "seatNumbers": ["B3", "B4"],
+      "seatNumbers": [
+        "B3",
+        "B4"
+      ],
       "totalPrice": 440000,
       "paymentMethod": "momo",
       "status": "confirmed",
@@ -38,12 +44,51 @@
       "companyName": "30A-001.23",
       "departureDate": "06:00 • 2025-12-14",
       "departureTime": "06:00 • 2025-12-14",
-      "seatNumbers": ["A1", "A2"],
+      "seatNumbers": [
+        "A1",
+        "A2"
+      ],
       "totalPrice": 600000,
       "paymentMethod": "momo",
       "status": "confirmed",
       "bookingDate": "2025-12-18T01:45:41.378Z",
       "id": "tAP-tjx"
+    },
+    {
+      "orderCode": "VVT-1766025176299",
+      "customerName": "Yến Hoàng",
+      "customerPhone": "0393189677",
+      "routeName": "Hà Nội - Quy Nhơn",
+      "companyName": "30A-001.23",
+      "departureDate": "06:00 • 2025-12-14",
+      "departureTime": "06:00 • 2025-12-14",
+      "seatNumbers": [
+        "B3",
+        "B4"
+      ],
+      "totalPrice": 440000,
+      "paymentMethod": "paypal",
+      "status": "confirmed",
+      "bookingDate": "2025-12-18T02:33:02.576Z",
+      "id": "CUFXPdU"
+    },
+    {
+      "orderCode": "VVT-1766026239043",
+      "customerName": "Như Chu",
+      "customerPhone": "0393189677",
+      "routeName": "Hà Nội - Quy Nhơn",
+      "companyName": "30A-001.23",
+      "departureDate": "06:00 • 2025-12-14",
+      "departureTime": "06:00 • 2025-12-14",
+      "seatNumbers": [
+        "A3",
+        "A4"
+      ],
+      "totalPrice": 600000,
+      "paymentMethod": "momo",
+      "status": "confirmed",
+      "bookingDate": "2025-12-18T02:50:40.905Z",
+      "id": "Lr7YXHo"
     }
   ],
   "users": [
@@ -51,7 +96,7 @@
       "id": 1,
       "first_name": "Admin",
       "last_name": "System",
-      "email": "admin@example.com",
+      "email": "admin@gmail.com",
       "password": "admin",
       "phone": "0123456789",
       "status": "active",
@@ -93,6 +138,29 @@
       "updated_at": "2025-12-17",
       "id": 4,
       "avatar": "https://res.cloudinary.com/dldtbezyz/image/upload/v1765980439/dz4wi6ksc7sfa1brimvc.png"
+    },
+    {
+      "first_name": "Huy",
+      "last_name": "Đinh Quang",
+      "email": "Huy@gmail.com",
+      "phone": "1234567890",
+      "password": "1",
+      "status": "active",
+      "created_at": "2025-12-17",
+      "updated_at": "2025-12-17",
+      "id": 5
+    },
+    {
+      "first_name": "Son",
+      "last_name": "Nguyen",
+      "email": "sonseo15072006@gmail.com",
+      "phone": "0812013822",
+      "password": "Son1572006",
+      "status": "active",
+      "avatar": "https://res.cloudinary.com/dldtbezyz/image/upload/v1766024675/akhn1ohizyfnccnp2dzm.jpg",
+      "created_at": "2025-12-18",
+      "updated_at": "2025-12-18",
+      "id": 6
     }
   ],
   "roles": [
@@ -529,13 +597,6 @@
         "Toilet"
       ],
       "status": "active"
-    },
-    {
-      "id": "trip-hanoi-danang",
-      "route": "Hà Nội → Đà Nẵng",
-      "origin": "Hà Nội",
-      "destination": "Đà Nẵng",
-      "distanceKm": 765
     }
   ],
   "schedules": [
@@ -1467,48 +1528,48 @@
           "id": "A3",
           "label": "A3",
           "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
+          "status": "booked",
+          "heldByTicketId": "c9b99d9e-abd8-4514-abd1-0d3865f969d6",
           "holdExpiresAt": null
         },
         {
           "id": "A4",
           "label": "A4",
           "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
+          "status": "booked",
+          "heldByTicketId": "c9b99d9e-abd8-4514-abd1-0d3865f969d6",
           "holdExpiresAt": null
         },
         {
           "id": "B1",
           "label": "B1",
           "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
+          "status": "booked",
+          "heldByTicketId": "82762106-6630-4d43-a30c-30c07caa972d",
           "holdExpiresAt": null
         },
         {
           "id": "B2",
           "label": "B2",
           "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
+          "status": "booked",
+          "heldByTicketId": "82762106-6630-4d43-a30c-30c07caa972d",
           "holdExpiresAt": null
         },
         {
           "id": "B3",
           "label": "B3",
           "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
+          "status": "booked",
+          "heldByTicketId": "5ab35550-529d-47ad-94d3-5813bce559a3",
           "holdExpiresAt": null
         },
         {
           "id": "B4",
           "label": "B4",
           "type": "normal",
-          "status": "available",
-          "heldByTicketId": null,
+          "status": "booked",
+          "heldByTicketId": "5ab35550-529d-47ad-94d3-5813bce559a3",
           "holdExpiresAt": null
         }
       ]
@@ -1936,6 +1997,50 @@
       "providerResult": null,
       "createdAt": "2025-12-18T01:40:14.880Z",
       "updatedAt": "2025-12-18T01:45:41.372Z"
+    },
+    {
+      "id": "e3763d14-ba28-4932-9c89-7efc8d711443",
+      "ticketId": "82762106-6630-4d43-a30c-30c07caa972d",
+      "paymentMethodId": "shopeepay",
+      "status": "pending",
+      "amount": 440000,
+      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanShopeePay",
+      "providerResult": null,
+      "createdAt": "2025-12-18T02:16:59.535Z",
+      "updatedAt": "2025-12-18T02:17:04.439Z"
+    },
+    {
+      "id": "b56e0a83-23d4-486d-a667-a617c45fceb3",
+      "ticketId": "5ab35550-529d-47ad-94d3-5813bce559a3",
+      "paymentMethodId": "paypal",
+      "status": "pending",
+      "amount": 440000,
+      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanPayPal",
+      "providerResult": null,
+      "createdAt": "2025-12-18T02:32:56.299Z",
+      "updatedAt": "2025-12-18T02:33:02.569Z"
+    },
+    {
+      "id": "fe663b69-2b6c-402c-ab76-80045b3eb1df",
+      "ticketId": "c9b99d9e-abd8-4514-abd1-0d3865f969d6",
+      "paymentMethodId": "momo",
+      "status": "pending",
+      "amount": 600000,
+      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanMoMo",
+      "providerResult": null,
+      "createdAt": "2025-12-18T02:50:39.043Z",
+      "updatedAt": "2025-12-18T02:50:40.900Z"
+    },
+    {
+      "id": "b971f930-fd09-4767-a77e-f268404744ed",
+      "ticketId": "3e1d6d2d-7a6c-4991-b94f-d8e3fd0eeae3",
+      "paymentMethodId": "momo",
+      "status": "pending",
+      "amount": 220000,
+      "qrCodeUrl": "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=ThanhToanMoMo",
+      "providerResult": null,
+      "createdAt": "2025-12-19T02:38:30.937Z",
+      "updatedAt": "2025-12-19T02:38:30.937Z"
     }
   ],
   "tickets": [
@@ -2366,7 +2471,7 @@
       "status": "paid",
       "holdExpiresAt": null,
       "createdAt": "2025-12-16T03:33:05.999Z",
-      "updatedAt": "2025-12-18T00:49:35.492Z",
+      "updatedAt": "2025-12-16T03:33:08.382Z",
       "paymentId": "4f39017a-323b-42a8-acb4-2ca98f67db44"
     },
     {
@@ -3040,6 +3145,129 @@
       "createdAt": "2025-12-18T01:40:14.880Z",
       "updatedAt": "2025-12-18T01:45:41.372Z",
       "paymentId": "29806a9e-bd01-47da-8f56-6b41f4d6666d"
+    },
+    {
+      "id": "82762106-6630-4d43-a30c-30c07caa972d",
+      "ticketCode": "VVT-1766024219535",
+      "scheduleId": "13",
+      "seats": [
+        {
+          "id": "B1",
+          "label": "B1",
+          "type": "normal"
+        },
+        {
+          "id": "B2",
+          "label": "B2",
+          "type": "normal"
+        }
+      ],
+      "totalAmount": 440000,
+      "passengerInfo": {
+        "phone": "0812013822",
+        "fullName": "Nguyen Dinh Son",
+        "email": "sonseo15072006@gmail.com",
+        "pickUpStation": "Bến xe Gia Lâm",
+        "dropOffStation": "Bến xe Quy Nhơn - Bình Định",
+        "pickUpStationId": "1",
+        "dropOffStationId": "13"
+      },
+      "status": "waiting_confirmation",
+      "holdExpiresAt": null,
+      "createdAt": "2025-12-18T02:16:59.535Z",
+      "updatedAt": "2025-12-18T02:17:04.439Z",
+      "paymentId": "e3763d14-ba28-4932-9c89-7efc8d711443"
+    },
+    {
+      "id": "5ab35550-529d-47ad-94d3-5813bce559a3",
+      "ticketCode": "VVT-1766025176299",
+      "scheduleId": "13",
+      "seats": [
+        {
+          "id": "B3",
+          "label": "B3",
+          "type": "normal"
+        },
+        {
+          "id": "B4",
+          "label": "B4",
+          "type": "normal"
+        }
+      ],
+      "totalAmount": 440000,
+      "passengerInfo": {
+        "phone": "0393189677",
+        "fullName": "Yến Hoàng",
+        "email": "yenhoang@gmail.com",
+        "pickUpStation": "Bến xe Gia Lâm",
+        "dropOffStation": "Bến xe Quy Nhơn - Bình Định",
+        "pickUpStationId": "1",
+        "dropOffStationId": "13"
+      },
+      "status": "waiting_confirmation",
+      "holdExpiresAt": null,
+      "createdAt": "2025-12-18T02:32:56.299Z",
+      "updatedAt": "2025-12-18T02:33:02.569Z",
+      "paymentId": "b56e0a83-23d4-486d-a667-a617c45fceb3"
+    },
+    {
+      "id": "c9b99d9e-abd8-4514-abd1-0d3865f969d6",
+      "ticketCode": "VVT-1766026239043",
+      "scheduleId": "13",
+      "seats": [
+        {
+          "id": "A3",
+          "label": "A3",
+          "type": "vip"
+        },
+        {
+          "id": "A4",
+          "label": "A4",
+          "type": "vip"
+        }
+      ],
+      "totalAmount": 600000,
+      "passengerInfo": {
+        "phone": "0393189677",
+        "fullName": "Như Chu",
+        "email": "chunhu2302@gmail.com",
+        "pickUpStation": "Bến xe Gia Lâm",
+        "dropOffStation": "Bến xe Quy Nhơn - Bình Định",
+        "pickUpStationId": "1",
+        "dropOffStationId": "13"
+      },
+      "status": "waiting_confirmation",
+      "holdExpiresAt": null,
+      "createdAt": "2025-12-18T02:50:39.043Z",
+      "updatedAt": "2025-12-18T02:50:40.900Z",
+      "paymentId": "fe663b69-2b6c-402c-ab76-80045b3eb1df"
+    },
+    {
+      "id": "3e1d6d2d-7a6c-4991-b94f-d8e3fd0eeae3",
+      "ticketCode": "VVT-1766111910937",
+      "scheduleId": "1",
+      "seats": [
+        {
+          "id": "S1-3",
+          "label": "S1-3",
+          "type": "normal"
+        }
+      ],
+      "totalAmount": 220000,
+      "passengerInfo": {
+        "phone": "0812013822",
+        "fullName": "Sơn Nguyễn",
+        "email": "sonseo15072006@gmail.com",
+        "pickUpStation": "Bến xe Nước Ngầm",
+        "dropOffStation": "Bến xe Quy Nhơn - Bình Định",
+        "pickUpStationId": "9",
+        "dropOffStationId": "13"
+      },
+      "status": "expired",
+      "holdExpiresAt": "2025-12-19T02:48:30.937Z",
+      "createdAt": "2025-12-19T02:38:30.937Z",
+      "updatedAt": "2025-12-19T03:16:39.085Z",
+      "paymentId": "b971f930-fd09-4767-a77e-f268404744ed"
     }
   ],
   "routes": [
@@ -3184,15 +3412,6 @@
       "id": 8
     },
     {
-      "name": "Huy Scubidu",
-      "country": "Việt Nam",
-      "rating": 4,
-      "comment": "Huy ăn lonzn",
-      "approved": false,
-      "createdAt": "2025-12-18T00:01:17.720Z",
-      "id": 9
-    },
-    {
       "name": "Trung",
       "country": "Việt Nam",
       "rating": 5,
@@ -3209,20 +3428,82 @@
       "approved": false,
       "createdAt": "2025-12-18T00:09:06.565Z",
       "id": 11
+    },
+    {
+      "name": "Nguyen Dinh Son",
+      "country": "Việt Nam",
+      "rating": 5,
+      "comment": "Hom nay tôi đã đi xe này và có trải nhiệm rất tốt",
+      "approved": false,
+      "createdAt": "2025-12-18T02:15:27.574Z",
+      "id": 12
     }
   ],
-  "contacts": [],
-  "banners": [
+  "contacts": [
     {
-      "title": "d",
-      "subtitle": "d",
-      "imageUrl": "https://vivutoday.com/wp-content/uploads/2024/12/banner-2.png",
-      "link": "",
-      "position": 3,
-      "isActive": true,
-      "startDate": "2025-12-18",
-      "endDate": "2029-03-01",
-      "id": "03781f72-0035-4876-bc23-a91074480108"
+      "fullName": "Đức Anh",
+      "email": "ducanhcualo2403@gmail.com",
+      "phone": "0393189244",
+      "subject": "Em yêu nhà xe",
+      "createdAt": "2025-12-17T15:44:56.383Z",
+      "id": 1
+    },
+    {
+      "fullName": "Đức Anh",
+      "email": "ducanhcualo2403@gmail.com",
+      "phone": "0393189244",
+      "subject": "Em yêu nhà xe",
+      "createdAt": "2025-12-17T15:49:44.386Z",
+      "id": 2
+    },
+    {
+      "fullName": "Đức Anh",
+      "email": "ducanhcualo2403@gmail.com",
+      "phone": "0393189244",
+      "subject": "Em yêu nhà xe",
+      "createdAt": "2025-12-17T15:55:46.429Z",
+      "id": 3
+    },
+    {
+      "fullName": "Son",
+      "email": "sonseo15072006@gmail.com",
+      "phone": "0373249177",
+      "subject": "Goodddd",
+      "createdAt": "2025-12-17T15:56:47.080Z",
+      "id": 4
+    },
+    {
+      "fullName": "Huy Scubidu",
+      "email": "quanghuy432006@gmail.com",
+      "phone": "0393189244",
+      "subject": "Huy ăn lonzn",
+      "createdAt": "2025-12-18T00:01:17.720Z",
+      "id": 5
+    },
+    {
+      "fullName": "Trung",
+      "email": "vtrungdzvcl250906@gmail.com",
+      "phone": "0393189244",
+      "subject": "Dịch vụ tốt 10/10",
+      "createdAt": "2025-12-18T00:08:06.164Z",
+      "id": 6
+    },
+    {
+      "fullName": "Trung",
+      "email": "dvnjg250906@gmail.com",
+      "phone": "0373249177",
+      "subject": "Đức Anh Cửa Lò",
+      "createdAt": "2025-12-18T00:09:06.565Z",
+      "id": 7
+    },
+    {
+      "fullName": "Nguyen Dinh Son",
+      "email": "sonseo15072006@gmail.com",
+      "phone": "0812013822",
+      "subject": "Hom nay tôi đã đi xe này và có trải nhiệm rất tốt",
+      "createdAt": "2025-12-18T02:15:27.574Z",
+      "id": 8
     }
-  ]
+  ],
+  "banners": []
 }
