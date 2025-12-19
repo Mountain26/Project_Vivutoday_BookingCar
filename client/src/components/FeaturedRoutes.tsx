@@ -74,7 +74,7 @@ function FeaturedRoutes() {
     timerRef.current = window.setInterval(() => {
       setDirection('next');
       setStart((s) => (s + 1) % routes.length);
-    }, 5000);
+    }, 4000);
   };
   useEffect(() => {
     startAuto();
@@ -102,7 +102,7 @@ function FeaturedRoutes() {
           {visibleRoutes.map((r) => (
             <Link
               key={`${r.title}-${r.price}`}
-              to={`/ticket?route=${encodeURIComponent(r.title)}`}
+              to={{ pathname: '/routes', search: `?focus=${encodeURIComponent(r.title)}` }}
               style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
               className={`${styles.card} card-item`}
             >

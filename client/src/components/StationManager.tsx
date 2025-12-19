@@ -16,10 +16,35 @@ interface Station {
   descriptions?: string;
 }
 
+interface StationResponse {
+  id: string | number;
+  stations_name?: string;
+  name?: string;
+  location?: string;
+  city?: string;
+  status?: string;
+  address?: string;
+  phone?: string;
+  image?: string;
+  wallpaper?: string;
+  descriptions?: string;
+}
+
+type StationFormData = {
+  name: string;
+  address: string;
+  city: string;
+  phone: string;
+  status: "active" | "inactive";
+  image: string;
+  wallpaper: string;
+  descriptions: string;
+};
+
 export function StationManager() {
   const base = "http://localhost:8080";
   const [stations, setStations] = useState<Station[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   const [searchTerm, setSearchTerm] = useState("");
@@ -28,27 +53,67 @@ export function StationManager() {
   const [editingStation, setEditingStation] = useState<Station | null>(null);
   const itemsPerPage = 5;
 
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<StationFormData>({
     name: "",
     city: "",
-    status: "active" as "active" | "inactive",
+    status: "active",
     address: "",
     phone: "",
     image: "",
     wallpaper: "",
     descriptions: "",
   });
+  const [errors, setErrors] = useState<
+    Partial<Record<keyof StationFormData, string>>
+  >({});
+
+  const clearError = (field: keyof StationFormData) => {
+    setErrors((prev) => {
+      if (!prev[field]) return prev;
+      const updated = { ...prev };
+      delete updated[field];
+      return updated;
+    });
+  };
+
+  const inputClass = (field: keyof StationFormData) =>
+    `w-full px-3 py-2 rounded-lg focus:ring-2 ${
+      errors[field]
+        ? "border border-red-500 focus:ring-red-500 focus:border-red-500"
+        : "border border-gray-300 focus:ring-blue-500 focus:border-transparent"
+    }`;
+
+  const validateForm = (): Partial<Record<keyof StationFormData, string>> => {
+    const validationErrors: Partial<Record<keyof StationFormData, string>> = {};
+    if (!formData.name.trim()) {
+      validationErrors.name = "Vui lòng nhập tên bến xe";
+    }
+    if (!formData.address.trim()) {
+      validationErrors.address = "Vui lòng nhập địa chỉ";
+    }
+    if (!formData.city.trim()) {
+      validationErrors.city = "Vui lòng nhập thành phố";
+    }
+    if (!formData.phone.trim()) {
+      validationErrors.phone = "Vui lòng nhập số điện thoại";
+    }
+    return validationErrors;
+  };
 
   useEffect(() => {
-    setLoading(true);
     axios
-      .get(base + "/stations")
+      .get<StationResponse[]>(base + "/stations")
       .then((res) => {
-        const data: Station[] = (res.data || []).map((s: any) => ({
+        const normalizeStatus = (
+          status?: string
+        ): "active" | "inactive" =>
+          status === "inactive" ? "inactive" : "active";
+
+        const data: Station[] = (res.data ?? []).map((s) => ({
           id: String(s.id),
           name: s.stations_name || s.name || "",
           city: s.location || s.city || "",
-          status: (s.status as any) || "active",
+          status: normalizeStatus(s.status),
           address: s.address || "",
           phone: s.phone || "",
           image: s.image || "",
@@ -88,6 +153,7 @@ export function StationManager() {
       wallpaper: "",
       descriptions: "",
     });
+    setErrors({});
     setIsModalOpen(true);
   };
 
@@ -103,6 +169,7 @@ export function StationManager() {
       wallpaper: station.wallpaper || "",
       descriptions: station.descriptions || "",
     });
+    setErrors({});
     setIsModalOpen(true);
   };
 
@@ -118,6 +185,11 @@ export function StationManager() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    const validationErrors = validateForm();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
     try {
       if (editingStation) {
         await axios.patch(base + "/stations/" + editingStation.id, {
@@ -154,6 +226,7 @@ export function StationManager() {
       }
       setIsModalOpen(false);
       setError(null);
+      setErrors({});
     } catch {
       setError("Lưu bến xe thất bại");
     }
@@ -303,12 +376,16 @@ export function StationManager() {
                 <input
                   type="text"
                   value={formData.name}
-                  onChange={(e) =>
-                    setFormData({ ...formData, name: e.target.value })
-                  }
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  onChange={(e) => {
+                    clearError("name");
+                    setFormData({ ...formData, name: e.target.value });
+                  }}
+                  className={inputClass("name")}
                   required
                 />
+                {errors.name && (
+                  <p className="mt-1 text-sm text-red-600">{errors.name}</p>
+                )}
               </div>
               <div>
                 <label className="block text-sm text-gray-700 mb-1">
@@ -317,12 +394,16 @@ export function StationManager() {
                 <input
                   type="text"
                   value={formData.address}
-                  onChange={(e) =>
-                    setFormData({ ...formData, address: e.target.value })
-                  }
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  onChange={(e) => {
+                    clearError("address");
+                    setFormData({ ...formData, address: e.target.value });
+                  }}
+                  className={inputClass("address")}
                   required
                 />
+                {errors.address && (
+                  <p className="mt-1 text-sm text-red-600">{errors.address}</p>
+                )}
               </div>
               <div>
                 <label className="block text-sm text-gray-700 mb-1">
@@ -331,12 +412,16 @@ export function StationManager() {
                 <input
                   type="text"
                   value={formData.city}
-                  onChange={(e) =>
-                    setFormData({ ...formData, city: e.target.value })
-                  }
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  onChange={(e) => {
+                    clearError("city");
+                    setFormData({ ...formData, city: e.target.value });
+                  }}
+                  className={inputClass("city")}
                   required
                 />
+                {errors.city && (
+                  <p className="mt-1 text-sm text-red-600">{errors.city}</p>
+                )}
               </div>
               <div>
                 <label className="block text-sm text-gray-700 mb-1">
@@ -345,26 +430,34 @@ export function StationManager() {
                 <input
                   type="tel"
                   value={formData.phone}
-                  onChange={(e) =>
-                    setFormData({ ...formData, phone: e.target.value })
-                  }
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  onChange={(e) => {
+                    clearError("phone");
+                    setFormData({ ...formData, phone: e.target.value });
+                  }}
+                  className={inputClass("phone")}
                   required
                 />
+                {errors.phone && (
+                  <p className="mt-1 text-sm text-red-600">{errors.phone}</p>
+                )}
               </div>
               <div>
                 <label className="block text-sm text-gray-700 mb-1">
                   Link ảnh (image URL)
                 </label>
                 <input
-                  type="url"
+                  type="text"
                   value={formData.image}
-                  onChange={(e) =>
-                    setFormData({ ...formData, image: e.target.value })
-                  }
+                  onChange={(e) => {
+                    clearError("image");
+                    setFormData({ ...formData, image: e.target.value });
+                  }}
                   placeholder="https://..."
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className={inputClass("image")}
                 />
+                {errors.image && (
+                  <p className="mt-1 text-sm text-red-600">{errors.image}</p>
+                )}
               </div>
               <div>
                 <label className="block text-sm text-gray-700 mb-1">
@@ -373,12 +466,16 @@ export function StationManager() {
                 <input
                   type="text"
                   value={formData.wallpaper}
-                  onChange={(e) =>
-                    setFormData({ ...formData, wallpaper: e.target.value })
-                  }
+                  onChange={(e) => {
+                    clearError("wallpaper");
+                    setFormData({ ...formData, wallpaper: e.target.value });
+                  }}
                   placeholder="ví dụ: haiphong_wall.jpg"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className={inputClass("wallpaper")}
                 />
+                {errors.wallpaper && (
+                  <p className="mt-1 text-sm text-red-600">{errors.wallpaper}</p>
+                )}
               </div>
               <div>
                 <label className="block text-sm text-gray-700 mb-1">
@@ -386,12 +483,21 @@ export function StationManager() {
                 </label>
                 <textarea
                   value={formData.descriptions}
-                  onChange={(e) =>
-                    setFormData({ ...formData, descriptions: e.target.value })
-                  }
+                  onChange={(e) => {
+                    clearError("descriptions");
+                    setFormData({
+                      ...formData,
+                      descriptions: e.target.value,
+                    });
+                  }}
                   rows={3}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className={inputClass("descriptions")}
                 />
+                {errors.descriptions && (
+                  <p className="mt-1 text-sm text-red-600">
+                    {errors.descriptions}
+                  </p>
+                )}
               </div>
               <div>
                 <label className="block text-sm text-gray-700 mb-1">
@@ -399,22 +505,29 @@ export function StationManager() {
                 </label>
                 <select
                   value={formData.status}
-                  onChange={(e) =>
+                  onChange={(e) => {
+                    clearError("status");
                     setFormData({
                       ...formData,
                       status: e.target.value as "active" | "inactive",
-                    })
-                  }
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    });
+                  }}
+                  className={inputClass("status")}
                 >
                   <option value="active">Hoạt động</option>
                   <option value="inactive">Ngưng hoạt động</option>
                 </select>
+                {errors.status && (
+                  <p className="mt-1 text-sm text-red-600">{errors.status}</p>
+                )}
               </div>
               <div className="flex justify-end gap-3 pt-4">
                 <button
                   type="button"
-                  onClick={() => setIsModalOpen(false)}
+                  onClick={() => {
+                    setIsModalOpen(false);
+                    setErrors({});
+                  }}
                   className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
                 >
                   Hủy

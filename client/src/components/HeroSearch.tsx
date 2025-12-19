@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import styles from '../styles/HeroSearch.module.css';
 import HeroImage from '../assets/img/Image.png';
 
 function HeroSearch() {
+  const navigate = useNavigate();
   const [showDepart, setShowDepart] = useState(false);
   const [showDest, setShowDest] = useState(false);
   const [departures, setDepartures] = useState<string[]>([]);
   const [destinations, setDestinations] = useState<string[]>([]);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const base = import.meta.env.VITE_API_BASE || 'http://localhost:8080';
@@ -24,34 +27,19 @@ function HeroSearch() {
 
     (async () => {
       const loc = await fetchJSON(`${base}/locations`);
-      const stations = await fetchJSON(`${base}/stations`);
 
-      const departList: string[] = [];
-      const destList: string[] = [];
+      const pullList = (raw: unknown) =>
+        Array.isArray(raw)
+          ? raw
+              .filter((item): item is string => typeof item === 'string')
+              .map((item) => item.trim())
+              .filter(Boolean)
+          : [];
 
-      if (loc && Array.isArray(loc.departures)) departList.push(...loc.departures.filter((v: unknown): v is string => typeof v === 'string'));
-      if (loc && Array.isArray(loc.destinations)) destList.push(...loc.destinations.filter((v: unknown): v is string => typeof v === 'string'));
+      const sort = (list: string[]) => [...list].sort((a, b) => a.localeCompare(b, 'vi', { sensitivity: 'accent' }));
 
-      if (Array.isArray(stations)) {
-        const names = stations
-          .map((s: unknown) => {
-            if (s && typeof s === 'object') {
-              const obj = s as Record<string, unknown>;
-              const candidate = obj.name ?? obj.title ?? obj.stationName;
-              return typeof candidate === 'string' ? candidate : null;
-            }
-            return null;
-          })
-          .filter((v): v is string => typeof v === 'string');
-
-        for (const n of names) {
-          if (!departList.includes(n)) departList.push(n);
-          if (!destList.includes(n)) destList.push(n);
-        }
-      }
-
-      setDepartures(departList);
-      setDestinations(destList);
+      setDepartures(sort(pullList(loc?.departures)));
+      setDestinations(sort(pullList(loc?.destinations)));
     })();
   }, []);
 
@@ -66,10 +54,28 @@ function HeroSearch() {
   const pickDepart = (val: string) => {
     setDepartValue(val);
     setShowDepart(false);
+    setError(null);
   };
   const pickDest = (val: string) => {
     setDestValue(val);
     setShowDest(false);
+    setError(null);
+  };
+
+  const handleSearch = () => {
+    const dep = departValue.trim();
+    const dest = destValue.trim();
+
+    const validDep = dep.length > 0 && departures.includes(dep);
+    const validDest = dest.length > 0 && destinations.includes(dest);
+
+    if (!validDep || !validDest) {
+      setError('Vui lòng chọn đúng điểm khởi hành và điểm đến.');
+      return;
+    }
+
+    setError(null);
+    navigate(`/ticket?from=${encodeURIComponent(dep)}&to=${encodeURIComponent(dest)}`);
   };
 
   return (
@@ -132,11 +138,14 @@ function HeroSearch() {
                 <input className={styles.fieldInput} type="text" placeholder="Chọn Ngày Đi" onFocus={(e)=>{e.currentTarget.type='date'}} onBlur={(e)=>{ if(!e.currentTarget.value) e.currentTarget.type='text'}} />
               </div>
             </div>
-            <button className={styles.searchButton}>
+            <button type="button" className={styles.searchButton} onClick={handleSearch}>
               <i className="fa-solid fa-magnifying-glass"></i>
               <span>TÌM CHUYẾN XE</span>
 
             </button>
+            {error && (
+              <p style={{ color: '#d32f2f', marginTop: '0.5rem' }}>{error}</p>
+            )}
             </div>
           </div>
         </div>

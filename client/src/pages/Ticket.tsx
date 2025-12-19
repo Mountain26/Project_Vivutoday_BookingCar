@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import styles from "../styles/Ticket.module.css";
 import Header from "../components/Header";
@@ -8,6 +8,7 @@ import banner from "../assets/img/vivu-phone-banner.png.png";
 
 function Ticket() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [from, setFrom] = useState<string>("");
   const [to, setTo] = useState<string>("");
   const [date, setDate] = useState<string>("");
@@ -55,6 +56,15 @@ function Ticket() {
   }, [brandFilter, vipOnly, discountOnly, timeRange, priceRange]);
   const [page, setPage] = useState<number>(1);
   const pageSize = 5;
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const queryFrom = params.get("from")?.trim() ?? "";
+    const queryTo = params.get("to")?.trim() ?? "";
+
+    if (queryFrom) setFrom(queryFrom);
+    if (queryTo) setTo(queryTo);
+  }, [location.search]);
 
   useEffect(() => {
     const base = "http://localhost:8080";
