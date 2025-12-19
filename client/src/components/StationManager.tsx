@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import "../styles/StationManager.css";
 import type { FormEvent } from "react";
 import { Search, Plus, Edit2, Trash2, MapPin } from "lucide-react";
+import Swal from "sweetalert2";
 import axios from "axios";
 
 interface Station {
@@ -174,12 +175,32 @@ export function StationManager() {
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Bạn có chắc chắn muốn xóa bến xe này?")) return;
+    const confirm = await Swal.fire({
+      title: "Xóa bến xe?",
+      text: "Hành động này không thể hoàn tác.",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Xóa",
+      cancelButtonText: "Hủy",
+      confirmButtonColor: "#d33",
+    });
+    if (!confirm.isConfirmed) return;
     try {
       await axios.delete(base + "/stations/" + id);
       setStations((prev) => prev.filter((s) => s.id !== id));
+      await Swal.fire({
+        title: "Đã xóa",
+        icon: "success",
+        timer: 1200,
+        showConfirmButton: false,
+      });
     } catch {
       setError("Xóa bến xe thất bại");
+      await Swal.fire({
+        title: "Lỗi",
+        text: "Không thể xóa bến xe.",
+        icon: "error",
+      });
     }
   };
 
