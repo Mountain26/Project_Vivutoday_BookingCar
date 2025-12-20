@@ -1,6 +1,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import "../styles/PaymentProviderManager.css";
+import Swal from "sweetalert2";
 import type { FormEvent } from "react";
 import {
   Search,
@@ -113,14 +114,27 @@ export function PaymentProviderManager() {
   };
 
   const handleDelete = async (id: string) => {
-    if (confirm("Bạn có chắc chắn muốn xóa nhà cung cấp thanh toán này?")) {
-      try {
-        await deletePaymentProvider(id);
-        fetchProviders();
-      } catch (error) {
-        console.error("Lỗi khi xóa nhà cung cấp thanh toán:", error);
+    Swal.fire({
+      title: "Bạn có chắc chắn muốn xóa?",
+      text: "Hành động này không thể hoàn tác!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#d33",
+      cancelButtonColor: "#3085d6",
+      confirmButtonText: "Xóa",
+      cancelButtonText: "Hủy"
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        try {
+          await deletePaymentProvider(id);
+          fetchProviders();
+          Swal.fire("Đã xóa!", "Nhà cung cấp đã được xóa.", "success");
+        } catch (error) {
+          console.error("Lỗi khi xóa nhà cung cấp thanh toán:", error);
+          Swal.fire("Lỗi!", "Không thể xóa nhà cung cấp.", "error");
+        }
       }
-    }
+    });
   };
 
   const handleSubmit = async (e: FormEvent) => {
