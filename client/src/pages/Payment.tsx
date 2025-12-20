@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
+import axios from "axios";
+import { getPaymentProviders } from "../api/paymentProviderApi";
 import { useLocation, useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
 import styles from "../styles/Payment.module.css";
@@ -58,10 +60,18 @@ type RawSchedulePayload = Partial<SchedulePayload> & {
 
 type TicketStatus = "pending_payment" | "waiting_confirmation" | "paid" | "cancelled" | "expired";
 
+
 type PaymentMethod = {
   id: string;
-  label: string;
+  name?: string;
+  code?: string;
+  label?: string;
   description?: string;
+  logo?: string;
+  apiKey?: string;
+  secretKey?: string;
+  isActive?: boolean;
+  fees?: number;
   qrCodeUrl?: string;
   active?: boolean;
 };
@@ -192,20 +202,12 @@ const Payment = () => {
 
     const fetchData = async () => {
       try {
-        const [scheduleResponse, methodsResponse] = await Promise.all([
-          fetch(`${API_BASE_URL}/schedules/${scheduleId}`),
-          fetch(`${API_BASE_URL}/paymentMethods?active=true`),
+        const [scheduleResponse, providers] = await Promise.all([
+          axios.get(`${API_BASE_URL}/schedules/${scheduleId}`),
+          getPaymentProviders(),
         ]);
 
-        if (!scheduleResponse.ok) {
-          throw new Error(`Failed to load schedule ${scheduleResponse.status}`);
-        }
-
-        if (!methodsResponse.ok) {
-          throw new Error(`Failed to load payment methods ${methodsResponse.status}`);
-        }
-
-        const schedule = (await scheduleResponse.json()) as RawSchedulePayload;
+        const schedule = scheduleResponse.data as RawSchedulePayload;
         const normalizedSchedule: SchedulePayload = {
           ...schedule,
           id: stringWithFallback(schedule.id, scheduleId ?? ""),
@@ -227,7 +229,16 @@ const Payment = () => {
           pickUpStations: normalizeStations(schedule.pickUpStations),
           dropOffStations: normalizeStations(schedule.dropOffStations),
         };
-        const methods = (await methodsResponse.json()) as PaymentMethod[];
+        // Lấy các provider đang hoạt động
+        const activeProviders = (providers as import("../api/paymentProviderApi").PaymentProvider[]).filter((p) => p.isActive);
+        // Map sang format PaymentMethod cũ nếu cần
+        const methods: PaymentMethod[] = activeProviders.map((p) => ({
+          id: p.code || p.id,
+          label: p.name,
+          description: p.description,
+          logo: p.logo,
+          fees: p.fees,
+        }));
 
         if (cancelled) {
           return;
@@ -367,29 +378,15 @@ const Payment = () => {
 
     try {
       setCreatingHold(true);
-      const response = await fetch(`${API_BASE_URL}/tickets`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          scheduleId: scheduleInfo.id,
-          seatIds: seats.map((seat) => seat.id),
-          passengerInfo: state.passengerInfo,
-          totalAmount: amount,
-          paymentMethodId: selectedMethodId,
-        }),
+      const response = await axios.post(`${API_BASE_URL}/tickets`, {
+        scheduleId: scheduleInfo.id,
+        seatIds: seats.map((seat) => seat.id),
+        passengerInfo: state.passengerInfo,
+        totalAmount: amount,
+        paymentMethodId: selectedMethodId,
       });
 
-      if (!response.ok) {
-        const errorPayload = await response.json().catch(() => ({}));
-        const message =
-          (errorPayload && (errorPayload.message as string)) ||
-          `Không thể giữ ghế (mã lỗi ${response.status}).`;
-        throw new Error(message);
-      }
-
-      const payload = (await response.json()) as {
+      const payload = response.data as {
         ticket: TicketRecord;
         payment: PaymentRecord;
         paymentMethod: PaymentMethod;
@@ -410,13 +407,16 @@ const Payment = () => {
       });
     } catch (error) {
       console.error("Create ticket failed", error);
+      let message = "Ghế đã được khách khác chọn. Vui lòng thử lại.";
+      if (axios.isAxiosError(error)) {
+        message = error.response?.data?.message || `Không thể giữ ghế (mã lỗi ${error.response?.status})`;
+      } else if (error instanceof Error) {
+        message = error.message;
+      }
       await Swal.fire({
         icon: "error",
         title: "Không thể giữ ghế",
-        text:
-          error instanceof Error
-            ? error.message
-            : "Ghế đã được khách khác chọn. Vui lòng thử lại.",
+        text: message,
         confirmButtonText: "Đóng",
       });
     } finally {
@@ -431,27 +431,12 @@ const Payment = () => {
 
     try {
       setConfirming(true);
-      const response = await fetch(`${API_BASE_URL}/tickets/${ticketRecord.id}/confirm-payment`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ status: "success" }),
-      });
+      const response = await axios.post(`${API_BASE_URL}/tickets/${ticketRecord.id}/confirm-payment`, { status: "success" });
 
-      if (!response.ok) {
-        const errorPayload = await response.json().catch(() => ({}));
-        const message =
-          (errorPayload && (errorPayload.message as string)) ||
-          `Không thể xác nhận thanh toán (mã lỗi ${response.status}).`;
-        throw new Error(message);
-      }
-
-      const payload = (await response.json()) as {
+      const payload = response.data as {
         ticket: TicketRecord;
         payment: PaymentRecord;
       };
-
 
       setTicketRecord(payload.ticket);
       setPaymentRecord(payload.payment);
@@ -493,10 +478,16 @@ const Payment = () => {
       });
     } catch (error) {
       console.error("Confirm payment failed", error);
+      let message = "Vui lòng thử lại sau.";
+      if (axios.isAxiosError(error)) {
+        message = error.response?.data?.message || `Không thể xác nhận thanh toán (mã lỗi ${error.response?.status})`;
+      } else if (error instanceof Error) {
+        message = error.message;
+      }
       await Swal.fire({
         icon: "error",
         title: "Không thể xác nhận",
-        text: error instanceof Error ? error.message : "Vui lòng thử lại sau.",
+        text: message,
         confirmButtonText: "Đóng",
       });
     } finally {
@@ -511,19 +502,7 @@ const Payment = () => {
 
     try {
       setCancelling(true);
-      const response = await fetch(`${API_BASE_URL}/tickets/${ticketRecord.id}/cancel`, {
-        method: "POST",
-      });
-
-      if (!response.ok) {
-        const errorPayload = await response.json().catch(() => ({}));
-        const message =
-          (errorPayload && (errorPayload.message as string)) ||
-          `Không thể hủy vé (mã lỗi ${response.status}).`;
-        throw new Error(message);
-      }
-
-      await response.json();
+      await axios.post(`${API_BASE_URL}/tickets/${ticketRecord.id}/cancel`);
       setTicketRecord(null);
       setPaymentRecord(null);
 
@@ -535,10 +514,16 @@ const Payment = () => {
       });
     } catch (error) {
       console.error("Cancel ticket failed", error);
+      let message = "Vui lòng thử lại sau.";
+      if (axios.isAxiosError(error)) {
+        message = error.response?.data?.message || `Không thể hủy vé (mã lỗi ${error.response?.status})`;
+      } else if (error instanceof Error) {
+        message = error.message;
+      }
       await Swal.fire({
         icon: "error",
         title: "Không thể hủy",
-        text: error instanceof Error ? error.message : "Vui lòng thử lại sau.",
+        text: message,
         confirmButtonText: "Đóng",
       });
     } finally {
@@ -560,7 +545,7 @@ const Payment = () => {
         return;
       }
       try {
-        await fetch(`${API_BASE_URL}/tickets/${ticketRecord.id}/cancel`, { method: "POST" });
+        await axios.post(`${API_BASE_URL}/tickets/${ticketRecord.id}/cancel`);
       } catch (error) {
         console.error("Auto cancel on back failed", error);
       }
@@ -861,18 +846,35 @@ const Payment = () => {
           <div className={styles.paymentMethods}>
             {paymentMethods.map((method) => {
               const isActive = method.id === selectedMethodId;
+              const logoUrl = method.logo && method.logo.trim() ? method.logo : undefined;
               return (
                 <button
                   key={method.id}
                   type="button"
-                  className={`${styles.paymentMethod} ${
-                    isActive ? styles.paymentMethodActive : ""
-                  }`}
+                  className={`${styles.paymentMethod} ${isActive ? styles.paymentMethodActive : ""}`}
                   onClick={() => handleSelectPayment(method.id)}
                   disabled={creatingHold || confirming}
                   aria-pressed={isActive}
                 >
-                  <span className={styles.paymentMethodName}>{method.label}</span>
+                  <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    {logoUrl ? (
+                      <img
+                        src={logoUrl}
+                        alt={method.label || 'Logo'}
+                        style={{ width: 28, height: 28, objectFit: 'contain', borderRadius: 6, background: '#f3f4f6', marginRight: 8 }}
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).src = 'https://res.cloudinary.com/dcew6wv4a/image/upload/v1717140000/default_payment_logo.png';
+                        }}
+                      />
+                    ) : (
+                      <img
+                        src={'https://res.cloudinary.com/dcew6wv4a/image/upload/v1717140000/default_payment_logo.png'}
+                        alt="No logo"
+                        style={{ width: 28, height: 28, objectFit: 'contain', borderRadius: 6, background: '#f3f4f6', marginRight: 8 }}
+                      />
+                    )}
+                    <span className={styles.paymentMethodName}>{method.label}</span>
+                  </span>
                   {method.description ? (
                     <span className={styles.paymentMethodDescription}>{method.description}</span>
                   ) : null}
