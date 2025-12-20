@@ -1,4 +1,5 @@
-import { useState } from "react";
+
+import { useState, useEffect, useRef } from "react";
 import "../styles/PaymentProviderManager.css";
 import type { FormEvent } from "react";
 import {
@@ -9,77 +10,58 @@ import {
   ToggleLeft,
   ToggleRight,
 } from "lucide-react";
+import {
+  getPaymentProviders,
+  addPaymentProvider,
+  updatePaymentProvider,
+  deletePaymentProvider,
+} from "../api/paymentProviderApi";
+import type { PaymentProvider } from "../api/paymentProviderApi";
 
-interface PaymentProvider {
-  id: string;
-  name: string;
-  code: string;
-  logo: string;
-  apiKey: string;
-  secretKey: string;
-  description: string;
-  isActive: boolean;
-  fees: number;
-}
 
 export function PaymentProviderManager() {
-  const [providers, setProviders] = useState<PaymentProvider[]>([
-    {
-      id: "1",
-      name: "MoMo",
-      code: "MOMO",
-      logo: "💳",
-      apiKey: "momo_api_key_********",
-      secretKey: "momo_secret_key_********",
-      description: "Ví điện tử MoMo - Thanh toán nhanh chóng, tiện lợi",
-      isActive: true,
-      fees: 1.5,
-    },
-    {
-      id: "2",
-      name: "ZaloPay",
-      code: "ZALOPAY",
-      logo: "💰",
-      apiKey: "zalopay_api_key_********",
-      secretKey: "zalopay_secret_key_********",
-      description: "Ví điện tử ZaloPay - Ưu đãi hấp dẫn",
-      isActive: true,
-      fees: 1.5,
-    },
-    {
-      id: "3",
-      name: "VNPay",
-      code: "VNPAY",
-      logo: "🏦",
-      apiKey: "vnpay_api_key_********",
-      secretKey: "vnpay_secret_key_********",
-      description: "Cổng thanh toán VNPay - Liên kết ngân hàng",
-      isActive: true,
-      fees: 2.0,
-    },
-    {
-      id: "4",
-      name: "Thẻ ATM/Visa/Master",
-      code: "CARD",
-      logo: "💳",
-      apiKey: "card_api_key_********",
-      secretKey: "card_secret_key_********",
-      description: "Thanh toán bằng thẻ ngân hàng",
-      isActive: true,
-      fees: 2.5,
-    },
-    {
-      id: "5",
-      name: "PayPal",
-      code: "PAYPAL",
-      logo: "🌐",
-      apiKey: "paypal_api_key_********",
-      secretKey: "paypal_secret_key_********",
-      description: "Thanh toán quốc tế PayPal",
-      isActive: false,
-      fees: 3.5,
-    },
-  ]);
+  // Cloudinary config
+  const CLOUDINARY_CLOUD_NAME = "dcew6wv4a";
+  const CLOUDINARY_UPLOAD_PRESET = "Mountain"; // Đã đổi sang preset đúng với Cloudinary
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  // Cloudinary upload handler
+  const handleLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const formDataUpload = new FormData();
+    formDataUpload.append("file", file);
+    formDataUpload.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+    try {
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+        method: "POST",
+        body: formDataUpload,
+      });
+      const data = await res.json();
+      if (data.secure_url) {
+        setFormData((prev) => ({ ...prev, logo: data.secure_url }));
+      } else {
+        alert("Upload thất bại. Vui lòng thử lại hoặc kiểm tra preset.");
+      }
+    } catch {
+      alert("Lỗi upload ảnh lên Cloudinary");
+    }
+  };
+  const [providers, setProviders] = useState<PaymentProvider[]>([]);
+
+  const fetchProviders = async () => {
+    try {
+      const data = await getPaymentProviders();
+      setProviders(data);
+    } catch (error) {
+      console.error("Lỗi khi lấy danh sách nhà cung cấp thanh toán:", error);
+    }
+  };
+
+  useEffect(() => {
+    (async () => {
+      await fetchProviders();
+    })();
+  }, []);
 
   const [searchTerm, setSearchTerm] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -89,8 +71,7 @@ export function PaymentProviderManager() {
   const [formData, setFormData] = useState({
     name: "",
     code: "",
-    logo: "💳",
-    apiKey: "",
+    logo: "",
     secretKey: "",
     description: "",
     isActive: true,
@@ -108,8 +89,7 @@ export function PaymentProviderManager() {
     setFormData({
       name: "",
       code: "",
-      logo: "💳",
-      apiKey: "",
+      logo: "",
       secretKey: "",
       description: "",
       isActive: true,
@@ -123,8 +103,7 @@ export function PaymentProviderManager() {
     setFormData({
       name: provider.name,
       code: provider.code,
-      logo: provider.logo,
-      apiKey: provider.apiKey,
+      logo: provider.logo || "",
       secretKey: provider.secretKey,
       description: provider.description,
       isActive: provider.isActive,
@@ -133,34 +112,39 @@ export function PaymentProviderManager() {
     setIsModalOpen(true);
   };
 
-  const handleDelete = (id: string) => {
+  const handleDelete = async (id: string) => {
     if (confirm("Bạn có chắc chắn muốn xóa nhà cung cấp thanh toán này?")) {
-      setProviders(providers.filter((p) => p.id !== id));
+      try {
+        await deletePaymentProvider(id);
+        fetchProviders();
+      } catch (error) {
+        console.error("Lỗi khi xóa nhà cung cấp thanh toán:", error);
+      }
     }
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (editingProvider) {
-      setProviders(
-        providers.map((p) =>
-          p.id === editingProvider.id ? { ...p, ...formData } : p
-        )
-      );
-    } else {
-      const newProvider: PaymentProvider = {
-        id: Date.now().toString(),
-        ...formData,
-      };
-      setProviders([...providers, newProvider]);
+    try {
+      if (editingProvider) {
+        await updatePaymentProvider(editingProvider.id, formData);
+      } else {
+        await addPaymentProvider(formData);
+      }
+      setIsModalOpen(false);
+      fetchProviders();
+    } catch (error) {
+      console.error("Lỗi khi lưu nhà cung cấp thanh toán:", error);
     }
-    setIsModalOpen(false);
   };
 
-  const toggleActive = (id: string) => {
-    setProviders(
-      providers.map((p) => (p.id === id ? { ...p, isActive: !p.isActive } : p))
-    );
+  const toggleActive = async (id: string, current: boolean) => {
+    try {
+      await updatePaymentProvider(id, { isActive: !current });
+      fetchProviders();
+    } catch (error) {
+      console.error("Lỗi khi cập nhật trạng thái:", error);
+    }
   };
 
   return (
@@ -189,7 +173,11 @@ export function PaymentProviderManager() {
           <div key={provider.id} className="ppm-card">
             <div className="ppm-card__header">
               <div className="ppm-card__title">
-                <div className="ppm-logo">{provider.logo}</div>
+                <div className="ppm-logo">
+                  {provider.logo ? (
+                    <img src={provider.logo} alt="logo" style={{ maxHeight: 32, maxWidth: 32, objectFit: "contain" }} />
+                  ) : null}
+                </div>
                 <div className="ppm-titlewrap">
                   <h3 className="ppm-name">{provider.name}</h3>
                   <span
@@ -208,10 +196,7 @@ export function PaymentProviderManager() {
                 <p className="label-xs">Mã code</p>
                 <p className="mono text-strong">{provider.code}</p>
               </div>
-              <div>
-                <p className="label-xs">API Key</p>
-                <p className="mono muted truncate">{provider.apiKey}</p>
-              </div>
+
               <div>
                 <p className="label-xs">Phí giao dịch</p>
                 <p className="text-strong">{provider.fees}%</p>
@@ -224,7 +209,7 @@ export function PaymentProviderManager() {
 
             <div className="ppm-card__actions">
               <button
-                onClick={() => toggleActive(provider.id)}
+                onClick={() => toggleActive(provider.id, provider.isActive)}
                 className={`ppm-btn ppm-btn-block ${
                   provider.isActive
                     ? "ppm-btn-outline-warning"
@@ -303,17 +288,33 @@ export function PaymentProviderManager() {
 
               <div className="form-row form-row--two">
                 <div>
-                  <label className="form-label">Logo (emoji)</label>
+                  <label className="form-label">Logo (Cloudinary)</label>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <input
+                      type="text"
+                      value={formData.logo}
+                      onChange={(e) => setFormData({ ...formData, logo: e.target.value })}
+                      className="input"
+                      placeholder="URL ảnh hoặc upload"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      className="ppm-btn ppm-btn-outline-primary"
+                    >
+                      Chọn ảnh
+                    </button>
+                  </div>
                   <input
-                    type="text"
-                    value={formData.logo}
-                    onChange={(e) =>
-                      setFormData({ ...formData, logo: e.target.value })
-                    }
-                    className="input"
-                    placeholder="💳"
-                    required
+                    type="file"
+                    accept="image/*"
+                    style={{ display: "none" }}
+                    ref={fileInputRef}
+                    onChange={handleLogoUpload}
                   />
+                  {formData.logo && (
+                    <img src={formData.logo} alt="logo preview" style={{ marginTop: 8, maxHeight: 40 }} />
+                  )}
                 </div>
                 <div>
                   <label className="form-label">Phí giao dịch (%)</label>
@@ -334,19 +335,7 @@ export function PaymentProviderManager() {
                 </div>
               </div>
 
-              <div className="form-row">
-                <label className="form-label">API Key</label>
-                <input
-                  type="text"
-                  value={formData.apiKey}
-                  onChange={(e) =>
-                    setFormData({ ...formData, apiKey: e.target.value })
-                  }
-                  className="input mono"
-                  placeholder="your_api_key_here"
-                  required
-                />
-              </div>
+
 
               <div className="form-row">
                 <label className="form-label">Mô tả</label>

@@ -432,7 +432,7 @@ const SeatSelection = () => {
       }
 
       if (prev.length >= MAX_SELECTION) {
-        setFormError(`Mỗi lần đặt chỉ tối đa ${MAX_SELECTION} vé. Vui lòng bỏ bớt ghế đã chọn.`);
+        setFormError(`Mỗi lần đặt chỉ tối đa ${MAX_SELECTION} vé. Vui lòng bỏ bớt ghế đã chọn.\nNếu muốn đặt nhiều hơn 4 ghế vui lòng liên hệ tổng đài để được hỗ trợ!`);
         return prev;
       }
 
@@ -465,7 +465,7 @@ const SeatSelection = () => {
     }
 
     if (selectedSeats.length > MAX_SELECTION) {
-      setFormError(`Mỗi lần đặt chỉ tối đa ${MAX_SELECTION} vé. Vui lòng bỏ bớt ghế đã chọn.`);
+      setFormError(`Mỗi lần đặt chỉ tối đa ${MAX_SELECTION} vé. Vui lòng bỏ bớt ghế đã chọn.\nNếu muốn đặt nhiều hơn 4 ghế vui lòng liên hệ tổng đài để được hỗ trợ!`);
       return;
     }
 
