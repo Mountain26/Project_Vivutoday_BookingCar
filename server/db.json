@@ -1624,36 +1624,24 @@
           "B2",
           "B3",
           "B4"
+        ],
+        [
+          "S1-3",
+          "S2-3",
+          "S3-3",
+          "S4-3"
+        ],
+        [
+          "S1-4",
+          "S2-4",
+          "S3-4",
+          "S4-4"
         ]
       ],
       "seatCatalog": [
         {
           "id": "A1",
           "label": "A1",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A2",
-          "label": "A2",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A3",
-          "label": "A3",
-          "type": "vip",
-          "status": "available",
-          "heldByTicketId": null,
-          "holdExpiresAt": null
-        },
-        {
-          "id": "A4",
-          "label": "A4",
           "type": "vip",
           "status": "available",
           "heldByTicketId": null,
@@ -1668,9 +1656,57 @@
           "holdExpiresAt": null
         },
         {
+          "id": "S1-3",
+          "label": "S1-3",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "S1-4",
+          "label": "S1-4",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A2",
+          "label": "A2",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
           "id": "B2",
           "label": "B2",
           "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "S2-3",
+          "label": "S2-3",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "S2-4",
+          "label": "S2-4",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A3",
+          "label": "A3",
+          "type": "vip",
           "status": "available",
           "heldByTicketId": null,
           "holdExpiresAt": null
@@ -1684,8 +1720,48 @@
           "holdExpiresAt": null
         },
         {
+          "id": "S3-3",
+          "label": "S3-3",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "S3-4",
+          "label": "S3-4",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "A4",
+          "label": "A4",
+          "type": "vip",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
           "id": "B4",
           "label": "B4",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "S4-3",
+          "label": "S4-3",
+          "type": "normal",
+          "status": "available",
+          "heldByTicketId": null,
+          "holdExpiresAt": null
+        },
+        {
+          "id": "S4-4",
+          "label": "S4-4",
           "type": "normal",
           "status": "available",
           "heldByTicketId": null,

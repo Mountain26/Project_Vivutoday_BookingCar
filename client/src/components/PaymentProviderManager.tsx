@@ -98,7 +98,6 @@ export function PaymentProviderManager() {
     });
     setIsModalOpen(true);
   };
-
   const handleEdit = (provider: PaymentProvider) => {
     setEditingProvider(provider);
     setFormData({
@@ -112,7 +111,6 @@ export function PaymentProviderManager() {
     });
     setIsModalOpen(true);
   };
-
   const handleDelete = async (id: string) => {
     Swal.fire({
       title: "Bạn có chắc chắn muốn xóa?",
@@ -160,7 +158,6 @@ export function PaymentProviderManager() {
       console.error("Lỗi khi cập nhật trạng thái:", error);
     }
   };
-
   return (
     <div className="payment-provider-manager">
       {/* Header Actions */}
@@ -210,7 +207,6 @@ export function PaymentProviderManager() {
                 <p className="label-xs">Mã code</p>
                 <p className="mono text-strong">{provider.code}</p>
               </div>
-
               <div>
                 <p className="label-xs">Phí giao dịch</p>
                 <p className="text-strong">{provider.fees}%</p>
