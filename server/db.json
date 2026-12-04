@@ -3792,5 +3792,39 @@
       "id": 8
     }
   ],
-  "banners": []
+  "banners": [
+    {
+      "title": "ĐẶT XE NHANH CHÓNG",
+      "subtitle": "HÀNH TRÌNH KHỎE RE",
+      "imageUrl": "https://vivutoday.com/wp-content/uploads/2024/12/banner-1.png",
+      "link": "",
+      "position": 1,
+      "isActive": true,
+      "startDate": "2025-12-20",
+      "endDate": "2026-01-01",
+      "id": "6efb064c-c8cb-4d00-9b03-be8142e474dc"
+    },
+    {
+      "title": "XUÂN SUM VẦY",
+      "subtitle": "XUAN TRỌN VẸN",
+      "imageUrl": "https://vivutoday.com/wp-content/uploads/2024/12/banner-2.png",
+      "link": "",
+      "position": 2,
+      "isActive": true,
+      "startDate": "2025-12-20",
+      "endDate": "2026-01-10",
+      "id": "e1fa83f9-1f10-4107-b5b8-f467062c4745"
+    },
+    {
+      "title": "ĐẶT VÉ KHỨ HỒI",
+      "subtitle": "ƯU ĐÃI NHÂN ĐÔI",
+      "imageUrl": "https://res.cloudinary.com/dasqncvcr/image/upload/v1766258014/banner/u5sjdrcr45xeyqbcjwva.png",
+      "link": "",
+      "position": 3,
+      "isActive": true,
+      "startDate": "2025-12-20",
+      "endDate": "2026-01-20",
+      "id": "5c2c0ebf-e92a-4711-aa5d-f56c9f321cb9"
+    }
+  ]
 }

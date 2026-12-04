@@ -6,11 +6,11 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 
 type RouteItem = {
-  id: number;
+  id: string;
   departure: string;
   arrival: string;
   distance: number;
-  estimated_time: number; // in hours
+  estimatedTime: string;
   image?: string;
 };
 
@@ -67,7 +67,7 @@ export default function RoutePage() {
           const total = allDataRaw.length;
           const t = Math.max(1, Math.ceil(total / PAGE_SIZE));
           setTotalPages(t);
-          const slice = allData.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+          const slice = allDataRaw.map(mapRoute).slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
           setRoutes(slice || []);
         }
       } catch (err) {

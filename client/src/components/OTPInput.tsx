@@ -50,7 +50,7 @@ function OTPInput(props: Props) {
       {values.map((v, i) => (
         <input
           key={i}
-          ref={(el) => (inputs.current[i] = el)}
+          ref={(el) => { inputs.current[i] = el; }}
           value={v}
           onChange={(e) => handleChange(i, e.target.value)}
           onKeyDown={(e) => handleKey(e, i)}
