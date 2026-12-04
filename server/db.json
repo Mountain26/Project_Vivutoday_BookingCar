@@ -1,1 +1,251 @@
-{}
+{
+  "trips": [
+    {
+      "id": "1",
+      "name": "Vip Phương Huy Luxury",
+      "rating": 4.5,
+      "reviews": 21,
+      "type": "Limousine 9 chỗ",
+      "isVip": true,
+      "isDiscount": true,
+      "from": "Hà Nội",
+      "to": "Hải Phòng",
+      "departTime": "08:00",
+      "arriveTime": "09:30",
+      "price": 220000,
+      "seatsLeft": 10,
+      "departStation": "Ha Noi Office - Co Linh",
+      "arriveStation": "Bến xe Thượng Lý - Hải Phòng",
+      "duration": "1h30'",
+      "busPlate": "15B-028.68",
+      "dateNote": "*Thuộc chuyến 08:00 Hà Nội - Hải Phòng",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0_D0BJFheKtxLDNnobOuU4YZiWrGP_l72Ew&s",
+      "bookedSeats": ["B1", "D1"],
+      "pickUpStations": [
+        { "value": "Ha Noi Office - Co Linh", "label": "Văn phòng Cổ Linh - Hà Nội" },
+        { "value": "Bến xe Gia Lâm", "label": "Bến xe Gia Lâm" },
+        { "value": "Sân bay Nội Bài", "label": "Sân bay Nội Bài" }
+      ],
+      "dropOffStations": [
+        { "value": "Bến xe Thượng Lý - Hải Phòng", "label": "Bến xe Thượng Lý - Hải Phòng" },
+        { "value": "Trung tâm Hải Phòng", "label": "Trung tâm TP. Hải Phòng" }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Hoàng Anh Limousine (Hải Phòng)",
+      "rating": 4.8,
+      "reviews": 310,
+      "type": "Limousine 9 chỗ",
+      "isVip": true,
+      "isDiscount": false,
+      "from": "Hà Nội",
+      "to": "Hải Phòng",
+      "departTime": "14:15",
+      "arriveTime": "16:00",
+      "price": 280000,
+      "seatsLeft": 7,
+      "departStation": "VP Mỹ Đình - Hà Nội",
+      "arriveStation": "Bến xe Niệm Nghĩa - Hải Phòng",
+      "duration": "1h45'",
+      "busPlate": "29B-456.78",
+      "dateNote": "*Thuộc chuyến 14:15 Hà Nội - Hải Phòng",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0_D0BJFheKtxLDNnobOuU4YZiWrGP_l72Ew&s",
+      "bookedSeats": ["B1", "B2", "D1"],
+      "pickUpStations": [
+        { "value": "VP Mỹ Đình - Hà Nội", "label": "VP Mỹ Đình - Hà Nội" },
+        { "value": "Bến xe Nước Ngầm", "label": "Bến xe Nước Ngầm" }
+      ],
+      "dropOffStations": [
+        { "value": "Bến xe Niệm Nghĩa - Hải Phòng", "label": "Bến xe Niệm Nghĩa - Hải Phòng" },
+        { "value": "Cầu Rào - Hải Phòng", "label": "Cầu Rào - Hải Phòng" }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Anh Huy Đất Cảng",
+      "rating": 4.6,
+      "reviews": 185,
+      "type": "Ghế ngồi 29 chỗ",
+      "isVip": false,
+      "isDiscount": true,
+      "from": "Hà Nội",
+      "to": "Hải Phòng",
+      "departTime": "21:00",
+      "arriveTime": "22:45",
+      "price": 150000,
+      "seatsLeft": 14,
+      "departStation": "Bến xe Gia Lâm",
+      "arriveStation": "Bến xe Cầu Rào",
+      "duration": "1h45'",
+      "busPlate": "15B-019.99",
+      "dateNote": "*Thuộc chuyến 21:00 Hà Nội - Hải Phòng",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0_D0BJFheKtxLDNnobOuU4YZiWrGP_l72Ew&s",
+      "bookedSeats": ["D1"],
+      "pickUpStations": [
+        { "value": "Bến xe Gia Lâm", "label": "Bến xe Gia Lâm" },
+        { "value": "Bến xe Yên Nghĩa", "label": "Bến xe Yên Nghĩa" }
+      ],
+      "dropOffStations": [
+        { "value": "Bến xe Cầu Rào", "label": "Bến xe Cầu Rào" },
+        { "value": "Ngã 4 Quán Toan", "label": "Ngã 4 Quán Toan" }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Xe Sao Việt Limousine",
+      "rating": 4.9,
+      "reviews": 520,
+      "type": "Cabin VIP 22 phòng",
+      "isVip": true,
+      "isDiscount": true,
+      "from": "Hà Nội",
+      "to": "Đà Nẵng",
+      "departTime": "18:30",
+      "arriveTime": "07:00",
+      "price": 450000,
+      "seatsLeft": 9,
+      "departStation": "VP Mỹ Đình - Hà Nội",
+      "arriveStation": "Bến xe Trung tâm Đà Nẵng",
+      "duration": "12h30'",
+      "busPlate": "29B-123.45",
+      "dateNote": "*Thuộc chuyến 18:30 Hà Nội - Đà Nẵng",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0_D0BJFheKtxLDNnobOuU4YZiWrGP_l72Ew&s",
+      "bookedSeats": ["B1", "D1", "F1"],
+      "pickUpStations": [
+        { "value": "VP Mỹ Đình - Hà Nội", "label": "VP Mỹ Đình" },
+        { "value": "Bến xe Gia Lâm", "label": "Bến xe Gia Lâm" },
+        { "value": "Sân bay Nội Bài", "label": "Sân bay Nội Bài" }
+      ],
+      "dropOffStations": [
+        { "value": "Bến xe Trung tâm Đà Nẵng", "label": "Bến xe Trung tâm Đà Nẵng" },
+        { "value": "Trung tâm Sông Hàn", "label": "Trung tâm Sông Hàn" },
+        { "value": "Sân bay Đà Nẵng", "label": "Sân bay Đà Nẵng" }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Cát Bà Express",
+      "rating": 4.7,
+      "reviews": 240,
+      "type": "Limousine 11 chỗ",
+      "isVip": true,
+      "isDiscount": false,
+      "from": "Hà Nội",
+      "to": "Nam Định",
+      "departTime": "09:30",
+      "arriveTime": "11:15",
+      "price": 180000,
+      "seatsLeft": 8,
+      "departStation": "Bến xe Nước Ngầm",
+      "arriveStation": "Bến xe Nam Định",
+      "duration": "1h45'",
+      "busPlate": "18B-008.88",
+      "dateNote": "*Thuộc chuyến 09:30 Hà Nội - Nam Định",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0_D0BJFheKtxLDNnobOuU4YZiWrGP_l72Ew&s",
+      "bookedSeats": ["B3", "D2"],
+      "pickUpStations": [
+        { "value": "Bến xe Nước Ngầm", "label": "Bến xe Nước Ngầm" },
+        { "value": "Bến xe Giáp Bát", "label": "Bến xe Giáp Bát" }
+      ],
+      "dropOffStations": [
+        { "value": "Bến xe Nam Định", "label": "Bến xe Nam Định" },
+        { "value": "Big C Nam Định", "label": "Big C Nam Định" }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Xe Tiến Oanh Limousine",
+      "rating": 4.8,
+      "reviews": 412,
+      "type": "Giường nằm Limousine 34 chỗ",
+      "isVip": true,
+      "isDiscount": true,
+      "from": "Sài Gòn",
+      "to": "Đà Lạt",
+      "departTime": "22:30",
+      "arriveTime": "05:00",
+      "price": 320000,
+      "seatsLeft": 12,
+      "departStation": "Bến xe Miền Đông",
+      "arriveStation": "Bến xe Liên tỉnh Đà Lạt",
+      "duration": "6h30'",
+      "busPlate": "51B-298.12",
+      "dateNote": "*Thuộc chuyến 22:30 Sài Gòn - Đà Lạt",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0_D0BJFheKtxLDNnobOuU4YZiWrGP_l72Ew&s",
+      "bookedSeats": ["B1", "D1", "D3"],
+      "pickUpStations": [
+        { "value": "Bến xe Miền Đông", "label": "Bến xe Miền Đông" },
+        { "value": "Ngã tư Hàng Xanh", "label": "Ngã tư Hàng Xanh" }
+      ],
+      "dropOffStations": [
+        { "value": "Bến xe Liên tỉnh Đà Lạt", "label": "Bến xe Liên tỉnh Đà Lạt" },
+        { "value": "Chợ Đà Lạt", "label": "Chợ Đà Lạt" }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Hoa Mai Limousine",
+      "rating": 4.4,
+      "reviews": 198,
+      "type": "Limousine 9 chỗ",
+      "isVip": true,
+      "isDiscount": false,
+      "from": "Sài Gòn",
+      "to": "Vũng Tàu",
+      "departTime": "07:00",
+      "arriveTime": "09:15",
+      "price": 200000,
+      "seatsLeft": 6,
+      "departStation": "Bến xe Miền Tây",
+      "arriveStation": "Bến xe Vũng Tàu",
+      "duration": "2h15'",
+      "busPlate": "72B-014.56",
+      "dateNote": "*Thuộc chuyến 07:00 Sài Gòn - Vũng Tàu",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0_D0BJFheKtxLDNnobOuU4YZiWrGP_l72Ew&s",
+      "bookedSeats": ["B1", "B2"],
+      "pickUpStations": [
+        { "value": "Bến xe Miền Tây", "label": "Bến xe Miền Tây" },
+        { "value": "Sân bay Tân Sơn Nhất", "label": "Sân bay Tân Sơn Nhất" }
+      ],
+      "dropOffStations": [
+        { "value": "Bến xe Vũng Tàu", "label": "Bến xe Vũng Tàu" },
+        { "value": "Bãi Sau Vũng Tàu", "label": "Bãi Sau Vũng Tàu" }
+      ]
+    }
+  ],
+  "stations": [
+    { "id": "1", "name": "Bến xe Mỹ Đình", "city": "Hà Nội", "address": "20 Phạm Hùng, Nam Từ Liêm, Hà Nội" },
+    { "id": "2", "name": "Bến xe Gia Lâm", "city": "Hà Nội", "address": "9 Ngô Gia Khảm, Long Biên, Hà Nội" },
+    { "id": "3", "name": "Bến xe Nước Ngầm", "city": "Hà Nội", "address": "1 Ngọc Hồi, Hoàng Mai, Hà Nội" },
+    { "id": "4", "name": "Bến xe Miền Đông", "city": "Sài Gòn", "address": "292 Đinh Bộ Lĩnh, Bình Thạnh, TP.HCM" },
+    { "id": "5", "name": "Bến xe Trung tâm Đà Nẵng", "city": "Đà Nẵng", "address": "Tôn Đức Thắng, Liên Chiểu, Đà Nẵng" },
+    { "id": "6", "name": "Bến xe Thượng Lý", "city": "Hải Phòng", "address": "52 Hà Nội, Hồng Bàng, Hải Phòng" }
+  ],
+  "busCompanies": [
+    { "id": "1", "name": "Vip Phương Huy Luxury", "rating": 4.5, "hotline": "1900 0152" },
+    { "id": "2", "name": "Hoàng Anh Limousine (Hải Phòng)", "rating": 4.8, "hotline": "1900 9966" },
+    { "id": "3", "name": "Anh Huy Đất Cảng", "rating": 4.6, "hotline": "1900 1876" },
+    { "id": "4", "name": "Xe Sao Việt Limousine", "rating": 4.9, "hotline": "1900 6746" },
+    { "id": "5", "name": "Cát Bà Express", "rating": 4.7, "hotline": "0848 244 999" },
+    { "id": "6", "name": "Xe Tiến Oanh Limousine", "rating": 4.8, "hotline": "1900 6084" },
+    { "id": "7", "name": "Hoa Mai Limousine", "rating": 4.4, "hotline": "1900 9208" }
+  ],
+  "bookings": [
+    {
+      "id": "BK-2026-001",
+      "tripId": "1",
+      "route": "Hà Nội → Hải Phòng",
+      "busName": "Vip Phương Huy Luxury",
+      "busPlate": "15B-028.68",
+      "time": "08:00",
+      "seats": ["B1", "D1"],
+      "totalAmount": 570000,
+      "passengerName": "Nguyễn Văn An",
+      "phone": "0912345678",
+      "email": "an.nguyen@example.com",
+      "status": "Đã xác nhận",
+      "createdAt": "2026-12-04T10:00:00.000Z"
+    }
+  ]
+}
