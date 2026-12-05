@@ -1,35 +1,9 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Swal from "sweetalert2";
 import "../styles/login.css";
 import logo from "../assets/img/icon_vivutoday.png"; // logo VivuToday
 import mockAuth from "../api/mockAuth";
 import OTPInput from "../components/OTPInput";
-
-const API_URL = "http://localhost:8080"; // đổi port nếu json-server chạy khác
-
-type User = {
-  id: number;
-  first_name: string;
-  last_name: string;
-  email: string;
-  password: string;
-  phone: string;
-  status: string;
-  created_at: string;
-  updated_at: string;
-  avatar?: string;
-};
-
-type UserRole = {
-  id: number;
-  user_id: number;
-  role_id: number;
-};
-
-type Role = {
-  id: number;
-  role_name: string;
-};
 
 // ================== HÀM DÙNG CHUNG ==================
 
@@ -96,27 +70,6 @@ function Auth() {
     general: "",
   });
 
-  // giữ users trong state để check trùng email/phone, không lưu localStorage
-  const [users, setUsers] = useState<User[]>([]);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/immutability
-    loadUsers();
-  }, []);
-
-  async function loadUsers() {
-    try {
-      const res = await fetch(`${API_URL}/users`);
-      const data = (await res.json()) as User[];
-      if (Array.isArray(data)) {
-        setUsers(data);
-      }
-    } catch (error) {
-      console.error("Lỗi load users", error);
-      setUsers([]);
-    }
-  }
-
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   function handleRegisterChange(e: any) {
     const name = e.target.name as keyof typeof registerData;
@@ -167,12 +120,8 @@ function Auth() {
       newErrors.phone = "Số điện thoại không hợp lệ (10 chữ số)!";
     }
 
-    if (users.some((u) => u.email === email)) {
-      newErrors.email = "Email đã được sử dụng!";
-    }
-
-    if (users.some((u) => u.phone === phone)) {
-      newErrors.phone = "Số điện thoại đã được sử dụng!";
+    if (password && password.length < 4) {
+      newErrors.password = "Mật khẩu phải có ít nhất 4 ký tự!";
     }
 
     const hasError = Object.values(newErrors).some((msg) => msg !== "");
@@ -182,7 +131,6 @@ function Auth() {
     }
 
     try {
-      // use client-side mockAuth to create user and return mock OTP
       const res = await mockAuth.registerWithOtp({
         first_name,
         last_name,
@@ -192,16 +140,16 @@ function Auth() {
       });
 
       if (!res.success) {
+        const msg = res.message || "Đăng ký thất bại";
         setRegisterErrors((prev) => ({
           ...prev,
-          general: res.message || "Đăng ký thất bại",
+          email: msg.toLowerCase().includes("email") ? msg : prev.email,
+          phone: msg.toLowerCase().includes("điện thoại") ? msg : prev.phone,
+          general: msg,
         }));
         return;
       }
 
-      // Don't create user yet — mockAuth now keeps pending registration and
-      // returns an OTP. Show OTP modal and wait for verification which will
-      // create the user on the server.
       setRegisterOtpMock(res.mockOtp || "");
       setRegisterIdentifier(email || phone);
       setRegisterOtpError("");
@@ -212,28 +160,6 @@ function Auth() {
         ...prev,
         general: "Có lỗi xảy ra khi đăng ký!",
       }));
-    }
-  }
-
-  async function getUserRoleName(userId: number): Promise<string> {
-    try {
-      const resUserRole = await fetch(`${API_URL}/user_role?user_id=${userId}`);
-      const links = (await resUserRole.json()) as UserRole[];
-
-      if (!Array.isArray(links) || links.length === 0) {
-        return "customer";
-      }
-
-      const mainLink = links[0];
-      const resRole = await fetch(`${API_URL}/roles/${mainLink.role_id}`);
-      const role = (await resRole.json()) as Role;
-      if (role && role.role_name) {
-        return role.role_name;
-      }
-      return "customer";
-    } catch (error) {
-      console.error("Lỗi lấy role", error);
-      return "customer";
     }
   }
 
@@ -263,68 +189,25 @@ function Auth() {
     }
 
     try {
-      const res = await fetch(`${API_URL}/users`);
-      const data = (await res.json()) as User[];
+      const res = await mockAuth.loginWithPassword(identifier, password);
 
-      const user = data.find(
-        (u) => u.email === identifier || u.phone === identifier
-      );
-
-      if (!user) {
+      if (!res.success || !res.user) {
+        const msg = res.message || "Đăng nhập thất bại!";
         setLoginErrors({
-          identifier: "Tài khoản không tồn tại!",
-          password: "",
-          general: "",
+          identifier: msg.includes("Tài khoản không tồn tại") ? msg : "",
+          password: msg.includes("Mật khẩu") ? msg : "",
+          general:
+            !msg.includes("Tài khoản không tồn tại") && !msg.includes("Mật khẩu")
+              ? msg
+              : "",
         });
         return;
       }
 
-      if (user.password !== password) {
-        setLoginErrors({
-          identifier: "",
-          password: "Mật khẩu không đúng!",
-          general: "",
-        });
-        return;
-      }
-
-      const roleName = await getUserRoleName(user.id);
+      const roleName = res.user.role || "customer";
+      mockAuth.saveSession(res.user, res.token);
 
       showSuccess("Đăng nhập thành công!");
-
-      // chỉ lưu thông tin phiên hiện tại, không lưu danh sách user
-      localStorage.setItem(
-        "currentUser",
-        JSON.stringify({
-          id: user.id,
-          first_name: user.first_name,
-          last_name: user.last_name,
-          email: user.email,
-          phone: user.phone,
-          status: user.status,
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          avatar: (user as any).avatar || "",
-          role: roleName,
-        })
-      );
-      try {
-        const obj = {
-          id: user.id,
-          first_name: user.first_name,
-          last_name: user.last_name,
-          email: user.email,
-          phone: user.phone,
-          status: user.status,
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          avatar: (user as any).avatar || "",
-          role: roleName,
-        };
-        window.dispatchEvent(
-          new CustomEvent("currentUserChanged", { detail: obj })
-        );
-      } catch {
-        /* empty */
-      }
 
       setLoginIdentifier("");
       setLoginPassword("");
@@ -338,7 +221,7 @@ function Auth() {
         if (roleName === "admin") {
           window.location.href = "/admin";
         } else {
-          window.location.href = "http://localhost:5173/homepage";
+          window.location.href = "/homepage";
         }
       }, 800);
     } catch (error) {
@@ -388,53 +271,20 @@ function Auth() {
 
   async function handleOtpComplete(code: string) {
     const identifier = loginIdentifier.trim();
-    const v = await mockAuth.verifyOtp(identifier, code);
-    if (!v.success) {
+    const v = await mockAuth.verifyOtp(identifier, code, "login");
+    if (!v.success || !v.user) {
       setOtpError(v.message || "OTP không đúng");
       return;
     }
-    const user = v.user!;
-    const roleName = await getUserRoleName(user.id);
-
-    localStorage.setItem(
-      "currentUser",
-      JSON.stringify({
-        id: user.id,
-        first_name: user.first_name,
-        last_name: user.last_name,
-        email: user.email,
-        phone: user.phone,
-        status: user.status,
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        avatar: (user as any).avatar || "",
-        role: roleName,
-      })
-    );
-
-    try {
-      const obj = {
-        id: user.id,
-        first_name: user.first_name,
-        last_name: user.last_name,
-        email: user.email,
-        phone: user.phone,
-        status: user.status,
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        avatar: (user as any).avatar || "",
-        role: roleName,
-      };
-      window.dispatchEvent(
-        new CustomEvent("currentUserChanged", { detail: obj })
-      );
-      // eslint-disable-next-line no-empty
-    } catch {}
+    const roleName = v.user.role || "customer";
+    mockAuth.saveSession(v.user, v.token);
 
     showSuccess("Đăng nhập bằng OTP thành công");
     setShowOtpModal(false);
     setOtpMock("");
     setTimeout(() => {
       if (roleName === "admin") window.location.href = "/admin";
-      else window.location.href = "http://localhost:5173/homepage";
+      else window.location.href = "/homepage";
     }, 700);
   }
 
@@ -446,46 +296,13 @@ function Auth() {
 
   async function handleRegisterOtpComplete(code: string) {
     const identifier = registerIdentifier;
-    const v = await mockAuth.verifyOtp(identifier, code);
-    if (!v.success) {
+    const v = await mockAuth.verifyOtp(identifier, code, "register");
+    if (!v.success || !v.user) {
       setRegisterOtpError(v.message || "OTP không đúng");
       return;
     }
-    const user = v.user!;
-    const roleName = await getUserRoleName(user.id);
-
-    localStorage.setItem(
-      "currentUser",
-      JSON.stringify({
-        id: user.id,
-        first_name: user.first_name,
-        last_name: user.last_name,
-        email: user.email,
-        phone: user.phone,
-        status: user.status,
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        avatar: (user as any).avatar || "",
-        role: roleName,
-      })
-    );
-
-    try {
-      const obj = {
-        id: user.id,
-        first_name: user.first_name,
-        last_name: user.last_name,
-        email: user.email,
-        phone: user.phone,
-        status: user.status,
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        avatar: (user as any).avatar || "",
-        role: roleName,
-      };
-      window.dispatchEvent(
-        new CustomEvent("currentUserChanged", { detail: obj })
-      );
-      // eslint-disable-next-line no-empty
-    } catch {}
+    const roleName = v.user.role || "customer";
+    mockAuth.saveSession(v.user, v.token);
 
     showSuccess("Đăng ký và xác thực OTP thành công");
     setShowRegisterOtpModal(false);
@@ -501,7 +318,7 @@ function Auth() {
 
     setTimeout(() => {
       if (roleName === "admin") window.location.href = "/admin";
-      else window.location.href = "http://localhost:5173/homepage";
+      else window.location.href = "/homepage";
     }, 700);
   }
 

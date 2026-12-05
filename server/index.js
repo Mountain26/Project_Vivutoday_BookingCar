@@ -1,71 +1,73 @@
 const path = require("node:path");
 const { randomUUID } = require("node:crypto");
-const jsonServer = require("json-server");
+require("dotenv").config({ path: path.join(__dirname, ".env") });
+const express = require("express");
+const cors = require("cors");
+const { connectMongoDB, isMongoReady, requireMongoReady } = require("./config/db");
+const {
+  Station,
+  SeatMap,
+  Ticket,
+  Payment,
+  PaymentMethod,
+  Banner,
+  cleanDoc,
+  buildIdFilter,
+} = require("./models/collections");
+const { createAuthRouter } = require("./routes/auth");
+const { createUsersRouter } = require("./routes/users");
+const { createResourceRouter } = require("./routes/resource");
 
 const HOLD_TIMEOUT_MINUTES = Number(process.env.HOLD_TIMEOUT_MINUTES ?? 10);
 const HOLD_TIMEOUT_MS = HOLD_TIMEOUT_MINUTES * 60 * 1000;
 
-const server = jsonServer.create();
-const router = jsonServer.router(path.join(__dirname, "db.json"));
-const middlewares = jsonServer.defaults();
+const server = express();
 
-server.use(middlewares);
-server.use(jsonServer.bodyParser);
+server.use(
+  cors({
+    origin: true,
+    credentials: true,
+    exposedHeaders: ["X-Total-Count"],
+  })
+);
+server.use(express.json({ limit: "10mb" }));
 
 const RELEASE_LOCK = { active: false };
 
-server.get("/locations", (req, res) => {
-  try {
-    const db = router.db;
-    const stations = db.get("stations").value() ?? [];
-    const locations = new Set();
-
-    stations.forEach((station) => {
-      const value = station && typeof station.location === "string" ? station.location.trim() : "";
-      if (value) {
-        locations.add(value);
-      }
-    });
-
-    const sorted = Array.from(locations).sort((a, b) => a.localeCompare(b, "vi", { sensitivity: "accent" }));
-
-    return res.json({
-      departures: sorted,
-      destinations: sorted
-    });
-  } catch (error) {
-    console.error("Failed to build locations", error);
-    return res.status(500).json({ message: "Không thể tải danh sách địa điểm." });
-  }
-});
-
 async function releaseExpiredHolds() {
-  if (RELEASE_LOCK.active) {
+  if (!isMongoReady() || RELEASE_LOCK.active) {
     return;
   }
 
   RELEASE_LOCK.active = true;
   try {
-    const db = router.db;
     const now = Date.now();
     const nowIso = new Date(now).toISOString();
 
-    const tickets = db.get("tickets").value();
+    const [tickets, seatMaps] = await Promise.all([
+      Ticket.find().lean(),
+      SeatMap.find().lean(),
+    ]);
+
     const ticketsById = tickets.reduce((map, ticket) => {
-      map[ticket.id] = ticket;
+      map[String(ticket.id)] = ticket;
       return map;
     }, {});
 
-    const seatMaps = db.get("seatMaps").value();
-
-    seatMaps.forEach((seatMap) => {
+    for (const seatMap of seatMaps) {
       let mutated = false;
+      const catalog = Array.isArray(seatMap.seatCatalog) ? seatMap.seatCatalog : [];
 
-      seatMap.seatCatalog.forEach((seat) => {
+      catalog.forEach((seat) => {
         if (seat.status === "holding") {
-          const holdExpired = seat.holdExpiresAt && Date.parse(seat.holdExpiresAt) <= now;
-          const relatedTicket = seat.heldByTicketId ? ticketsById[seat.heldByTicketId] : undefined;
-          const ticketInactive = !relatedTicket || ["cancelled", "expired"].includes(relatedTicket.status);
+          const holdExpired =
+            seat.holdExpiresAt && Date.parse(seat.holdExpiresAt) <= now;
+          const relatedTicket = seat.heldByTicketId
+            ? ticketsById[String(seat.heldByTicketId)]
+            : undefined;
+          const ticketInactive =
+            !relatedTicket ||
+            ["cancelled", "expired"].includes(relatedTicket.status);
 
           if (holdExpired || ticketInactive) {
             seat.status = "available";
@@ -76,8 +78,11 @@ async function releaseExpiredHolds() {
         }
 
         if (seat.status === "booked" && seat.heldByTicketId) {
-          const relatedTicket = ticketsById[seat.heldByTicketId];
-          if (!relatedTicket || !["paid", "waiting_confirmation"].includes(relatedTicket.status)) {
+          const relatedTicket = ticketsById[String(seat.heldByTicketId)];
+          if (
+            !relatedTicket ||
+            !["paid", "waiting_confirmation"].includes(relatedTicket.status)
+          ) {
             seat.status = "available";
             seat.heldByTicketId = null;
             seat.holdExpiresAt = null;
@@ -87,23 +92,28 @@ async function releaseExpiredHolds() {
       });
 
       if (mutated) {
-        db.get("seatMaps").find({ id: seatMap.id }).assign({ seatCatalog: seatMap.seatCatalog }).value();
+        await SeatMap.updateOne(
+          { _id: seatMap._id },
+          { $set: { seatCatalog: catalog } }
+        );
       }
-    });
+    }
 
-    db.get("tickets")
-      .filter((ticket) => ticket.status === "pending_payment")
-      .value()
-      .forEach((ticket) => {
-        if (ticket.holdExpiresAt && Date.parse(ticket.holdExpiresAt) <= now) {
-          db.get("tickets")
-            .find({ id: ticket.id })
-            .assign({ status: "expired", updatedAt: nowIso })
-            .value();
-        }
-      });
+    const expiredTicketIds = tickets
+      .filter(
+        (ticket) =>
+          ticket.status === "pending_payment" &&
+          ticket.holdExpiresAt &&
+          Date.parse(ticket.holdExpiresAt) <= now
+      )
+      .map((ticket) => ticket._id);
 
-    await db.write();
+    if (expiredTicketIds.length) {
+      await Ticket.updateMany(
+        { _id: { $in: expiredTicketIds } },
+        { $set: { status: "expired", updatedAt: nowIso } }
+      );
+    }
   } finally {
     RELEASE_LOCK.active = false;
   }
@@ -111,13 +121,6 @@ async function releaseExpiredHolds() {
 
 function ensureArray(value) {
   return Array.isArray(value) ? value : [];
-}
-
-function ensureBannerCollection(db) {
-  if (!db.has("banners").value()) {
-    db.set("banners", []).value();
-  }
-  return db.get("banners");
 }
 
 function parseBooleanInput(value, fallback = false) {
@@ -151,7 +154,10 @@ function sortBanners(data, sortKey, order = "asc") {
     if (typeof av === "number" && typeof bv === "number") {
       return (av - bv) * factor;
     }
-    return String(av).localeCompare(String(bv), "vi", { sensitivity: "accent" }) * factor;
+    return (
+      String(av).localeCompare(String(bv), "vi", { sensitivity: "accent" }) *
+      factor
+    );
   });
 }
 
@@ -159,7 +165,11 @@ function isValidResourcePath(value) {
   if (typeof value !== "string") return false;
   const normalized = value.trim();
   if (!normalized) return false;
-  if (normalized.startsWith("http://") || normalized.startsWith("https://") || normalized.startsWith("data:")) {
+  if (
+    normalized.startsWith("http://") ||
+    normalized.startsWith("https://") ||
+    normalized.startsWith("data:")
+  ) {
     return true;
   }
   if (normalized.startsWith("/")) return true;
@@ -189,7 +199,11 @@ function validateBannerPayload(payload) {
     return { ok: false, message: "URL hình ảnh không hợp lệ." };
   }
 
-  if (typeof payload.position !== "number" || !Number.isInteger(payload.position) || payload.position <= 0) {
+  if (
+    typeof payload.position !== "number" ||
+    !Number.isInteger(payload.position) ||
+    payload.position <= 0
+  ) {
     return { ok: false, message: "Vị trí phải là số nguyên dương." };
   }
 
@@ -197,7 +211,8 @@ function validateBannerPayload(payload) {
     return { ok: false, message: "Ngày bắt đầu không hợp lệ." };
   }
 
-  const hasEndDate = typeof payload.endDate === "string" && payload.endDate.trim().length > 0;
+  const hasEndDate =
+    typeof payload.endDate === "string" && payload.endDate.trim().length > 0;
   if (hasEndDate) {
     if (!isValidDateString(payload.endDate)) {
       return { ok: false, message: "Ngày kết thúc không hợp lệ." };
@@ -206,7 +221,10 @@ function validateBannerPayload(payload) {
     const startMs = Date.parse(`${payload.startDate}T00:00:00Z`);
     const endMs = Date.parse(`${payload.endDate}T00:00:00Z`);
     if (endMs < startMs) {
-      return { ok: false, message: "Ngày kết thúc phải sau hoặc bằng ngày bắt đầu." };
+      return {
+        ok: false,
+        message: "Ngày kết thúc phải sau hoặc bằng ngày bắt đầu.",
+      };
     }
   }
 
@@ -214,15 +232,30 @@ function validateBannerPayload(payload) {
 }
 
 function buildBannerRecord(base, existing = {}) {
-  const record = {
+  return {
     ...existing,
-    title: typeof base.title === "string" ? base.title.trim() : existing.title ?? "",
-    subtitle: typeof base.subtitle === "string" ? base.subtitle.trim() : existing.subtitle ?? "",
-    imageUrl: typeof base.imageUrl === "string" ? base.imageUrl.trim() : existing.imageUrl ?? "",
-    link: typeof base.link === "string" ? base.link.trim() : existing.link ?? "",
-    position: normalizePosition(base.position, normalizePosition(existing.position, 1)),
+    title:
+      typeof base.title === "string"
+        ? base.title.trim()
+        : existing.title ?? "",
+    subtitle:
+      typeof base.subtitle === "string"
+        ? base.subtitle.trim()
+        : existing.subtitle ?? "",
+    imageUrl:
+      typeof base.imageUrl === "string"
+        ? base.imageUrl.trim()
+        : existing.imageUrl ?? "",
+    link:
+      typeof base.link === "string" ? base.link.trim() : existing.link ?? "",
+    position: normalizePosition(
+      base.position,
+      normalizePosition(existing.position, 1)
+    ),
     isActive: parseBooleanInput(
-      Object.prototype.hasOwnProperty.call(base, "isActive") ? base.isActive : existing.isActive,
+      Object.prototype.hasOwnProperty.call(base, "isActive")
+        ? base.isActive
+        : existing.isActive,
       existing.isActive ?? true
     ),
     startDate:
@@ -238,51 +271,109 @@ function buildBannerRecord(base, existing = {}) {
         ? existing.endDate
         : "",
   };
-  return record;
 }
 
-server.post("/tickets", async (req, res) => {
+server.use("/auth", createAuthRouter());
+server.use("/users", createUsersRouter());
+
+server.get("/locations", requireMongoReady, async (_req, res) => {
   try {
-    const { scheduleId, seatIds, passengerInfo, totalAmount, paymentMethodId } = req.body ?? {};
+    const stations = await Station.find().lean();
+    const locations = new Set();
+
+    stations.forEach((station) => {
+      const value =
+        station && typeof station.location === "string"
+          ? station.location.trim()
+          : "";
+      if (value) {
+        locations.add(value);
+      }
+    });
+
+    const sorted = Array.from(locations).sort((a, b) =>
+      a.localeCompare(b, "vi", { sensitivity: "accent" })
+    );
+
+    return res.json({
+      departures: sorted,
+      destinations: sorted,
+    });
+  } catch (error) {
+    console.error("Failed to build locations", error);
+    return res
+      .status(500)
+      .json({ message: "Không thể tải danh sách địa điểm." });
+  }
+});
+
+server.post("/tickets", requireMongoReady, async (req, res) => {
+  try {
+    const { scheduleId, seatIds, passengerInfo, totalAmount, paymentMethodId } =
+      req.body ?? {};
 
     if (!scheduleId || !seatIds || !Array.isArray(seatIds) || !seatIds.length) {
-      return res.status(400).json({ message: "Thiếu thông tin lịch trình hoặc ghế." });
+      return res
+        .status(400)
+        .json({ message: "Thiếu thông tin lịch trình hoặc ghế." });
     }
 
     if (!paymentMethodId) {
-      return res.status(400).json({ message: "Vui lòng chọn phương thức thanh toán." });
+      return res
+        .status(400)
+        .json({ message: "Vui lòng chọn phương thức thanh toán." });
     }
 
     await releaseExpiredHolds();
 
-    const db = router.db;
+    const scheduleCandidates = [String(scheduleId)];
+    if (!Number.isNaN(Number(scheduleId))) {
+      scheduleCandidates.push(Number(scheduleId));
+    }
 
-    const seatMap = db.get("seatMaps").find({ scheduleId }).value();
+    const seatMap = await SeatMap.findOne({
+      scheduleId: { $in: scheduleCandidates },
+    }).lean();
     if (!seatMap) {
       return res.status(404).json({ message: "Không tìm thấy sơ đồ ghế." });
     }
 
-    const paymentMethod = db.get("paymentMethods").find({ id: paymentMethodId, active: true }).value();
-    if (!paymentMethod) {
-      return res.status(404).json({ message: "Phương thức thanh toán không hợp lệ." });
+    const paymentMethodDoc = await PaymentMethod.findOne({
+      ...buildIdFilter(paymentMethodId),
+      $or: [{ active: true }, { isActive: true }],
+    }).lean();
+    if (!paymentMethodDoc) {
+      return res
+        .status(404)
+        .json({ message: "Phương thức thanh toán không hợp lệ." });
     }
+    const paymentMethod = cleanDoc(paymentMethodDoc);
 
-    const targetedSeats = ensureArray(seatIds).map((seatId) => {
-      return seatMap.seatCatalog.find((seat) => seat.id === seatId);
-    });
+    const catalog = Array.isArray(seatMap.seatCatalog) ? seatMap.seatCatalog : [];
+    const targetedSeats = ensureArray(seatIds).map((seatId) =>
+      catalog.find((seat) => seat.id === seatId)
+    );
 
     if (targetedSeats.some((seat) => !seat)) {
-      return res.status(400).json({ message: "Một hoặc nhiều ghế không tồn tại." });
+      return res
+        .status(400)
+        .json({ message: "Một hoặc nhiều ghế không tồn tại." });
     }
 
-    const unavailableSeats = targetedSeats.filter((seat) => seat.status !== "available");
+    const unavailableSeats = targetedSeats.filter(
+      (seat) => seat.status !== "available"
+    );
     if (unavailableSeats.length) {
       const labels = unavailableSeats.map((seat) => seat.label).join(", ");
-      return res.status(409).json({ message: `Ghế ${labels} hiện không còn trống.` });
+      return res
+        .status(409)
+        .json({ message: `Ghế ${labels} hiện không còn trống.` });
     }
 
     const now = new Date();
-    const holdExpiresAt = new Date(now.getTime() + HOLD_TIMEOUT_MS).toISOString();
+    const holdExpiresAt = new Date(
+      now.getTime() + HOLD_TIMEOUT_MS
+    ).toISOString();
 
     const ticketId = randomUUID();
     const paymentId = randomUUID();
@@ -294,14 +385,21 @@ server.post("/tickets", async (req, res) => {
       seat.holdExpiresAt = holdExpiresAt;
     });
 
-    db.get("seatMaps").find({ id: seatMap.id }).assign({ seatCatalog: seatMap.seatCatalog }).value();
+    await SeatMap.updateOne(
+      { _id: seatMap._id },
+      { $set: { seatCatalog: catalog } }
+    );
 
-    const seatSummary = targetedSeats.map(({ id, label, type }) => ({ id, label, type }));
+    const seatSummary = targetedSeats.map(({ id, label, type }) => ({
+      id,
+      label,
+      type,
+    }));
 
     const ticketRecord = {
       id: ticketId,
       ticketCode,
-      scheduleId,
+      scheduleId: String(scheduleId),
       seats: seatSummary,
       totalAmount: Number(totalAmount ?? 0),
       passengerInfo,
@@ -309,10 +407,8 @@ server.post("/tickets", async (req, res) => {
       holdExpiresAt,
       createdAt: now.toISOString(),
       updatedAt: now.toISOString(),
-      paymentId
+      paymentId,
     };
-
-    db.get("tickets").push(ticketRecord).value();
 
     const paymentRecord = {
       id: paymentId,
@@ -323,29 +419,37 @@ server.post("/tickets", async (req, res) => {
       qrCodeUrl: paymentMethod.qrCodeUrl ?? null,
       providerResult: null,
       createdAt: now.toISOString(),
-      updatedAt: now.toISOString()
+      updatedAt: now.toISOString(),
     };
 
-    db.get("payments").push(paymentRecord).value();
+    await Promise.all([
+      Ticket.create(ticketRecord),
+      Payment.create(paymentRecord),
+    ]);
 
-    await db.write();
-
-    return res.status(201).json({ ticket: ticketRecord, payment: paymentRecord, paymentMethod });
+    return res.status(201).json({
+      ticket: ticketRecord,
+      payment: paymentRecord,
+      paymentMethod,
+    });
   } catch (error) {
     console.error("Create ticket error", error);
-    return res.status(500).json({ message: "Không thể tạo vé.", detail: error.message });
+    return res
+      .status(500)
+      .json({ message: "Không thể tạo vé.", detail: error.message });
   }
 });
 
-server.get("/banners", (req, res) => {
+server.get("/banners", requireMongoReady, async (req, res) => {
   try {
-    const db = router.db;
-    const collection = ensureBannerCollection(db);
-    let banners = collection.value();
+    const rawBanners = await Banner.find().lean();
+    let banners = rawBanners.map(cleanDoc);
 
     if (Object.prototype.hasOwnProperty.call(req.query, "isActive")) {
       const desired = parseBooleanInput(req.query.isActive, true);
-      banners = banners.filter((banner) => parseBooleanInput(banner.isActive, true) === desired);
+      banners = banners.filter(
+        (banner) => parseBooleanInput(banner.isActive, true) === desired
+      );
     }
 
     const sortKey = req.query._sort;
@@ -359,12 +463,9 @@ server.get("/banners", (req, res) => {
   }
 });
 
-server.post("/banners", async (req, res) => {
+server.post("/banners", requireMongoReady, async (req, res) => {
   try {
     const payload = req.body ?? {};
-    const db = router.db;
-    const collection = ensureBannerCollection(db);
-
     const record = buildBannerRecord(payload, {});
     const validation = validateBannerPayload(record);
     if (!validation.ok) {
@@ -372,59 +473,52 @@ server.post("/banners", async (req, res) => {
     }
 
     const id = payload.id ? String(payload.id) : randomUUID();
-    const newBanner = { ...record, id };
+    const created = await Banner.create({ ...record, id });
 
-    collection.push(newBanner).value();
-    await db.write();
-
-    return res.status(201).json(newBanner);
+    return res.status(201).json(cleanDoc(created));
   } catch (error) {
     console.error("Failed to create banner", error);
     return res.status(500).json({ message: "Không thể lưu banner." });
   }
 });
 
-server.patch("/banners/:id", async (req, res) => {
+server.patch("/banners/:id", requireMongoReady, async (req, res) => {
   try {
     const { id } = req.params;
     const payload = req.body ?? {};
-    const db = router.db;
-    const collection = ensureBannerCollection(db);
 
-    const existing = collection.find({ id }).value();
-    if (!existing) {
+    const existingDoc = await Banner.findOne(buildIdFilter(id)).lean();
+    if (!existingDoc) {
       return res.status(404).json({ message: "Không tìm thấy banner." });
     }
 
+    const existing = cleanDoc(existingDoc);
     const updated = buildBannerRecord({ ...existing, ...payload }, existing);
     const validation = validateBannerPayload(updated);
     if (!validation.ok) {
       return res.status(400).json({ message: validation.message });
     }
 
-    collection.find({ id }).assign(updated).value();
-    await db.write();
+    const saved = await Banner.findOneAndUpdate(
+      { _id: existingDoc._id },
+      { $set: updated },
+      { new: true }
+    ).lean();
 
-    return res.json(updated);
+    return res.json(cleanDoc(saved));
   } catch (error) {
     console.error("Failed to update banner", error);
     return res.status(500).json({ message: "Không thể cập nhật banner." });
   }
 });
 
-server.delete("/banners/:id", async (req, res) => {
+server.delete("/banners/:id", requireMongoReady, async (req, res) => {
   try {
     const { id } = req.params;
-    const db = router.db;
-    const collection = ensureBannerCollection(db);
-
-    const existing = collection.find({ id }).value();
-    if (!existing) {
+    const deleted = await Banner.findOneAndDelete(buildIdFilter(id)).lean();
+    if (!deleted) {
       return res.status(404).json({ message: "Không tìm thấy banner." });
     }
-
-    collection.remove({ id }).value();
-    await db.write();
 
     return res.status(204).end();
   } catch (error) {
@@ -433,285 +527,389 @@ server.delete("/banners/:id", async (req, res) => {
   }
 });
 
-server.post("/tickets/:ticketId/confirm-payment", async (req, res) => {
-  try {
-    const { ticketId } = req.params;
-    const { providerResult, status: paymentStatus } = req.body ?? {};
+server.post(
+  "/tickets/:ticketId/confirm-payment",
+  requireMongoReady,
+  async (req, res) => {
+    try {
+      const { ticketId } = req.params;
+      const { providerResult, status: paymentStatus } = req.body ?? {};
 
-    await releaseExpiredHolds();
+      await releaseExpiredHolds();
 
-    const db = router.db;
-
-    const ticket = db.get("tickets").find({ id: ticketId }).value();
-    if (!ticket) {
-      return res.status(404).json({ message: "Không tìm thấy vé." });
-    }
-
-    const payment = db.get("payments").find({ id: ticket.paymentId }).value();
-    if (!payment) {
-      return res.status(404).json({ message: "Không tìm thấy giao dịch thanh toán." });
-    }
-
-    const seatMap = db.get("seatMaps").find({ scheduleId: ticket.scheduleId }).value();
-    if (!seatMap) {
-      return res.status(404).json({ message: "Không tìm thấy sơ đồ ghế." });
-    }
-
-    const now = new Date();
-    const nowIso = now.toISOString();
-
-    const seatRecords = ticket.seats.map(({ id }) => seatMap.seatCatalog.find((seat) => seat.id === id)).filter(Boolean);
-
-    if (!seatRecords.length) {
-      return res.status(400).json({ message: "Không xác định được ghế để cập nhật." });
-    }
-
-    const holdExpired = ticket.holdExpiresAt && Date.parse(ticket.holdExpiresAt) <= now.getTime();
-
-    if ((paymentStatus ?? "success") === "success") {
-      if (holdExpired) {
-        return res.status(409).json({ message: "Vé đã hết hạn giữ chỗ." });
+      const ticket = await Ticket.findOne(buildIdFilter(ticketId)).lean();
+      if (!ticket) {
+        return res.status(404).json({ message: "Không tìm thấy vé." });
       }
 
-      seatRecords.forEach((seat) => {
-        if (seat.heldByTicketId && seat.heldByTicketId !== ticket.id && seat.status !== "booked") {
-          throw new Error(`Ghế ${seat.label} đã giữ cho vé khác.`);
+      const payment = await Payment.findOne(
+        buildIdFilter(ticket.paymentId)
+      ).lean();
+      if (!payment) {
+        return res
+          .status(404)
+          .json({ message: "Không tìm thấy giao dịch thanh toán." });
+      }
+
+      const scheduleCandidates = [String(ticket.scheduleId)];
+      if (!Number.isNaN(Number(ticket.scheduleId))) {
+        scheduleCandidates.push(Number(ticket.scheduleId));
+      }
+
+      const seatMap = await SeatMap.findOne({
+        scheduleId: { $in: scheduleCandidates },
+      }).lean();
+      if (!seatMap) {
+        return res.status(404).json({ message: "Không tìm thấy sơ đồ ghế." });
+      }
+
+      const now = new Date();
+      const nowIso = now.toISOString();
+
+      const catalog = Array.isArray(seatMap.seatCatalog)
+        ? seatMap.seatCatalog
+        : [];
+      const seatRecords = ensureArray(ticket.seats)
+        .map(({ id }) => catalog.find((seat) => seat.id === id))
+        .filter(Boolean);
+
+      if (!seatRecords.length) {
+        return res
+          .status(400)
+          .json({ message: "Không xác định được ghế để cập nhật." });
+      }
+
+      const holdExpired =
+        ticket.holdExpiresAt &&
+        Date.parse(ticket.holdExpiresAt) <= now.getTime();
+
+      let nextTicketUpdate;
+      let nextPaymentUpdate;
+
+      if ((paymentStatus ?? "success") === "success") {
+        if (holdExpired) {
+          return res.status(409).json({ message: "Vé đã hết hạn giữ chỗ." });
         }
-        seat.status = "booked";
-        seat.heldByTicketId = ticket.id;
-        seat.holdExpiresAt = null;
-      });
 
-      db.get("seatMaps").find({ id: seatMap.id }).assign({ seatCatalog: seatMap.seatCatalog }).value();
+        seatRecords.forEach((seat) => {
+          if (
+            seat.heldByTicketId &&
+            seat.heldByTicketId !== ticket.id &&
+            seat.status !== "booked"
+          ) {
+            throw new Error(`Ghế ${seat.label} đã giữ cho vé khác.`);
+          }
+          seat.status = "booked";
+          seat.heldByTicketId = ticket.id;
+          seat.holdExpiresAt = null;
+        });
 
-      db.get("tickets")
-        .find({ id: ticket.id })
-        .assign({ status: "waiting_confirmation", holdExpiresAt: null, updatedAt: nowIso })
-        .value();
-
-      db.get("payments")
-        .find({ id: payment.id })
-        .assign({
+        nextTicketUpdate = {
+          status: "waiting_confirmation",
+          holdExpiresAt: null,
+          updatedAt: nowIso,
+        };
+        nextPaymentUpdate = {
           status: "pending",
           providerResult: providerResult ?? payment.providerResult,
-          updatedAt: nowIso
-        })
-        .value();
-    } else {
-      seatRecords.forEach((seat) => {
-        if (seat.heldByTicketId === ticket.id) {
-          seat.status = "available";
-          seat.heldByTicketId = null;
-          seat.holdExpiresAt = null;
-        }
+          updatedAt: nowIso,
+        };
+      } else {
+        seatRecords.forEach((seat) => {
+          if (seat.heldByTicketId === ticket.id) {
+            seat.status = "available";
+            seat.heldByTicketId = null;
+            seat.holdExpiresAt = null;
+          }
+        });
+
+        nextTicketUpdate = {
+          status: "cancelled",
+          holdExpiresAt: null,
+          updatedAt: nowIso,
+        };
+        nextPaymentUpdate = {
+          status: "failed",
+          providerResult: providerResult ?? payment.providerResult,
+          updatedAt: nowIso,
+        };
+      }
+
+      const [, updatedTicket, updatedPayment] = await Promise.all([
+        SeatMap.updateOne(
+          { _id: seatMap._id },
+          { $set: { seatCatalog: catalog } }
+        ),
+        Ticket.findOneAndUpdate(
+          { _id: ticket._id },
+          { $set: nextTicketUpdate },
+          { new: true }
+        ).lean(),
+        Payment.findOneAndUpdate(
+          { _id: payment._id },
+          { $set: nextPaymentUpdate },
+          { new: true }
+        ).lean(),
+      ]);
+
+      return res.json({
+        ticket: cleanDoc(updatedTicket),
+        payment: cleanDoc(updatedPayment),
       });
-
-      db.get("seatMaps").find({ id: seatMap.id }).assign({ seatCatalog: seatMap.seatCatalog }).value();
-
-      const nextTicketStatus = paymentStatus === "cancelled" ? "cancelled" : "cancelled";
-
-      db.get("tickets")
-        .find({ id: ticket.id })
-        .assign({ status: nextTicketStatus, holdExpiresAt: null, updatedAt: nowIso })
-        .value();
-
-      db.get("payments")
-        .find({ id: payment.id })
-        .assign({ status: "failed", providerResult: providerResult ?? payment.providerResult, updatedAt: nowIso })
-        .value();
+    } catch (error) {
+      console.error("Confirm payment error", error);
+      return res.status(500).json({
+        message: "Không thể cập nhật thanh toán.",
+        detail: error.message,
+      });
     }
-
-    await db.write();
-
-    const updatedTicket = db.get("tickets").find({ id: ticket.id }).value();
-    const updatedPayment = db.get("payments").find({ id: payment.id }).value();
-
-    return res.json({ ticket: updatedTicket, payment: updatedPayment });
-  } catch (error) {
-    console.error("Confirm payment error", error);
-    return res.status(500).json({ message: "Không thể cập nhật thanh toán.", detail: error.message });
   }
-});
+);
 
-server.post("/tickets/:ticketId/review", async (req, res) => {
-  try {
-    const { ticketId } = req.params;
-    const { action, providerResult } = req.body ?? {};
+server.post(
+  "/tickets/:ticketId/review",
+  requireMongoReady,
+  async (req, res) => {
+    try {
+      const { ticketId } = req.params;
+      const { action, providerResult } = req.body ?? {};
 
-    if (!action || !["approve", "reject"].includes(action)) {
-      return res.status(400).json({ message: "Hành động không hợp lệ." });
-    }
+      if (!action || !["approve", "reject"].includes(action)) {
+        return res.status(400).json({ message: "Hành động không hợp lệ." });
+      }
 
-    await releaseExpiredHolds();
+      await releaseExpiredHolds();
 
-    const db = router.db;
-    const ticket = db.get("tickets").find({ id: ticketId }).value();
-    if (!ticket) {
-      return res.status(404).json({ message: "Không tìm thấy vé." });
-    }
+      const ticket = await Ticket.findOne(buildIdFilter(ticketId)).lean();
+      if (!ticket) {
+        return res.status(404).json({ message: "Không tìm thấy vé." });
+      }
 
-    if (["cancelled", "expired"].includes(ticket.status)) {
-      return res.status(409).json({ message: "Vé đã không còn hiệu lực." });
-    }
+      if (["cancelled", "expired"].includes(ticket.status)) {
+        return res
+          .status(409)
+          .json({ message: "Vé đã không còn hiệu lực." });
+      }
 
-    const payment = db.get("payments").find({ id: ticket.paymentId }).value();
-    if (!payment) {
-      return res.status(404).json({ message: "Không tìm thấy giao dịch thanh toán." });
-    }
+      const payment = await Payment.findOne(
+        buildIdFilter(ticket.paymentId)
+      ).lean();
+      if (!payment) {
+        return res
+          .status(404)
+          .json({ message: "Không tìm thấy giao dịch thanh toán." });
+      }
 
-    const seatMap = db.get("seatMaps").find({ scheduleId: ticket.scheduleId }).value();
-    if (!seatMap) {
-      return res.status(404).json({ message: "Không tìm thấy sơ đồ ghế." });
-    }
+      const scheduleCandidates = [String(ticket.scheduleId)];
+      if (!Number.isNaN(Number(ticket.scheduleId))) {
+        scheduleCandidates.push(Number(ticket.scheduleId));
+      }
 
-    const seatRecords = ticket.seats
-      .map(({ id }) => seatMap.seatCatalog.find((seat) => seat.id === id))
-      .filter(Boolean);
+      const seatMap = await SeatMap.findOne({
+        scheduleId: { $in: scheduleCandidates },
+      }).lean();
+      if (!seatMap) {
+        return res.status(404).json({ message: "Không tìm thấy sơ đồ ghế." });
+      }
 
-    if (!seatRecords.length) {
-      return res.status(400).json({ message: "Không xác định được ghế để cập nhật." });
-    }
+      const catalog = Array.isArray(seatMap.seatCatalog)
+        ? seatMap.seatCatalog
+        : [];
+      const seatRecords = ensureArray(ticket.seats)
+        .map(({ id }) => catalog.find((seat) => seat.id === id))
+        .filter(Boolean);
 
-    const nowIso = new Date().toISOString();
+      if (!seatRecords.length) {
+        return res
+          .status(400)
+          .json({ message: "Không xác định được ghế để cập nhật." });
+      }
 
-    if (action === "approve") {
       if (ticket.status !== "waiting_confirmation") {
-        return res.status(409).json({ message: "Vé chưa gửi yêu cầu xác nhận." });
+        return res
+          .status(409)
+          .json({ message: "Vé chưa gửi yêu cầu xác nhận." });
       }
 
-      seatRecords.forEach((seat) => {
-        seat.status = "booked";
-        seat.heldByTicketId = ticket.id;
-        seat.holdExpiresAt = null;
-      });
+      const nowIso = new Date().toISOString();
+      let nextTicketUpdate;
+      let nextPaymentUpdate;
 
-      db.get("seatMaps").find({ id: seatMap.id }).assign({ seatCatalog: seatMap.seatCatalog }).value();
-
-      db.get("tickets")
-        .find({ id: ticket.id })
-        .assign({ status: "paid", updatedAt: nowIso })
-        .value();
-
-      db.get("payments")
-        .find({ id: payment.id })
-        .assign({ status: "success", providerResult: providerResult ?? payment.providerResult, updatedAt: nowIso })
-        .value();
-    } else {
-      if (ticket.status !== "waiting_confirmation") {
-        return res.status(409).json({ message: "Vé chưa gửi yêu cầu xác nhận." });
-      }
-
-      seatRecords.forEach((seat) => {
-        if (seat.heldByTicketId === ticket.id) {
-          seat.status = "available";
-          seat.heldByTicketId = null;
+      if (action === "approve") {
+        seatRecords.forEach((seat) => {
+          seat.status = "booked";
+          seat.heldByTicketId = ticket.id;
           seat.holdExpiresAt = null;
-        }
-      });
-
-      db.get("seatMaps").find({ id: seatMap.id }).assign({ seatCatalog: seatMap.seatCatalog }).value();
-
-      db.get("tickets")
-        .find({ id: ticket.id })
-        .assign({ status: "cancelled", updatedAt: nowIso })
-        .value();
-
-      db.get("payments")
-        .find({ id: payment.id })
-        .assign({ status: "failed", providerResult: providerResult ?? payment.providerResult, updatedAt: nowIso })
-        .value();
-    }
-
-    await db.write();
-
-    const updatedTicket = db.get("tickets").find({ id: ticket.id }).value();
-    const updatedPayment = db.get("payments").find({ id: payment.id }).value();
-
-    return res.json({ ticket: updatedTicket, payment: updatedPayment });
-  } catch (error) {
-    console.error("Review ticket error", error);
-    return res.status(500).json({ message: "Không thể cập nhật trạng thái vé.", detail: error.message });
-  }
-});
-
-server.post("/tickets/:ticketId/cancel", async (req, res) => {
-  try {
-    const { ticketId } = req.params;
-
-    await releaseExpiredHolds();
-
-    const db = router.db;
-    const ticket = db.get("tickets").find({ id: ticketId }).value();
-
-    if (!ticket) {
-      return res.status(404).json({ message: "Không tìm thấy vé." });
-    }
-
-    if (["cancelled", "expired"].includes(ticket.status)) {
-      return res.json({ ticket });
-    }
-
-    const seatMap = db.get("seatMaps").find({ scheduleId: ticket.scheduleId }).value();
-    if (seatMap) {
-      let mutated = false;
-      seatMap.seatCatalog.forEach((seat) => {
-        if (seat.heldByTicketId === ticket.id) {
-          seat.status = "available";
-          seat.heldByTicketId = null;
-          seat.holdExpiresAt = null;
-          mutated = true;
-        }
-      });
-
-      if (mutated) {
-        db.get("seatMaps").find({ id: seatMap.id }).assign({ seatCatalog: seatMap.seatCatalog }).value();
+        });
+        nextTicketUpdate = { status: "paid", updatedAt: nowIso };
+        nextPaymentUpdate = {
+          status: "success",
+          providerResult: providerResult ?? payment.providerResult,
+          updatedAt: nowIso,
+        };
+      } else {
+        seatRecords.forEach((seat) => {
+          if (seat.heldByTicketId === ticket.id) {
+            seat.status = "available";
+            seat.heldByTicketId = null;
+            seat.holdExpiresAt = null;
+          }
+        });
+        nextTicketUpdate = { status: "cancelled", updatedAt: nowIso };
+        nextPaymentUpdate = {
+          status: "failed",
+          providerResult: providerResult ?? payment.providerResult,
+          updatedAt: nowIso,
+        };
       }
+
+      const [, updatedTicket, updatedPayment] = await Promise.all([
+        SeatMap.updateOne(
+          { _id: seatMap._id },
+          { $set: { seatCatalog: catalog } }
+        ),
+        Ticket.findOneAndUpdate(
+          { _id: ticket._id },
+          { $set: nextTicketUpdate },
+          { new: true }
+        ).lean(),
+        Payment.findOneAndUpdate(
+          { _id: payment._id },
+          { $set: nextPaymentUpdate },
+          { new: true }
+        ).lean(),
+      ]);
+
+      return res.json({
+        ticket: cleanDoc(updatedTicket),
+        payment: cleanDoc(updatedPayment),
+      });
+    } catch (error) {
+      console.error("Review ticket error", error);
+      return res.status(500).json({
+        message: "Không thể cập nhật trạng thái vé.",
+        detail: error.message,
+      });
     }
-
-    const nowIso = new Date().toISOString();
-
-    db.get("tickets")
-      .find({ id: ticket.id })
-      .assign({ status: "cancelled", holdExpiresAt: null, updatedAt: nowIso })
-      .value();
-
-    db.get("payments")
-      .find({ id: ticket.paymentId })
-      .assign({ status: "failed", updatedAt: nowIso })
-      .value();
-
-    await db.write();
-
-    const updatedTicket = db.get("tickets").find({ id: ticket.id }).value();
-
-    return res.json({ ticket: updatedTicket });
-  } catch (error) {
-    console.error("Cancel ticket error", error);
-    return res.status(500).json({ message: "Không thể hủy vé.", detail: error.message });
   }
-});
+);
 
-server.post("/maintenance/release-expired-holds", async (_req, res) => {
-  try {
-    await releaseExpiredHolds();
-    return res.json({ success: true });
-  } catch (error) {
-    console.error("Maintenance release error", error);
-    return res.status(500).json({ message: "Không thể thu hồi ghế hết hạn.", detail: error.message });
+server.post(
+  "/tickets/:ticketId/cancel",
+  requireMongoReady,
+  async (req, res) => {
+    try {
+      const { ticketId } = req.params;
+
+      await releaseExpiredHolds();
+
+      const ticket = await Ticket.findOne(buildIdFilter(ticketId)).lean();
+      if (!ticket) {
+        return res.status(404).json({ message: "Không tìm thấy vé." });
+      }
+
+      if (["cancelled", "expired"].includes(ticket.status)) {
+        return res.json({ ticket: cleanDoc(ticket) });
+      }
+
+      const scheduleCandidates = [String(ticket.scheduleId)];
+      if (!Number.isNaN(Number(ticket.scheduleId))) {
+        scheduleCandidates.push(Number(ticket.scheduleId));
+      }
+
+      const seatMap = await SeatMap.findOne({
+        scheduleId: { $in: scheduleCandidates },
+      }).lean();
+
+      if (seatMap) {
+        let mutated = false;
+        const catalog = Array.isArray(seatMap.seatCatalog)
+          ? seatMap.seatCatalog
+          : [];
+        catalog.forEach((seat) => {
+          if (seat.heldByTicketId === ticket.id) {
+            seat.status = "available";
+            seat.heldByTicketId = null;
+            seat.holdExpiresAt = null;
+            mutated = true;
+          }
+        });
+
+        if (mutated) {
+          await SeatMap.updateOne(
+            { _id: seatMap._id },
+            { $set: { seatCatalog: catalog } }
+          );
+        }
+      }
+
+      const nowIso = new Date().toISOString();
+
+      const [updatedTicket] = await Promise.all([
+        Ticket.findOneAndUpdate(
+          { _id: ticket._id },
+          {
+            $set: {
+              status: "cancelled",
+              holdExpiresAt: null,
+              updatedAt: nowIso,
+            },
+          },
+          { new: true }
+        ).lean(),
+        ticket.paymentId
+          ? Payment.updateOne(buildIdFilter(ticket.paymentId), {
+              $set: { status: "failed", updatedAt: nowIso },
+            })
+          : Promise.resolve(),
+      ]);
+
+      return res.json({ ticket: cleanDoc(updatedTicket) });
+    } catch (error) {
+      console.error("Cancel ticket error", error);
+      return res
+        .status(500)
+        .json({ message: "Không thể hủy vé.", detail: error.message });
+    }
   }
-});
+);
+
+server.post(
+  "/maintenance/release-expired-holds",
+  requireMongoReady,
+  async (_req, res) => {
+    try {
+      await releaseExpiredHolds();
+      return res.json({ success: true });
+    } catch (error) {
+      console.error("Maintenance release error", error);
+      return res.status(500).json({
+        message: "Không thể thu hồi ghế hết hạn.",
+        detail: error.message,
+      });
+    }
+  }
+);
 
 server.use(async (req, _res, next) => {
   if (req.method === "GET") {
-    await releaseExpiredHolds();
+    try {
+      await releaseExpiredHolds();
+    } catch (error) {
+      console.warn("releaseExpiredHolds warning:", error.message);
+    }
   }
   next();
 });
 
-server.use(router);
+server.use(createResourceRouter());
 
 const PORT = Number(process.env.PORT ?? 8080);
 
-server.listen(PORT, () => {
-  console.log(`JSON Server with seat management running on port ${PORT}`);
+connectMongoDB().finally(() => {
+  server.listen(PORT, () => {
+    console.log(
+      `Express server with MongoDB Atlas running on port ${PORT}`
+    );
+  });
 });
