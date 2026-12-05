@@ -1,45 +1,106 @@
-type User = {
-  id: number;
+export type User = {
+  id: string;
+  legacyId?: number | null;
   first_name: string;
   last_name: string;
   email: string;
-  password: string;
   phone: string;
   status: string;
+  role?: string;
+  avatar?: string;
+  lastLogin?: string | null;
   created_at: string;
   updated_at: string;
 };
 
-const API_URL = "http://localhost:8080";
+export const API_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
 
-// simple in-memory store for OTPs; key = identifier (email or phone)
-const otpStore: Record<string, string> = {};
+const TOKEN_KEY = "authToken";
+const USER_KEY = "currentUser";
 
-// pending registrations: when a user registers we keep payload here until
-// OTP is verified; key can be email or phone and map to the same payload
-const pendingRegistrations: Record<
-  string,
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  { payload: any; createdAt: number }
-> = {};
-
-async function findUserByIdentifier(identifier: string): Promise<User | null> {
+export function getCurrentToken(): string | null {
   try {
-    const res = await fetch(`${API_URL}/users`);
-    const data = (await res.json()) as User[];
-    const user = data.find(
-      (u) => u.email === identifier || u.phone === identifier
-    );
-    return user || null;
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  } catch (e) {
+    return localStorage.getItem(TOKEN_KEY);
+  } catch {
     return null;
   }
 }
 
-function generateOtp(): string {
-  const n = Math.floor(Math.random() * 900000) + 100000; // 6 digits
-  return String(n);
+export function getAuthHeaders(): Record<string, string> {
+  const token = getCurrentToken();
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+  };
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+  return headers;
+}
+
+export function saveSession(user: User, token?: string) {
+  const sessionUser = {
+    id: user.id,
+    legacyId: user.legacyId ?? null,
+    first_name: user.first_name,
+    last_name: user.last_name,
+    email: user.email,
+    phone: user.phone,
+    status: user.status,
+    avatar: user.avatar || "",
+    role: user.role || "customer",
+  };
+  localStorage.setItem(USER_KEY, JSON.stringify(sessionUser));
+  if (token) {
+    localStorage.setItem(TOKEN_KEY, token);
+  }
+  try {
+    window.dispatchEvent(
+      new CustomEvent("currentUserChanged", { detail: sessionUser })
+    );
+    // eslint-disable-next-line no-empty
+  } catch {}
+}
+
+export function clearSession() {
+  localStorage.removeItem(USER_KEY);
+  localStorage.removeItem(TOKEN_KEY);
+  try {
+    window.dispatchEvent(
+      new CustomEvent("currentUserChanged", { detail: null })
+    );
+    // eslint-disable-next-line no-empty
+  } catch {}
+}
+
+export async function loginWithPassword(
+  identifier: string,
+  password: string
+): Promise<{
+  success: boolean;
+  user?: User;
+  token?: string;
+  message?: string;
+  status?: number;
+}> {
+  try {
+    const res = await fetch(`${API_URL}/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ identifier, password }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.success) {
+      return {
+        success: false,
+        status: res.status,
+        message: data.message || "Đăng nhập thất bại",
+      };
+    }
+    return { success: true, user: data.user, token: data.token };
+  } catch {
+    return { success: false, message: "Không thể kết nối tới máy chủ" };
+  }
 }
 
 export async function sendOtp(
@@ -49,104 +110,55 @@ export async function sendOtp(
     return { success: false, message: "Vui lòng cung cấp email hoặc phone" };
   }
 
-  const user = await findUserByIdentifier(identifier);
-  if (!user) {
-    return {
-      success: false,
-      message: "Không tìm thấy tài khoản với identifier này",
-    };
+  try {
+    const res = await fetch(`${API_URL}/auth/login/send-otp`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ identifier }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.success) {
+      return {
+        success: false,
+        message: data.message || "Không thể gửi OTP",
+      };
+    }
+    return { success: true, mockOtp: data.mockOtp };
+  } catch {
+    return { success: false, message: "Không thể kết nối tới máy chủ" };
   }
-
-  const otp = generateOtp();
-  otpStore[identifier] = otp;
-
-  // For mock: return otp so frontend can show it (developer only)
-  return { success: true, mockOtp: otp };
 }
 
 export async function verifyOtp(
   identifier: string,
-  otp: string
-): Promise<{ success: boolean; user?: User; message?: string }> {
+  otp: string,
+  mode: "login" | "register" = "login"
+): Promise<{ success: boolean; user?: User; token?: string; message?: string }> {
   if (!identifier || !otp) {
     return { success: false, message: "Thiếu identifier hoặc otp" };
   }
-  const expected = otpStore[identifier];
-  if (!expected) {
-    return { success: false, message: "OTP không hợp lệ hoặc đã hết hạn" };
-  }
-  if (expected !== otp) {
-    return { success: false, message: "OTP không đúng" };
-  }
-  // matched
-  // remove from otp store for this identifier
-  delete otpStore[identifier];
 
-  // if user already exists in DB (login with OTP), return it
-  const existing = await findUserByIdentifier(identifier);
-  if (existing) {
-    return { success: true, user: existing };
-  }
+  const endpoint =
+    mode === "register"
+      ? `${API_URL}/auth/register/verify-otp`
+      : `${API_URL}/auth/login/verify-otp`;
 
-  // if no existing user, check pending registrations (may be stored under email or phone)
-  const pending = pendingRegistrations[identifier];
-  if (!pending) {
-    return { success: false, message: "Không tìm thấy user sau khi xác thực" };
-  }
-
-  // create user now in DB from pending payload
   try {
-    const payload = pending.payload;
-    // cleanup all keys that reference this payload (email and phone)
-    Object.keys(pendingRegistrations).forEach((k) => {
-      const p = pendingRegistrations[k];
-      if (p && p.payload && p.payload.email === payload.email) {
-        delete pendingRegistrations[k];
-      }
-    });
-
-    const today = new Date();
-    const todayStr = `${today.getFullYear()}-${String(
-      today.getMonth() + 1
-    ).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
-
-    const res = await fetch(`${API_URL}/users`, {
+    const res = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        first_name: payload.first_name,
-        last_name: payload.last_name,
-        email: payload.email,
-        phone: payload.phone,
-        password: payload.password,
-        status: "active",
-        avatar: payload.avatar || "",
-        created_at: todayStr,
-        updated_at: todayStr,
-      }),
+      body: JSON.stringify({ identifier, otp }),
     });
-
-    if (!res.ok) return { success: false, message: "Tạo user thất bại" };
-    const created = (await res.json()) as User;
-
-    // assign default customer role (role_id = 1)
-    await fetch(`${API_URL}/user_role`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ user_id: created.id, role_id: 1 }),
-    });
-
-    // cleanup otpStore entries for both email and phone if exist
-    try {
-      if (payload.email) delete otpStore[payload.email];
-      if (payload.phone) delete otpStore[payload.phone];
-      // eslint-disable-next-line no-empty
-    } catch {}
-
-    return { success: true, user: created };
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  } catch (e) {
-    return { success: false, message: "Tạo user từ pending thất bại" };
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.success) {
+      return {
+        success: false,
+        message: data.message || "Xác thực OTP thất bại",
+      };
+    }
+    return { success: true, user: data.user, token: data.token };
+  } catch {
+    return { success: false, message: "Không thể kết nối tới máy chủ" };
   }
 }
 
@@ -163,70 +175,53 @@ export async function registerWithOtp(payload: {
   mockOtp?: string;
 }> {
   try {
-    // basic duplicate check
-    const resAll = await fetch(`${API_URL}/users`);
-    const all = (await resAll.json()) as User[];
-    if (all.some((u) => u.email === payload.email)) {
-      return { success: false, message: "Email đã tồn tại" };
+    const res = await fetch(`${API_URL}/auth/register/send-otp`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.success) {
+      return {
+        success: false,
+        message: data.message || "Đăng ký thất bại",
+      };
     }
-    if (all.some((u) => u.phone === payload.phone)) {
-      return { success: false, message: "Phone đã tồn tại" };
-    }
-
-    // Instead of creating user immediately, store pending registration and
-    // issue OTP. The user will be created when OTP is verified.
-    const otp = generateOtp();
-    otpStore[payload.email] = otp;
-    otpStore[payload.phone] = otp;
-
-    const now = Date.now();
-    // keep payload under both email and phone keys so verifyOtp can look up
-    pendingRegistrations[payload.email] = { payload, createdAt: now };
-    pendingRegistrations[payload.phone] = { payload, createdAt: now };
-
-    return { success: true, mockOtp: otp };
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  } catch (e) {
-    return { success: false, message: "Lỗi đăng ký" };
+    return { success: true, mockOtp: data.mockOtp };
+  } catch {
+    return { success: false, message: "Không thể kết nối tới máy chủ" };
   }
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function roleCheck(user: any, required: "admin" | "customer"): boolean {
-  if (!user) return false;
-  if (!user.role) return false;
+  if (!user || !user.role) return false;
   if (required === "admin") return user.role === "admin";
-  return user.role === "customer" || user.role === "customer"; // simple
+  return user.role === "customer";
 }
 
-export default {
-  sendOtp,
-  verifyOtp,
-  registerWithOtp,
-  roleCheck,
-  cancelPending,
-};
-
-export function cancelPending(identifier: string) {
+export async function cancelPending(identifier: string) {
   try {
-    const pending = pendingRegistrations[identifier];
-    if (pending && pending.payload) {
-      const email = pending.payload.email;
-      const phone = pending.payload.phone;
-      if (email && pendingRegistrations[email])
-        delete pendingRegistrations[email];
-      if (phone && pendingRegistrations[phone])
-        delete pendingRegistrations[phone];
-      if (email && otpStore[email]) delete otpStore[email];
-      if (phone && otpStore[phone]) delete otpStore[phone];
-    } else {
-      // just remove the identifier entry and otp
-      if (pendingRegistrations[identifier])
-        delete pendingRegistrations[identifier];
-      if (otpStore[identifier]) delete otpStore[identifier];
-    }
+    await fetch(`${API_URL}/auth/register/cancel`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ identifier }),
+    });
     return true;
   } catch {
     return false;
   }
 }
+
+export default {
+  loginWithPassword,
+  sendOtp,
+  verifyOtp,
+  registerWithOtp,
+  roleCheck,
+  cancelPending,
+  saveSession,
+  clearSession,
+  getAuthHeaders,
+  getCurrentToken,
+};

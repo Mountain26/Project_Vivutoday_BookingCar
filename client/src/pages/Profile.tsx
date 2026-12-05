@@ -2,22 +2,8 @@ import { useEffect, useState, useRef } from "react";
 import Swal from "sweetalert2";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import mockAuth, { API_URL, type User } from "../api/mockAuth";
 import "../styles/profile.css";
-
-const API_URL = "http://localhost:8080";
-
-type User = {
-  id: number;
-  first_name: string;
-  last_name: string;
-  email: string;
-  password: string;
-  phone: string;
-  status: string;
-  created_at: string;
-  updated_at: string;
-  avatar?: string;
-};
 
 function showError(message: string) {
   Swal.fire({
@@ -57,14 +43,6 @@ function isValidEmail(email: string): boolean {
   if (dotIndex >= email.length - 1) return false;
 
   return true;
-}
-
-function getTodayString(): string {
-  const today = new Date();
-  const year = today.getFullYear();
-  const month = (today.getMonth() + 1).toString().padStart(2, "0");
-  const day = today.getDate().toString().padStart(2, "0");
-  return `${year}-${month}-${day}`;
 }
 
 function Profile() {
@@ -123,13 +101,15 @@ function Profile() {
       return;
     }
 
-    const userId = parsed.id as number;
-    if (!userId) {
+    const userId = parsed.id ? String(parsed.id) : "";
+    const token = mockAuth.getCurrentToken();
+    if (!userId || !token) {
+      mockAuth.clearSession();
       Swal.fire({
-        icon: "error",
-        title: "Lỗi dữ liệu",
-        text: "Không tìm thấy ID người dùng. Vui lòng đăng nhập lại.",
-        confirmButtonText: "OK",
+        icon: "warning",
+        title: "Phiên đăng nhập hết hạn",
+        text: "Vui lòng đăng nhập lại để xem hồ sơ.",
+        confirmButtonText: "Đi tới trang đăng nhập",
       }).then(() => {
         window.location.href = "/login";
       });
@@ -138,14 +118,28 @@ function Profile() {
 
     async function fetchUser() {
       try {
-        const res = await fetch(`${API_URL}/users/${userId}`);
+        const res = await fetch(`${API_URL}/users/${userId}`, {
+          headers: mockAuth.getAuthHeaders(),
+        });
+        if (res.status === 401) {
+          mockAuth.clearSession();
+          Swal.fire({
+            icon: "warning",
+            title: "Phiên đăng nhập hết hạn",
+            text: "Vui lòng đăng nhập lại.",
+            confirmButtonText: "OK",
+          }).then(() => {
+            window.location.href = "/login";
+          });
+          return;
+        }
         if (!res.ok) {
-          throw new Error("Không tìm thấy user");
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.message || "Không tìm thấy user");
         }
         const data = (await res.json()) as User;
 
         setUserData(data);
-        // set avatar if có
         if (data.avatar) {
           setAvatarUrl(data.avatar);
         }
@@ -156,9 +150,8 @@ function Profile() {
           phone: data.phone || "",
           status: data.status || "",
         });
-        // Prefill current password so user can see it and use when changing
         setPasswordForm({
-          oldPassword: data.password || "",
+          oldPassword: "",
           newPassword: "",
           confirmPassword: "",
         });
@@ -168,7 +161,10 @@ function Profile() {
         Swal.fire({
           icon: "error",
           title: "Lỗi",
-          text: "Không tải được thông tin hồ sơ.",
+          text:
+            error instanceof Error
+              ? error.message
+              : "Không tải được thông tin hồ sơ.",
           confirmButtonText: "OK",
         });
       }
@@ -250,24 +246,20 @@ function Profile() {
         finalUrl = uploaded;
       }
 
-      const bodyToSend: User = {
-        ...userData,
-        avatar: finalUrl,
-        updated_at: getTodayString(),
-      };
-
       const res = await fetch(`${API_URL}/users/${userData.id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(bodyToSend),
+        method: "PATCH",
+        headers: mockAuth.getAuthHeaders(),
+        body: JSON.stringify({ avatar: finalUrl }),
       });
 
       if (!res.ok) {
-        showError("Lưu ảnh đại diện thất bại");
+        const err = await res.json().catch(() => ({}));
+        showError(err.message || "Lưu ảnh đại diện thất bại");
         return;
       }
 
-      setUserData(bodyToSend);
+      const updatedUser = (await res.json()) as User;
+      setUserData(updatedUser);
       // if we used a local object URL for preview, revoke it now
       if (previousObjectUrlRef.current) {
         try {
@@ -304,24 +296,20 @@ function Profile() {
   async function handleRemoveAvatar() {
     if (!userData) return;
     try {
-      const bodyToSend: User = {
-        ...userData,
-        avatar: "",
-        updated_at: getTodayString(),
-      };
-
       const res = await fetch(`${API_URL}/users/${userData.id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(bodyToSend),
+        method: "PATCH",
+        headers: mockAuth.getAuthHeaders(),
+        body: JSON.stringify({ avatar: "" }),
       });
 
       if (!res.ok) {
-        showError("Xóa ảnh thất bại");
+        const err = await res.json().catch(() => ({}));
+        showError(err.message || "Xóa ảnh thất bại");
         return;
       }
 
-      setUserData(bodyToSend);
+      const updatedUser = (await res.json()) as User;
+      setUserData(updatedUser);
       setAvatarUrl("");
       if (previousObjectUrlRef.current) {
         try {
@@ -374,7 +362,6 @@ function Profile() {
     const last_name = infoForm.last_name.trim();
     const email = infoForm.email.trim();
     const phone = infoForm.phone.trim();
-    const status = infoForm.status.trim() || "active";
 
     if (!first_name || !last_name || !email || !phone) {
       showError("Vui lòng điền đầy đủ thông tin!");
@@ -391,55 +378,29 @@ function Profile() {
       return;
     }
 
-    const bodyToSend: User = {
-      ...userData,
-      first_name,
-      last_name,
-      email,
-      phone,
-      status,
-      updated_at: getTodayString(),
-    };
-
     try {
       const res = await fetch(`${API_URL}/users/${userData.id}`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(bodyToSend),
+        method: "PATCH",
+        headers: mockAuth.getAuthHeaders(),
+        body: JSON.stringify({
+          first_name,
+          last_name,
+          email,
+          phone,
+        }),
       });
 
       if (!res.ok) {
-        showError("Cập nhật thông tin thất bại!");
+        const err = await res.json().catch(() => ({}));
+        showError(err.message || "Cập nhật thông tin thất bại!");
         return;
       }
 
-      setUserData(bodyToSend);
+      const updatedUser = (await res.json()) as User;
+      setUserData(updatedUser);
 
       // update currentUser trong localStorage cho đồng bộ
-      const raw = localStorage.getItem("currentUser");
-      if (raw) {
-        try {
-          const parsed = JSON.parse(raw);
-          const updated = {
-            ...parsed,
-            first_name,
-            last_name,
-            email,
-            phone,
-            status,
-          };
-          localStorage.setItem("currentUser", JSON.stringify(updated));
-          try {
-            window.dispatchEvent(
-              new CustomEvent("currentUserChanged", { detail: updated })
-            );
-            // eslint-disable-next-line no-empty
-          } catch {}
-          // eslint-disable-next-line no-empty
-        } catch {}
-      }
+      mockAuth.saveSession(updatedUser);
 
       showSuccess("Cập nhật thông tin thành công!");
     } catch (error) {
@@ -462,11 +423,6 @@ function Profile() {
       return;
     }
 
-    if (oldPassword !== userData.password) {
-      showError("Mật khẩu hiện tại không đúng!");
-      return;
-    }
-
     if (newPassword.length < 4) {
       showError("Mật khẩu mới phải có ít nhất 4 ký tự!");
       return;
@@ -482,27 +438,19 @@ function Profile() {
       return;
     }
 
-    const bodyToSend: User = {
-      ...userData,
-      password: newPassword,
-      updated_at: getTodayString(),
-    };
-
     try {
-      const res = await fetch(`${API_URL}/users/${userData.id}`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(bodyToSend),
+      const res = await fetch(`${API_URL}/users/${userData.id}/change-password`, {
+        method: "POST",
+        headers: mockAuth.getAuthHeaders(),
+        body: JSON.stringify({ oldPassword, newPassword }),
       });
 
       if (!res.ok) {
-        showError("Đổi mật khẩu thất bại!");
+        const err = await res.json().catch(() => ({}));
+        showError(err.message || "Đổi mật khẩu thất bại!");
         return;
       }
 
-      setUserData(bodyToSend);
       setPasswordForm({
         oldPassword: "",
         newPassword: "",
@@ -667,7 +615,8 @@ function Profile() {
                   className="profile-input"
                   type="text"
                   value={infoForm.status}
-                  onChange={handleInfoChange}
+                  readOnly
+                  disabled
                 />
               </div>
 

@@ -77,6 +77,7 @@ function Header() {
 
   function handleLogout() {
     localStorage.removeItem("currentUser");
+    localStorage.removeItem("authToken");
     setCurrentUser(null);
     setDropdownOpen(false);
     navigate("/login");

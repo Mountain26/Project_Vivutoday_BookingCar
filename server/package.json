@@ -6,12 +6,20 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node index.js",
-    "json": "json-server --watch db.json --port 8080"
+    "json": "json-server --watch db.json --port 8080",
+    "migrate:users": "node scripts/migrateUsers.js",
+    "migrate:all": "node scripts/migrateAll.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "json-server": "^0.17.4"
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "json-server": "^0.17.4",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.2"
   }
 }

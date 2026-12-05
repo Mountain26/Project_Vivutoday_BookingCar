@@ -1,12 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "../styles/UserManager.css";
 import { Search, Eye, Lock, Unlock } from "lucide-react";
+import mockAuth, { API_URL } from "../api/mockAuth";
 
 interface User {
   id: string;
   name: string;
   email: string;
   phone: string;
+  role: string;
   registeredDate: string;
   totalOrders: number;
   totalSpent: number;
@@ -15,74 +17,96 @@ interface User {
   lastLogin: string;
 }
 
+interface ApiUser {
+  id: string;
+  first_name?: string;
+  last_name?: string;
+  email: string;
+  phone: string;
+  role?: string;
+  status?: "active" | "locked" | "suspended";
+  created_at?: string;
+  lastLogin?: string | null;
+  totalOrders?: number;
+  totalSpent?: number;
+  type?: "new" | "loyal";
+}
+
+function formatLastLogin(value?: string | null): string {
+  if (!value) return "Chưa đăng nhập";
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return "Chưa đăng nhập";
+  return d.toLocaleString("vi-VN");
+}
+
 export function UserManager() {
-  const [users, setUsers] = useState<User[]>([
-    {
-      id: "1",
-      name: "Nguyễn Văn A",
-      email: "nguyenvana@email.com",
-      phone: "0901234567",
-      registeredDate: "2025-01-15",
-      totalOrders: 25,
-      totalSpent: 6250000,
-      status: "active",
-      type: "loyal",
-      lastLogin: "2025-12-12 10:30",
-    },
-    {
-      id: "2",
-      name: "Trần Thị B",
-      email: "tranthib@email.com",
-      phone: "0912345678",
-      registeredDate: "2025-11-20",
-      totalOrders: 3,
-      totalSpent: 850000,
-      status: "active",
-      type: "new",
-      lastLogin: "2025-12-11 15:20",
-    },
-    {
-      id: "3",
-      name: "Lê Văn C",
-      email: "levanc@email.com",
-      phone: "0923456789",
-      registeredDate: "2024-06-10",
-      totalOrders: 48,
-      totalSpent: 14500000,
-      status: "active",
-      type: "loyal",
-      lastLogin: "2025-12-10 09:15",
-    },
-    {
-      id: "4",
-      name: "Phạm Thị D",
-      email: "phamthid@email.com",
-      phone: "0934567890",
-      registeredDate: "2025-12-01",
-      totalOrders: 1,
-      totalSpent: 250000,
-      status: "locked",
-      type: "new",
-      lastLogin: "2025-12-08 14:45",
-    },
-    {
-      id: "5",
-      name: "Hoàng Văn E",
-      email: "hoangvane@email.com",
-      phone: "0945678901",
-      registeredDate: "2024-03-22",
-      totalOrders: 35,
-      totalSpent: 9800000,
-      status: "active",
-      type: "loyal",
-      lastLogin: "2025-12-12 08:00",
-    },
-  ]);
+  const [users, setUsers] = useState<User[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [errorMessage, setErrorMessage] = useState<string>("");
 
   const [searchTerm, setSearchTerm] = useState("");
   const [filterStatus, setFilterStatus] = useState<string>("all");
   const [filterType, setFilterType] = useState<string>("all");
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadUsers() {
+      setLoading(true);
+      setErrorMessage("");
+      try {
+        const res = await fetch(`${API_URL}/users`, {
+          headers: mockAuth.getAuthHeaders(),
+        });
+        const data = await res.json().catch(() => []);
+        if (!res.ok) {
+          throw new Error(
+            (data && data.message) || "Không thể tải danh sách người dùng."
+          );
+        }
+        if (!active) return;
+
+        const mapped: User[] = (Array.isArray(data) ? data : []).map(
+          (u: ApiUser) => {
+            const fullName = `${u.last_name || ""} ${u.first_name || ""}`.trim();
+            return {
+              id: String(u.id),
+              name: fullName || u.email,
+              email: u.email,
+              phone: u.phone,
+              role: u.role || "customer",
+              registeredDate: u.created_at || new Date().toISOString(),
+              totalOrders: Number(u.totalOrders || 0),
+              totalSpent: Number(u.totalSpent || 0),
+              status:
+                u.status === "locked" || u.status === "suspended"
+                  ? u.status
+                  : "active",
+              type: u.type === "loyal" ? "loyal" : "new",
+              lastLogin: formatLastLogin(u.lastLogin),
+            };
+          }
+        );
+
+        setUsers(mapped);
+      } catch (err) {
+        if (!active) return;
+        setErrorMessage(
+          err instanceof Error
+            ? err.message
+            : "Không thể tải danh sách người dùng."
+        );
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+
+    loadUsers();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const filteredUsers = users.filter((user) => {
     const matchesSearch =
@@ -105,7 +129,7 @@ export function UserManager() {
     loyalUsers: users.filter((u) => u.type === "loyal").length,
   };
 
-  const toggleLock = (id: string) => {
+  const toggleLock = async (id: string) => {
     const user = users.find((u) => u.id === id);
     if (!user) return;
 
@@ -115,10 +139,28 @@ export function UserManager() {
         ? "Bạn có chắc chắn muốn khóa tài khoản này?"
         : "Bạn có chắc chắn muốn mở khóa tài khoản này?";
 
-    if (confirm(message)) {
-      setUsers(
-        users.map((u) => (u.id === id ? { ...u, status: newStatus } : u))
+    if (!confirm(message)) return;
+
+    try {
+      const res = await fetch(`${API_URL}/users/${id}/status`, {
+        method: "PATCH",
+        headers: mockAuth.getAuthHeaders(),
+        body: JSON.stringify({ status: newStatus }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        alert(data.message || "Không thể cập nhật trạng thái tài khoản.");
+        return;
+      }
+
+      setUsers((prev) =>
+        prev.map((u) => (u.id === id ? { ...u, status: newStatus } : u))
       );
+      setSelectedUser((prev) =>
+        prev && prev.id === id ? { ...prev, status: newStatus } : prev
+      );
+    } catch {
+      alert("Không thể kết nối tới máy chủ.");
     }
   };
 
@@ -308,7 +350,13 @@ export function UserManager() {
           </table>
         </div>
 
-        {filteredUsers.length === 0 && (
+        {loading && <div className="um-empty">Đang tải danh sách người dùng...</div>}
+        {!loading && errorMessage && (
+          <div className="um-empty" style={{ color: "#b91c1c" }}>
+            {errorMessage}
+          </div>
+        )}
+        {!loading && !errorMessage && filteredUsers.length === 0 && (
           <div className="um-empty">Không tìm thấy người dùng nào</div>
         )}
       </div>
