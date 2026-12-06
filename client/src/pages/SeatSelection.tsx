@@ -2,6 +2,7 @@ import { type FormEvent, useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import styles from "../styles/SeatSelection.module.css";
 import { Phone, User, Mail, MapPin } from "lucide-react";
+import { API_BASE_URL } from "../api/config";
 
 type SeatType = "normal" | "vip";
 
@@ -75,7 +76,7 @@ type SeatSelectionState = {
   };
 };
 
-const API_BASE_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8080";
+// Uses shared API_BASE_URL from ../api/config
 const DEFAULT_SCHEDULE_ID = "1";
 
 const SeatSelection = () => {
