@@ -1,24 +1,3 @@
-// Xóa đơn (admin)
-export async function deleteOrder(orderId: string): Promise<void> {
-  await axios.delete(`${API_BASE_URL}/orders/${orderId}`);
-}
-// Lấy order theo ticketCode (orderCode)
-export async function fetchOrderByTicketCode(ticketCode: string): Promise<Order | null> {
-  const response = await axios.get(`${API_BASE_URL}/orders?orderCode=${encodeURIComponent(ticketCode)}`);
-  const data = response.data;
-  if (Array.isArray(data) && data.length > 0) return data[0];
-  return null;
-}
-// Từ chối/hủy đơn (admin)
-export async function cancelOrder(orderId: string): Promise<Order> {
-  const response = await axios.patch(`${API_BASE_URL}/orders/${orderId}`, { status: "cancelled" });
-  return response.data;
-}
-// Xác nhận đơn (admin)
-export async function confirmOrder(orderId: string): Promise<Order> {
-  const response = await axios.patch(`${API_BASE_URL}/orders/${orderId}`, { status: "confirmed" });
-  return response.data;
-}
 import axios from "axios";
 import { API_BASE_URL } from "./config";
 
@@ -44,8 +23,9 @@ export async function fetchOrders(): Promise<Order[]> {
 }
 
 
-// Tạo order mới (dùng khi khách thanh toán thành công)
-export async function createOrder(order: Omit<Order, "id">): Promise<Order> {
-  const response = await axios.post(`${API_BASE_URL}/orders`, order);
-  return response.data;
+export async function cancelOrder(orderId: string): Promise<Order> {
+  return (await axios.patch(`${API_BASE_URL}/orders/${orderId}`, { status: 'cancelled' })).data;
+}
+export async function confirmOrder(orderId: string): Promise<Order> {
+  return (await axios.patch(`${API_BASE_URL}/orders/${orderId}`, { status: 'confirmed' })).data;
 }

@@ -1,3 +1,8 @@
+import LoadingState from "./LoadingState";
+import Pagination from "./Pagination";
+import { usePagination } from "../hooks/usePagination";
+import type { Station, Company, Vehicle, Route as RouteRecord } from "../types/catalog";
+import { API_BASE_URL } from "../api/config";
 import { useEffect, useState } from "react";
 import "../styles/ScheduleManager.css";
 import type { FormEvent } from "react";
@@ -21,15 +26,15 @@ interface Schedule {
 }
 
 export function ScheduleManager() {
-  const base = "http://localhost:8080";
+  const base = API_BASE_URL;
   const [schedules, setSchedules] = useState<Schedule[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [companies, setCompanies] = useState<Record<string, any>>({});
-  const [vehicles, setVehicles] = useState<Record<string, any>>({});
-  const [routes, setRoutes] = useState<Record<string, any>>({});
-  const [stations, setStations] = useState<Record<string, any>>({});
-  const [tickets, setTickets] = useState<any[]>([]);
+  const [companies, setCompanies] = useState<Record<string, Company>>({});
+  const [vehicles, setVehicles] = useState<Record<string, Vehicle>>({});
+  const [routes, setRoutes] = useState<Record<string, RouteRecord>>({});
+  const [stations, setStations] = useState<Record<string, Station>>({});
+
 
   const [searchTerm, setSearchTerm] = useState("");
   const [filterStatus, setFilterStatus] = useState<string>("all");
@@ -52,64 +57,15 @@ export function ScheduleManager() {
   });
 
   useEffect(() => {
-    // Khi đổi nhà xe, reset chọn xe và biển số để tránh lệch dữ liệu
-    setFormData((prev) => ({
-      ...prev,
-      vehicleId: "",
-      vehiclePlate: "",
-    }));
-  }, [formData.companyId]);
-
-  useEffect(() => {
-    // Tự động fill giá vé theo loại xe khi chọn xe
-    const v = vehicles[String(formData.vehicleId)] as any;
-    if (!v) return;
-    const name: string = String(v.name || "").toLowerCase();
-    let std = 120000;
-    let vip = 160000;
-    if (name.includes("limousine")) {
-      std = 180000;
-      vip = 220000;
-    } else if (name.includes("giường") || name.includes("giuong")) {
-      std = 150000;
-      vip = 190000;
-    } else if (name.includes("ghế") || name.includes("ghe")) {
-      std = 120000;
-      vip = 160000;
-    }
-    // Nếu route có distance, có thể tăng nhẹ theo khoảng cách
-    const route = routes[String(formData.routeId)] as any;
-    const distance = Number(route?.distance ?? 0);
-    if (distance > 0) {
-      const factor = 1 + Math.min(distance, 500) / 1000; // tăng tối đa ~50%
-      std = Math.round(std * factor);
-      vip = Math.round(vip * factor);
-    }
-    setFormData((prev) => ({
-      ...prev,
-      standardPrice: std,
-      vipPrice: vip,
-    }));
-  }, [formData.vehicleId, formData.routeId, vehicles, routes]);
-
-  useEffect(() => {
-    setLoading(true);
     Promise.all([
       axios.get(base + "/schedules"),
       axios.get(base + "/companies"),
       axios.get(base + "/vehicles"),
       axios.get(base + "/routes"),
       axios.get(base + "/stations"),
-      axios.get(base + "/tickets"),
     ])
-      .then(([schRes, cRes, vRes, rRes, sRes, tRes]) => {
-        const ticketList = tRes.data || [];
-        const ticketBySchedule: Record<string, any> = {};
-        ticketList.forEach((t: any) => {
-          const key = String(t.scheduleId);
-          if (!ticketBySchedule[key]) ticketBySchedule[key] = t;
-        });
-        const data: Schedule[] = (schRes.data || []).map((s: any) => ({
+      .then(([schRes, cRes, vRes, rRes, sRes]) => {
+        const data: Schedule[] = (schRes.data || []).map((s: Schedule) => ({
           id: String(s.id),
           // keep raw names if present; will derive below when displaying
           routeName: s.routeName || "",
@@ -122,32 +78,30 @@ export function ScheduleManager() {
           arrivalTime: s.arrivalTime || "",
           standardPrice: Number(s.standardPrice ?? 0),
           vipPrice: Number(s.vipPrice ?? 0),
-          status: (s.status as any) || "active",
-          // force sync: schedule.date = tickets.date (first match by scheduleId) if available
+          status: s.status || "active",
+          // The schedule owns its departure date.
           date:
-            ticketBySchedule[String(s.id)]?.date ||
             s.date ||
             new Date().toISOString().split("T")[0],
         }));
 
-        const cMap: Record<string, any> = {};
-        (cRes.data || []).forEach((c: any) => (cMap[String(c.id)] = c));
+        const cMap: Record<string, Company> = {};
+        (cRes.data || []).forEach((c: Company) => (cMap[String(c.id)] = c));
         setCompanies(cMap);
-        const vMap: Record<string, any> = {};
-        (vRes.data || []).forEach((v: any) => (vMap[String(v.id)] = v));
+        const vMap: Record<string, Vehicle> = {};
+        (vRes.data || []).forEach((v: Vehicle) => (vMap[String(v.id)] = v));
         setVehicles(vMap);
-        const rMap: Record<string, any> = {};
-        (rRes.data || []).forEach((r: any) => (rMap[String(r.id)] = r));
+        const rMap: Record<string, RouteRecord> = {};
+        (rRes.data || []).forEach((r: RouteRecord) => (rMap[String(r.id)] = r));
         setRoutes(rMap);
-        const sMap: Record<string, any> = {};
-        (sRes.data || []).forEach((st: any) => (sMap[String(st.id)] = st));
+        const sMap: Record<string, Station> = {};
+        (sRes.data || []).forEach((st: Station) => (sMap[String(st.id)] = st));
         setStations(sMap);
-        setTickets(ticketList);
         setSchedules(data);
       })
       .catch(() => setError("Không tải được danh sách lịch trình"))
       .finally(() => setLoading(false));
-  }, []);
+  }, [base]);
 
   const filteredSchedules = schedules.filter((schedule) => {
     const matchesSearch =
@@ -160,6 +114,7 @@ export function ScheduleManager() {
 
     return matchesSearch && matchesStatus;
   });
+  const pagination = usePagination(filteredSchedules, 10, JSON.stringify([searchTerm,filterStatus]));
 
   const handleAdd = () => {
     setEditingSchedule(null);
@@ -231,13 +186,13 @@ export function ScheduleManager() {
     }
     try {
       if (editingSchedule) {
-        await axios.patch(base + "/schedules/" + editingSchedule.id, {
+        const { data: updated } = await axios.patch(base + "/schedules/" + editingSchedule.id, {
           ...formData,
           arrivalTime: arrival,
         });
         setSchedules((prev) =>
           prev.map((s) =>
-            s.id === editingSchedule.id ? { ...s, ...formData } : s
+            s.id === editingSchedule.id ? updated : s
           )
         );
       } else {
@@ -246,34 +201,21 @@ export function ScheduleManager() {
           arrivalTime: arrival,
         });
         const created: Schedule = {
-          id: String(res.data?.id ?? Date.now()),
-          ...formData,
+          ...res.data,
+          id: String(res.data.id),
         };
         setSchedules((prev) => [created, ...prev]);
-        // auto-create a ticket so it shows on Ticket page
-        const vehicle = vehicles[String(formData.vehicleId)] as any;
-        const seatsLeft = Number(vehicle?.seatCount ?? 0);
-        await axios.post(base + "/tickets", {
-          companyId: Number(formData.companyId),
-          vehicleId: Number(formData.vehicleId),
-          routeId: Number(formData.routeId),
-          scheduleId: Number(res.data?.id ?? created.id),
-          price: Number(formData.standardPrice ?? 0),
-          seatsLeft,
-          date: formData.date,
-          rating: 4.5,
-          reviews: 0,
-        });
+
       }
       setIsModalOpen(false);
       setError(null);
-    } catch {
-      setError("Lưu lịch trình thất bại");
+    } catch (error) {
+      setError(axios.isAxiosError(error) ? error.response?.data?.message || "Lưu lịch trình thất bại" : "Lưu lịch trình thất bại");
     }
   };
 
   // derive display fields from related admin data if schedule fields are blank
-  const resolveRouteName = (s: any) => {
+  const resolveRouteName = (s: Schedule) => {
     if (s.routeName) return s.routeName;
     const route = routes[String(s.routeId ?? "")];
     if (!route) return "";
@@ -285,26 +227,22 @@ export function ScheduleManager() {
     if (fromSt && toSt) return `${fromSt} - ${toSt}`;
     return "";
   };
-  const resolveCompanyName = (s: any) => {
+  const resolveCompanyName = (s: Schedule) => {
     if (s.companyName) return s.companyName;
     const c = companies[String(s.companyId ?? "")];
     return c?.name || "";
   };
-  const resolveVehiclePlate = (s: any) => {
+  const resolveVehiclePlate = (s: Schedule) => {
     if (s.vehiclePlate) return s.vehiclePlate;
     const v = vehicles[String(s.vehicleId ?? "")];
     return v?.plate || v?.name || "";
   };
-  const resolveDate = (s: any) => {
-    if (s.date) return s.date;
-    const match = tickets.find((t) => String(t.scheduleId) === String(s.id));
-    return match?.date || new Date().toISOString().split("T")[0];
-  };
+  const resolveDate = (s: Schedule) => s.date;
 
   return (
     <div className="schedule-manager">
       {loading && (
-        <div className="sc-banner sc-banner--info">Đang tải dữ liệu…</div>
+        <LoadingState variant="rows" label="Đang tải dữ liệu…" />
       )}
       {error && <div className="sc-banner sc-banner--error">{error}</div>}
       {/* Header Actions */}
@@ -354,7 +292,7 @@ export function ScheduleManager() {
               </tr>
             </thead>
             <tbody className="sc-tbody">
-              {filteredSchedules.map((schedule) => (
+              {pagination.items.map((schedule) => (
                 <tr key={schedule.id} className="sc-tr">
                   <td className="sc-td sc-td--date">
                     <div className="sc-date">
@@ -438,6 +376,7 @@ export function ScheduleManager() {
           </table>
         </div>
       </div>
+      <Pagination {...pagination} label="lịch trình" />
 
       {/* Modal */}
       {isModalOpen && (
@@ -459,7 +398,7 @@ export function ScheduleManager() {
                     required
                   >
                     <option value="">Chọn tuyến</option>
-                    {Object.values(routes).map((r: any) => {
+                    {Object.values(routes).map((r: RouteRecord) => {
                       const from =
                         stations[String(r.fromStationId)]?.location ||
                         stations[String(r.fromStationId)]?.stations_name;
@@ -482,6 +421,8 @@ export function ScheduleManager() {
                       setFormData({
                         ...formData,
                         companyId: e.target.value,
+                        vehicleId: "",
+                        vehiclePlate: "",
                         companyName:
                           companies[String(e.target.value)]?.name || "",
                       })
@@ -491,8 +432,8 @@ export function ScheduleManager() {
                   >
                     <option value="">Chọn nhà xe</option>
                     {Object.values(companies)
-                      .filter((c: any) => (c.status || "active") === "active")
-                      .map((c: any) => (
+                      .filter((c: Company) => (c.status || "active") === "active")
+                      .map((c: Company) => (
                         <option key={c.id} value={String(c.id)}>
                           {c.name}
                         </option>
@@ -510,8 +451,8 @@ export function ScheduleManager() {
                         ...formData,
                         vehicleId: e.target.value,
                         vehiclePlate:
-                          (vehicles[String(e.target.value)] as any)?.plate ||
-                          (vehicles[String(e.target.value)] as any)?.name ||
+                          vehicles[String(e.target.value)]?.plate ||
+                          vehicles[String(e.target.value)]?.name ||
                           "",
                       })
                     }
@@ -522,11 +463,11 @@ export function ScheduleManager() {
                     <option value="">Chọn xe</option>
                     {Object.values(vehicles)
                       .filter(
-                        (v: any) =>
+                        (v: Vehicle) =>
                           String(v.companyId) === String(formData.companyId) &&
                           (v.status || "active") === "active"
                       )
-                      .map((v: any) => (
+                      .map((v: Vehicle) => (
                         <option key={v.id} value={String(v.id)}>
                           {v.name}
                         </option>
@@ -614,7 +555,7 @@ export function ScheduleManager() {
                 <select
                   value={formData.status}
                   onChange={(e) =>
-                    setFormData({ ...formData, status: e.target.value as any })
+                    setFormData({ ...formData, status: e.target.value as Schedule["status"] })
                   }
                   className="select"
                 >

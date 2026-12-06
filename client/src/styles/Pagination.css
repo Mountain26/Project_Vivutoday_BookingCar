@@ -1,0 +1,96 @@
+.app-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  margin: 24px 0;
+  color: #36576e;
+}
+.app-pagination .app-pagination-summary {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  font-variant-numeric: tabular-nums;
+}
+.app-pagination-summary > span {
+  display: block;
+  font-size: 13px;
+}
+.app-pagination-buttons,
+.app-pagination-number {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.app-pagination .app-pagination-buttons button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid #cadbe7;
+  border-radius: 6px;
+  background: #fff;
+  color: #145981;
+  cursor: pointer;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.app-pagination .app-pagination-buttons button:hover:not(:disabled) {
+  background: #edf6fc;
+}
+.app-pagination .app-pagination-buttons button[aria-current="page"] {
+  background: #086cae;
+  border-color: #086cae;
+  color: white;
+}
+.app-pagination .app-pagination-buttons button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.app-pagination .app-pagination-buttons button:focus-visible {
+  outline: 3px solid #086cae;
+  outline-offset: 3px;
+}
+.app-pagination-gap {
+  padding: 0 2px;
+}
+.sm-table > .app-pagination, .vm-table > .app-pagination, .om-table > .app-pagination, .sc-table > .app-pagination, .um-tablewrap > .app-pagination {
+  width: calc(100% - 32px);
+  margin: 20px 16px;
+}
+div.paginated-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+div.paginated-card-grid > * {
+  min-width: 0;
+}
+@media (max-width: 960px) {
+  div.paginated-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+@media (max-width: 600px) {
+  div.paginated-card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .app-pagination-buttons,
+  .app-pagination-number {
+    gap: 4px;
+  }
+  .app-pagination .app-pagination-buttons button {
+    min-width: 32px;
+    height: 36px;
+    padding: 0 6px;
+  }
+}

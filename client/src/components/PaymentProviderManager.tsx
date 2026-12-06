@@ -1,3 +1,6 @@
+import Pagination from "./Pagination";
+import { usePagination } from "../hooks/usePagination";
+import { apiFetch } from "../api/http";
 
 import { useState, useEffect, useRef } from "react";
 import "../styles/PaymentProviderManager.css";
@@ -22,18 +25,20 @@ import type { PaymentProvider } from "../api/paymentProviderApi";
 
 export function PaymentProviderManager() {
   // Cloudinary config
-  const CLOUDINARY_CLOUD_NAME = "dcew6wv4a";
-  const CLOUDINARY_UPLOAD_PRESET = "Mountain"; // Đã đổi sang preset đúng với Cloudinary
+  const CLOUDINARY_CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || "";
+  const CLOUDINARY_UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET || ""; // Đã đổi sang preset đúng với Cloudinary
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   // Cloudinary upload handler
   const handleLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_UPLOAD_PRESET) { void Swal.fire("Chưa cấu hình tải ảnh", "Bạn có thể nhập URL ảnh trực tiếp.", "info"); return; }
+    if (!file.type.startsWith("image/") || file.size > 5 * 1024 * 1024) { void Swal.fire("Ảnh không hợp lệ", "Chọn ảnh nhỏ hơn 5 MB.", "warning"); return; }
     const formDataUpload = new FormData();
     formDataUpload.append("file", file);
     formDataUpload.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
     try {
-      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+      const res = await apiFetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
         method: "POST",
         body: formDataUpload,
       });
@@ -73,7 +78,11 @@ export function PaymentProviderManager() {
     name: "",
     code: "",
     logo: "",
-    secretKey: "",
+    qrCodeUrl: "",
+    bankName: "",
+    accountNumber: "",
+    accountName: "",
+    paymentInstructions: "",
     description: "",
     isActive: true,
     fees: 0,
@@ -84,6 +93,7 @@ export function PaymentProviderManager() {
       provider.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       provider.code.toLowerCase().includes(searchTerm.toLowerCase())
   );
+  const pagination = usePagination(filteredProviders, 6, searchTerm);
 
   const handleAdd = () => {
     setEditingProvider(null);
@@ -91,7 +101,11 @@ export function PaymentProviderManager() {
       name: "",
       code: "",
       logo: "",
-      secretKey: "",
+      qrCodeUrl: "",
+    bankName: "",
+    accountNumber: "",
+    accountName: "",
+    paymentInstructions: "",
       description: "",
       isActive: true,
       fees: 0,
@@ -104,7 +118,11 @@ export function PaymentProviderManager() {
       name: provider.name,
       code: provider.code,
       logo: provider.logo || "",
-      secretKey: provider.secretKey,
+      qrCodeUrl: provider.qrCodeUrl || "",
+      bankName: provider.bankName || "",
+      accountNumber: provider.accountNumber || "",
+      accountName: provider.accountName || "",
+      paymentInstructions: provider.paymentInstructions || "",
       description: provider.description,
       isActive: provider.isActive,
       fees: provider.fees,
@@ -147,6 +165,7 @@ export function PaymentProviderManager() {
       fetchProviders();
     } catch (error) {
       console.error("Lỗi khi lưu nhà cung cấp thanh toán:", error);
+      void Swal.fire("Không lưu được phương thức", "Kiểm tra thông tin và thử lại.", "error");
     }
   };
 
@@ -179,8 +198,8 @@ export function PaymentProviderManager() {
       </div>
 
       {/* Grid View */}
-      <div className="ppm-grid">
-        {filteredProviders.map((provider) => (
+      <div className="ppm-grid paginated-card-grid">
+        {pagination.items.map((provider) => (
           <div key={provider.id} className="ppm-card">
             <div className="ppm-card__header">
               <div className="ppm-card__title">
@@ -254,6 +273,7 @@ export function PaymentProviderManager() {
           </div>
         ))}
       </div>
+      <Pagination {...pagination} label="nhà cung cấp" />
 
       {/* Modal */}
       {isModalOpen && (
@@ -265,6 +285,12 @@ export function PaymentProviderManager() {
                 : "Thêm cổng thanh toán mới"}
             </h3>
             <form onSubmit={handleSubmit} className="form">
+              <p>Thông tin nhận tiền dùng cho quy trình đối chiếu thủ công. Chỉ kích hoạt sau khi đã kiểm tra thông tin.</p>
+              <label className="form-label">URL ảnh QR<input type="url" className="input" value={formData.qrCodeUrl} onChange={e => setFormData({...formData, qrCodeUrl: e.target.value})} /></label>
+              <label className="form-label">Tên ngân hàng<input className="input" value={formData.bankName} onChange={e => setFormData({...formData, bankName: e.target.value})} /></label>
+              <label className="form-label">Số tài khoản<input className="input" value={formData.accountNumber} onChange={e => setFormData({...formData, accountNumber: e.target.value})} /></label>
+              <label className="form-label">Tên người nhận<input className="input" value={formData.accountName} onChange={e => setFormData({...formData, accountName: e.target.value})} /></label>
+              <label className="form-label">Hướng dẫn thanh toán<textarea className="input" rows={3} value={formData.paymentInstructions} onChange={e => setFormData({...formData, paymentInstructions: e.target.value})} /></label>
               <div className="form-row form-row--two">
                 <div>
                   <label className="form-label">Tên nhà cung cấp</label>

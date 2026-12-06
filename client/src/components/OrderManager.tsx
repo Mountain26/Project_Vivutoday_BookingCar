@@ -1,3 +1,6 @@
+import Pagination from "./Pagination";
+import { usePagination } from "../hooks/usePagination";
+import axios from "axios";
 
 import { useState, useEffect } from "react";
 import "../styles/OrderManager.css";
@@ -11,29 +14,6 @@ import type { Order } from "../api/orderApi";
 // ...existing code...
 
 export function OrderManager() {
-    // Xóa đơn
-    const handleDeleteOrder = async (orderId: string) => {
-      const result = await Swal.fire({
-        title: "Bạn có chắc chắn muốn xóa đơn này?",
-        text: "Thao tác này không thể hoàn tác!",
-        icon: "warning",
-        showCancelButton: true,
-        confirmButtonColor: "#3085d6",
-        cancelButtonColor: "#d33",
-        confirmButtonText: "Xóa",
-        cancelButtonText: "Hủy"
-      });
-      if (result.isConfirmed) {
-        try {
-          await import("../api/orderApi").then(api => api.deleteOrder(orderId));
-          Swal.fire("Đã xóa!", "Đơn đã được xóa thành công.", "success");
-          const data = await fetchOrders();
-          setOrders(data);
-        } catch {
-          Swal.fire("Lỗi!", "Xóa đơn thất bại.", "error");
-        }
-      }
-    };
   const [orders, setOrders] = useState<Order[]>([]);
   useEffect(() => {
     let cancelled = false;
@@ -42,7 +22,7 @@ export function OrderManager() {
         if (!cancelled) {
           setOrders(data);
         }
-      });
+      }).catch(() => { if (!cancelled) void Swal.fire("Không tải được đơn hàng", "Vui lòng thử lại sau.", "error"); });
     return () => {
       cancelled = true;
     };
@@ -53,21 +33,18 @@ export function OrderManager() {
   const [filterCompany, setFilterCompany] = useState<string>("all");
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
 
-  // Xác nhận đơn
-  const handleConfirmOrder = async (orderId: string) => {
-    await confirmOrder(orderId);
-    // Refetch lại danh sách đơn sau khi xác nhận
-    const data = await fetchOrders();
-    setOrders(data);
+  const [processingId, setProcessingId] = useState<string | null>(null);
+  const processOrder = async (orderId: string, approve: boolean) => {
+    if (processingId) return;
+    setProcessingId(orderId);
+    try {
+      if (approve) await confirmOrder(orderId); else await cancelOrder(orderId);
+      setOrders(await fetchOrders());
+    } catch (e) { await Swal.fire('Không xử lý được đơn', axios.isAxiosError(e) ? e.response?.data?.message || 'Vui lòng thử lại.' : 'Vui lòng thử lại.', 'error'); }
+    finally { setProcessingId(null); }
   };
-
-  // Từ chối đơn
-  const handleCancelOrder = async (orderId: string) => {
-    await cancelOrder(orderId);
-    // Refetch lại danh sách đơn sau khi từ chối
-    const data = await fetchOrders();
-    setOrders(data);
-  };
+  const handleConfirmOrder = (id: string) => processOrder(id, true);
+  const handleCancelOrder = (id: string) => processOrder(id, false);
 
   // Hàm chuẩn hóa tránh lỗi undefined/null
   const normalized = (v: unknown) => String(v ?? "").trim().toLowerCase();
@@ -84,11 +61,15 @@ export function OrderManager() {
       filterCompany === "all" || order.companyName === filterCompany;
     return matchesSearch && matchesStatus && matchesCompany;
   });
+  const pagination = usePagination(filteredOrders, 10, JSON.stringify([searchTerm,filterStatus,filterCompany]));
 
   const companies = Array.from(new Set(orders.map((o) => o.companyName)));
 
   const exportToExcel = () => {
-    alert("Xuất dữ liệu ra Excel thành công!");
+    const cell = (value: unknown) => '"' + String(value ?? '').replace(/^[=+@-]/, "'$&").replaceAll('"', '""') + '"';
+    const rows = [['Mã đơn', 'Khách hàng', 'Điện thoại', 'Tuyến', 'Ngày đi', 'Ghế', 'Tổng tiền', 'Trạng thái'], ...filteredOrders.map(o => [o.orderCode, o.customerName, o.customerPhone, o.routeName, o.departureDate, o.seatNumbers.join(' / '), o.totalPrice, o.status])];
+    const url = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(row => row.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8;' }));
+    const link = document.createElement('a'); link.href = url; link.download = 'vivutoday-orders.csv'; link.click(); URL.revokeObjectURL(url);
   };
 
   const stats = {
@@ -97,7 +78,7 @@ export function OrderManager() {
     confirmed: orders.filter((o) => o.status === "confirmed").length,
     cancelled: orders.filter((o) => o.status === "cancelled").length,
     revenue: orders
-      .filter((o) => o.status !== "cancelled")
+      .filter((o) => ["confirmed", "completed"].includes(o.status))
       .reduce((sum, o) => sum + o.totalPrice, 0),
   };
 
@@ -197,7 +178,7 @@ export function OrderManager() {
           </select>
           <button onClick={exportToExcel} className="om-btn om-btn-primary">
             <Download className="w-5 h-5" />
-            Xuất Excel
+            Xuất CSV
           </button>
         </div>
       </div>
@@ -220,7 +201,7 @@ export function OrderManager() {
               </tr>
             </thead>
             <tbody className="om-tbody">
-              {filteredOrders.map((order) => (
+              {pagination.items.map((order) => (
                 <tr key={order.id} className="om-tr">
                   <td className="om-td">
                     <span className="text-primary">{order.orderCode}</span>
@@ -284,16 +265,10 @@ export function OrderManager() {
                       >
                         <Eye className="w-4 h-4" />
                       </button>
-                        <button
-                          onClick={() => handleDeleteOrder(order.id)}
-                          className="btn btn-outline-danger"
-                          style={{ textAlign: "center" }}
-                        >
-                          Xóa
-                        </button>
                       {order.status === "pending" && (
                         <>
                           <button
+                            disabled={!!processingId}
                             onClick={() => handleConfirmOrder(order.id)}
                             className="btn btn-success"
                               style={{ marginLeft: 4, textAlign: "center" }}
@@ -301,6 +276,7 @@ export function OrderManager() {
                             Xác nhận
                           </button>
                           <button
+                            disabled={!!processingId}
                             onClick={() => handleCancelOrder(order.id)}
                             className="btn btn-danger"
                               style={{ marginLeft: 4, textAlign: "center" }}
@@ -321,6 +297,7 @@ export function OrderManager() {
           <div className="om-empty">Không tìm thấy đơn hàng nào</div>
         )}
       </div>
+      <Pagination {...pagination} label="đơn hàng" />
 
       {/* Order Detail Modal */}
       {selectedOrder && (

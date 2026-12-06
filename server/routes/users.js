@@ -8,6 +8,7 @@ const {
   requireAdmin,
   requireSelfOrAdmin,
   findUserByAnyId,
+  signToken,
 } = require("../middleware/auth");
 
 function isValidEmail(email) {
@@ -19,7 +20,7 @@ function isValidEmail(email) {
 }
 
 function isValidPhone(phone) {
-  return typeof phone === "string" && /^\d{10}$/.test(phone.trim());
+  return typeof phone === "string" && /^0[35789]\d{8}$/.test(phone.trim());
 }
 
 async function buildUserStatsMap() {
@@ -38,12 +39,13 @@ async function buildUserStatsMap() {
 
   try {
     const [orders, tickets] = await Promise.all([
-      Order.find({ status: { $ne: "cancelled" } }).lean(),
-      Ticket.find({ status: { $nin: ["cancelled", "expired"] } }).lean(),
+      Order.find({ status: { $in: ["confirmed", "completed"] } }).lean(),
+      Ticket.find({ status: "paid" }).lean(),
     ]);
 
+    const ticketCodes = new Set(tickets.map(t => t.ticketCode));
     orders.forEach((order) => {
-      if (order) {
+      if (order && !ticketCodes.has(order.orderCode)) {
         bump(statsByPhone, order.customerPhone, order.totalPrice);
       }
     });
@@ -225,11 +227,11 @@ function createUsersRouter() {
       try {
         const oldPassword =
           typeof req.body?.oldPassword === "string"
-            ? req.body.oldPassword.trim()
+            ? req.body.oldPassword
             : "";
         const newPassword =
           typeof req.body?.newPassword === "string"
-            ? req.body.newPassword.trim()
+            ? req.body.newPassword
             : "";
 
         if (!oldPassword || !newPassword) {
@@ -238,9 +240,9 @@ function createUsersRouter() {
           });
         }
 
-        if (newPassword.length < 4) {
+        if (newPassword.length < 8 || newPassword.length > 72) {
           return res.status(400).json({
-            message: "Mật khẩu mới phải có ít nhất 4 ký tự!",
+            message: "Mật khẩu mới phải có từ 8 đến 72 ký tự!",
           });
         }
 
@@ -256,7 +258,7 @@ function createUsersRouter() {
         }
 
         const userWithPassword = await User.findById(existing._id).select(
-          "+password"
+          "+password +tokenVersion"
         );
         const isOldMatch = await bcrypt.compare(
           oldPassword,
@@ -269,9 +271,10 @@ function createUsersRouter() {
         }
 
         userWithPassword.password = await bcrypt.hash(newPassword, 10);
+        userWithPassword.tokenVersion = (userWithPassword.tokenVersion || 0) + 1;
         await userWithPassword.save();
 
-        return res.json({ success: true, message: "Đổi mật khẩu thành công!" });
+        return res.json({ success: true, token: signToken(userWithPassword), message: "Đổi mật khẩu thành công!" });
       } catch (error) {
         console.error("[Users] Change password error:", error);
         return res.status(500).json({ message: "Đổi mật khẩu thất bại!" });

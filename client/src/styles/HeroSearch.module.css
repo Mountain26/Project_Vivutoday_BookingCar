@@ -1,257 +1,125 @@
-/* Kiểu dáng: Khối tìm kiếm (Hero Search) */
-/* VI: Khu vực hero tổng */
 .hero {
-  padding: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  margin-bottom: 32px;
+  margin-bottom: 42px;
+  background: #f5f9fc;
+  padding-bottom: 24px;
 }
-
-/* VI: Overlay ảnh (tắt nền) */
-.overlay {
-  background: none;
-  padding: 0;
-}
-
-/* VI: Container ảnh hero */
 .bannerTop {
-  position: relative;
-  display: block;
-  margin: 0;
   width: 100%;
-  z-index: 1;
-  height: 520px;
 }
-
-/* VI: Ảnh hero full khung */
 .bannerImage {
-  width: 100%;
-  height: 100%;
   display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2172 / 724;
+  object-fit: contain;
 }
-
-/*  */
-
-/* VI: Hộp tìm kiếm nổi (4 ô) */
 .floatingBox {
-  position: absolute;
-  left: 50%;
-  top: 47%;
-  transform: translate(-50%, -50%);
-  background: rgba(255, 255, 255, 0.699);
-  border: 1px solid rgba(160, 180, 200, 0.35);
-  border-radius: 18px;
-  padding: 30px;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18);
-  max-width: 1300px;
-  width: calc(100% - 24px);
+  position: relative;
   z-index: 2;
+  width: min(1160px, calc(100% - 40px));
+  margin: -25px auto 0;
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 9px 28px rgba(14, 54, 91, 0.12);
 }
-
-/* VI: Lưới 4 cột (3 ô + nút) */
 .searchGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1.25fr;
-  gap: 10px;
-  align-items: center;
-}
-
-/* VI: Ô nhập */
-.field {
-  border: 1.5px solid rgba(0, 0, 0, 0.2);
-  border-radius: 10px;
-  width: 295px;
-  padding: 25px 20px 18px 18px;
-  background: rgba(255, 255, 255, 0.65);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-}
-
-/* VI: Nhãn ô nhập */
-.fieldLabel {
-  font-size: 16px;
-  color: #5f6d79;
-  margin-bottom: 8px;
-  font-weight: 700;
-  text-transform: none;
-  text-align: center;
-}
-
-/* VI: Hàng placeholder */
-.placeholderRow {
-  display: flex;
-  align-items: center;
-  gap: 0;
-  color: #5f6d79;
-  justify-content: center;
-}
-
-/*  */
-
-/* VI: Input trong ô (transparent) */
-.fieldInput {
-  flex: 1;
-  width: 100%;
-  border: none;
-  outline: none;
-  font-size: 18px;
-  color: #1d2a39;
-  background: transparent;
-  text-align: center;
-  line-height: 1.6;
-}
-
-/* VI: Hover ô nhập */
-.field:hover {
-  border-color: rgba(0, 0, 0, 0.35);
-}
-/* VI: Focus ô nhập */
-.field:focus-within {
-  border-color: #111;
-  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.06);
-}
-
-/* VI: Input chính (font lớn vừa) */
-.fieldInput {
-  flex: 1;
-  width: 100%;
-  border: none;
-  outline: none;
-  font-size: 16px;
-  color: #1d2a39;
-}
-
-/* VI: Nút Tìm chuyến xe */
-.searchButton {
-  background: #ffa800;
-  color: #fff;
-  border: none;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  grid-template-columns: 1fr 1fr 1fr 1.05fr;
   gap: 12px;
-  font-weight: 900;
-  font-size: 20px;
-  height: 99px;
+  align-items: stretch;
 }
-
-/* VI: Chữ trong nút */
-.searchButton span {
-  font-size: 17px;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+.field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #d4e1ec;
+  border-radius: 8px;
+  margin: 0;
+  min-width: 0;
 }
-
-/* VI: Icon trong nút */
-.searchButton i {
-  color: #fff;
-  font-size: 22px;
+.field > svg {
+  color: #0868af;
+  flex-shrink: 0;
 }
-
-/* VI: Hover nút */
+.field > span {
+  min-width: 0;
+  width: 100%;
+}
+.fieldLabel {
+  display: block;
+  font-size: 12px;
+  color: #53687a;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.field select,
+.field input {
+  font: inherit;
+  font-size: 14px;
+  color: #173e5c;
+  border: 0;
+  background: #fff;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+}
+.field:focus-within {
+  outline: 2px solid #1479c5;
+  outline-offset: 2px;
+}
+.searchButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: #ffae00;
+  border: 0;
+  border-radius: 8px;
+  color: #172b3b;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 16px;
+  cursor: pointer;
+}
 .searchButton:hover {
-  background: #ffbb33;
+  background: #f3a100;
 }
-
-/*  */
-
-@media (max-width: 1100px) {
-  /* VI: Lưới 4 cột */
-  .searchGrid {
-    grid-template-columns: repeat(4, 1fr);
-  }
+.searchButton:focus-visible {
+  outline: 3px solid #075eab;
+  outline-offset: 3px;
 }
-
+.error {
+  color: #a82020;
+  margin: 12px 0 0;
+  font-size: 14px;
+}
 @media (max-width: 900px) {
-  /* VI: Lưới 2 cột */
   .searchGrid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .floatingBox {
+    margin-top: -10px;
   }
 }
-
-@media (max-width: 560px) {
-  /* VI: Lưới 1 cột */
+@media (max-width: 540px) {
+  .hero {
+    margin-bottom: 28px;
+  }
+  .floatingBox {
+    width: calc(100% - 24px);
+    margin-top: 12px;
+    padding: 14px;
+  }
   .searchGrid {
     grid-template-columns: 1fr;
   }
-}
-
-/* VI: Panel gợi ý */
-.dropdownPanel {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: 100%;
-  background: #fff;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  border-radius: 12px;
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
-  overflow: hidden;
-  z-index: 10;
-  margin-top: 6px;
-}
-
-/* VI: Header panel */
-.panelHeader {
-  padding: 12px 16px;
-  background: linear-gradient(180deg, #f2f7ff 0%, #ffffff 100%);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-}
-/* VI: Tiêu đề panel */
-.panelTitle {
-  font-weight: 900;
-  color: #2a2a2a;
-}
-/* VI: Phụ đề panel */
-.panelSubtitle {
-  font-size: 13px;
-  color: #7a8694;
-}
-
-/* VI: Tiêu đề mục trong panel */
-.panelSectionHeading {
-  padding: 12px 16px;
-  font-weight: 900;
-  color: #1f2937;
-  background: #fff;
-  border-bottom: 1px solid #efefef;
-}
-
-/* VI: Danh sách panel */
-.panelList {
-  max-height: 260px;
-  overflow-y: auto;
-  background: #fff;
-}
-/* VI: Item trong panel */
-.panelItem {
-  padding: 12px 16px;
-  border-bottom: 1px solid #efefef;
-  color: #2f3a44;
-}
-/* VI: Hover item panel */
-.panelItem:hover {
-  background: #f7fafc;
-  cursor: pointer;
-}
-
-/* VI: Scrollbar */
-.panelList::-webkit-scrollbar {
-  width: 8px;
-}
-/* VI: Scrollbar track */
-.panelList::-webkit-scrollbar-track {
-  background: #f3f4f6;
-  border-radius: 12px;
-}
-/* VI: Scrollbar thumb */
-.panelList::-webkit-scrollbar-thumb {
-  background: #cfd8e3;
-  border-radius: 12px;
-}
-/* VI: Hover scrollbar thumb */
-.panelList::-webkit-scrollbar-thumb:hover {
-  background: #b8c4d6;
+  .field select,
+  .field input {
+    font-size: 16px;
+  }
+  .field {
+    min-height: 75px;
+  }
 }

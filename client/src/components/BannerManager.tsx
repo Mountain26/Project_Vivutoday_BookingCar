@@ -1,3 +1,8 @@
+import LoadingState from "./LoadingState";
+import Pagination from "./Pagination";
+import { usePagination } from "../hooks/usePagination";
+import { apiFetch } from "../api/http";
+import { API_BASE_URL } from "../api/config";
 import { useState, useEffect, useCallback, useRef } from "react";
 import "../styles/BannerManager.css";
 import type { FormEvent, ChangeEvent } from "react";
@@ -44,15 +49,15 @@ function resolveApiBase() {
     env.VITE_API_URL ||
     env.VITE_API_BASE ||
     env.VITE_API_BASE_URL ||
-    "http://localhost:8080"
+    API_BASE_URL
   );
 }
 
 function resolveCloudinaryConfig() {
   const env = ENV;
   return {
-    cloudName: env.VITE_CLOUDINARY_CLOUD_NAME || "dasqncvcr",
-    uploadPreset: env.VITE_CLOUDINARY_UPLOAD_PRESET || "Banner",
+    cloudName: env.VITE_CLOUDINARY_CLOUD_NAME || "",
+    uploadPreset: env.VITE_CLOUDINARY_UPLOAD_PRESET || "",
     folder: env.VITE_CLOUDINARY_UPLOAD_FOLDER || "banner",
   };
 }
@@ -167,7 +172,7 @@ export function BannerManager() {
   const loadBanners = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch(`${apiUrl}/banners?_sort=position&_order=asc`);
+      const res = await apiFetch(`${apiUrl}/banners?_sort=position&_order=asc`);
       if (res.status === 404) {
         console.warn("/banners endpoint not found. Check backend server.");
         setBanners([]);
@@ -207,6 +212,7 @@ export function BannerManager() {
       banner.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
       banner.subtitle.toLowerCase().includes(searchTerm.toLowerCase())
   );
+  const pagination = usePagination(filteredBanners, 10, searchTerm);
 
   const handleAdd = () => {
     setError(null);
@@ -253,7 +259,7 @@ export function BannerManager() {
     if (!bannerPendingDelete) return;
     setIsDeleting(true);
     try {
-      const res = await fetch(`${apiUrl}/banners/${bannerPendingDelete.id}`, {
+      const res = await apiFetch(`${apiUrl}/banners/${bannerPendingDelete.id}`, {
         method: "DELETE",
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -358,7 +364,7 @@ export function BannerManager() {
       const url = editingBanner
         ? `${apiUrl}/banners/${editingBanner.id}`
         : `${apiUrl}/banners`;
-      const res = await fetch(url, {
+      const res = await apiFetch(url, {
         method: editingBanner ? "PATCH" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -468,7 +474,7 @@ export function BannerManager() {
         form.append("folder", cloudinary.folder);
       }
 
-      const response = await fetch(
+      const response = await apiFetch(
         `https://api.cloudinary.com/v1_1/${cloudinary.cloudName}/image/upload`,
         {
           method: "POST",
@@ -514,7 +520,7 @@ export function BannerManager() {
     const target = banners.find((b) => b.id === id);
     if (!target) return;
     try {
-      const res = await fetch(`${apiUrl}/banners/${id}`, {
+      const res = await apiFetch(`${apiUrl}/banners/${id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ isActive: !target.isActive }),
@@ -534,12 +540,12 @@ export function BannerManager() {
       const prev = banners[index - 1];
       try {
         await Promise.all([
-          fetch(`${apiUrl}/banners/${current.id}`, {
+          apiFetch(`${apiUrl}/banners/${current.id}`, {
             method: "PATCH",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ position: prev.position }),
           }),
-          fetch(`${apiUrl}/banners/${prev.id}`, {
+          apiFetch(`${apiUrl}/banners/${prev.id}`, {
             method: "PATCH",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ position: current.position }),
@@ -560,12 +566,12 @@ export function BannerManager() {
       const next = banners[index + 1];
       try {
         await Promise.all([
-          fetch(`${apiUrl}/banners/${current.id}`, {
+          apiFetch(`${apiUrl}/banners/${current.id}`, {
             method: "PATCH",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ position: next.position }),
           }),
-          fetch(`${apiUrl}/banners/${next.id}`, {
+          apiFetch(`${apiUrl}/banners/${next.id}`, {
             method: "PATCH",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ position: current.position }),
@@ -582,6 +588,14 @@ export function BannerManager() {
   return (
     <div className="banner-manager">
       {/* Header Actions */}
+      <div className="banner-manager__head">
+        <div>
+          <h2 className="banner-manager__title">Quản lý banner</h2>
+          <p className="banner-manager__sub">
+            {banners.length} banner · {banners.filter((b) => b.isActive).length} đang hiển thị
+          </p>
+        </div>
+      </div>
       <div className="banner-manager__actions">
         <div className="banner-manager__search">
           <Search className="banner-manager__search-icon" />
@@ -606,12 +620,9 @@ export function BannerManager() {
         )}
 
         {loading ? (
-          <div className="banner-manager__empty">
-            <Image className="empty__icon" />
-            <p className="empty__text">Đang tải banner...</p>
-          </div>
+          <LoadingState variant="rows" label="Đang tải banner..." />
         ) : filteredBanners.length > 0 ? (
-          filteredBanners.map((banner, index) => (
+          pagination.items.map((banner, index) => (
             <div
               key={banner.id}
               className={`banner-card ${
@@ -665,7 +676,7 @@ export function BannerManager() {
                   <div className="banner-card__controls">
                     <button
                       onClick={() => moveUp(banner.id)}
-                      disabled={index === 0 || loading || isSubmitting}
+                      disabled={(pagination.page - 1) * pagination.pageSize + index === 0 || loading || isSubmitting}
                       className="bm-btn bm-btn-outline"
                     >
                       <ArrowUp className="w-4 h-4" />
@@ -673,7 +684,7 @@ export function BannerManager() {
                     <button
                       onClick={() => moveDown(banner.id)}
                       disabled={
-                        index === filteredBanners.length - 1 ||
+                        (pagination.page - 1) * pagination.pageSize + index === filteredBanners.length - 1 ||
                         loading ||
                         isSubmitting
                       }
@@ -730,6 +741,7 @@ export function BannerManager() {
           </div>
         )}
       </div>
+      <Pagination {...pagination} label="banner" />
 
       {/* Modal */}
       {isModalOpen && (

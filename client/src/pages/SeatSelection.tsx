@@ -1,3 +1,5 @@
+import LoadingState from "../components/LoadingState";
+import { apiFetch } from "../api/http";
 import { type FormEvent, useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import styles from "../styles/SeatSelection.module.css";
@@ -77,7 +79,7 @@ type SeatSelectionState = {
 };
 
 // Uses shared API_BASE_URL from ../api/config
-const DEFAULT_SCHEDULE_ID = "1";
+const DEFAULT_SCHEDULE_ID = "";
 
 const SeatSelection = () => {
   const navigate = useNavigate();
@@ -135,8 +137,8 @@ const SeatSelection = () => {
         setDropOffOptions([]);
 
         const [scheduleResponse, seatMapResponse] = await Promise.all([
-          fetch(`${API_BASE_URL}/schedules/${scheduleId}`),
-          fetch(`${API_BASE_URL}/seatMaps?scheduleId=${scheduleId}`),
+          apiFetch(`${API_BASE_URL}/schedules/${scheduleId}`),
+          apiFetch(`${API_BASE_URL}/seatMaps?scheduleId=${scheduleId}`),
         ]);
 
         if (!scheduleResponse.ok) {
@@ -151,7 +153,7 @@ const SeatSelection = () => {
         let seatMaps = (await seatMapResponse.json()) as SeatMapPayload[];
 
         if ((!seatMaps || seatMaps.length === 0) && schedule.seatMapId) {
-          const fallbackResponse = await fetch(`${API_BASE_URL}/seatMaps/${schedule.seatMapId}`);
+          const fallbackResponse = await apiFetch(`${API_BASE_URL}/seatMaps/${schedule.seatMapId}`);
           if (fallbackResponse.ok) {
             const fallbackSeatMap = (await fallbackResponse.json()) as SeatMapPayload | null;
             seatMaps = fallbackSeatMap ? [fallbackSeatMap] : [];
@@ -159,7 +161,7 @@ const SeatSelection = () => {
         }
 
         if ((!seatMaps || seatMaps.length === 0) && schedule.id) {
-          const secondaryResponse = await fetch(
+          const secondaryResponse = await apiFetch(
             `${API_BASE_URL}/seatMaps?scheduleId=${encodeURIComponent(String(schedule.id))}`
           );
           if (secondaryResponse.ok) {
@@ -188,7 +190,7 @@ const SeatSelection = () => {
 
         const safeFetchJson = async <T,>(endpoint: string): Promise<T | null> => {
           try {
-            const response = await fetch(endpoint);
+            const response = await apiFetch(endpoint);
             if (!response.ok) {
               return null;
             }
@@ -325,6 +327,21 @@ const SeatSelection = () => {
     });
   }, [seatMapData]);
 
+  useEffect(() => {
+    if (!scheduleId) return;
+    let active = true;
+    const refresh = async () => {
+      try {
+        const response = await apiFetch(`${API_BASE_URL}/seatMaps?scheduleId=${encodeURIComponent(scheduleId)}`);
+        if (!response.ok) return;
+        const maps = await response.json();
+        if (active && maps[0]) setSeatMapData(maps[0]);
+      } catch { /* Retry without discarding passenger input. */ }
+    };
+    const timer = window.setInterval(refresh, 5000);
+    return () => { active = false; window.clearInterval(timer); };
+  }, [scheduleId]);
+
   const trimmedPhone = phone.trim();
   const trimmedFullName = fullName.trim();
   const trimmedEmail = email.trim();
@@ -393,8 +410,8 @@ const SeatSelection = () => {
 
   const phoneError = !trimmedPhone
     ? "Vui lòng nhập số điện thoại."
-    : !/^\d+$/.test(trimmedPhone)
-    ? "Số điện thoại chỉ được chứa chữ số."
+    : !/^0[35789]\d{8}$/.test(trimmedPhone)
+    ? "Số điện thoại Việt Nam không hợp lệ."
     : trimmedPhone.length !== 10
     ? "Số điện thoại phải gồm 10 chữ số."
     : "";
@@ -513,7 +530,7 @@ const SeatSelection = () => {
   if (loading) {
     return (
       <div className={styles.pageWrapper}>
-        <p>Đang tải dữ liệu lịch trình...</p>
+        <LoadingState variant="rows" label="Đang tải dữ liệu lịch trình..." />
       </div>
     );
   }
@@ -521,7 +538,7 @@ const SeatSelection = () => {
   if (fetchError) {
     return (
       <div className={styles.pageWrapper}>
-        <p className={styles.formError}>{fetchError}</p>
+        <p className={styles.formError}>{fetchError}</p><button type="button" onClick={() => navigate("/ticket")}>Tìm chuyến xe</button>
       </div>
     );
   }
@@ -571,7 +588,9 @@ const SeatSelection = () => {
                         key={seat.id}
                         type="button"
                         className={`${styles.seatButton} ${seatStatusClass}`}
-                        disabled={seat.status === "booked"}
+                        disabled={seat.status !== "available"}
+                        aria-pressed={isSelected}
+                        aria-label={`Ghế ${seat.label}, ${seat.status === "holding" ? "đang được giữ" : seat.status === "booked" ? "đã đặt" : "còn trống"}`}
                         onClick={() => handleSeatToggle(seat.id)}
                       >
                         <span className={styles.seatLabel}>{seat.label}</span>
@@ -659,7 +678,7 @@ const SeatSelection = () => {
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 onBlur={() => setTouchedFields((prev) => ({ ...prev, email: true }))}
-                placeholder="Nhập email (nếu có)"
+                placeholder="Nhập email"
               />
             </div>
             {shouldShowEmailError && (
@@ -738,7 +757,7 @@ const SeatSelection = () => {
             </div>
           </div>
 
-          {formError && <p className={styles.formError}>{formError}</p>}
+          {formError && <p role="alert" className={styles.formError}>{formError}</p>}
 
           <button className={styles.payButton} type="submit">
             Thanh toán

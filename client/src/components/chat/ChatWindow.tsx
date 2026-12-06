@@ -50,7 +50,7 @@ function ChatWindow({
     <div
       className={styles.chatWindow}
       role="dialog"
-      aria-label="Trợ lý ảo Vivutoday"
+      aria-label="Trợ lý ảo GoViet"
     >
       <div className={styles.header}>
         <div className={styles.headerLeft}>
@@ -58,7 +58,7 @@ function ChatWindow({
             <Bot size={22} />
           </div>
           <div>
-            <div className={styles.headerTitle}>Trợ lý ảo Vivutoday</div>
+            <div className={styles.headerTitle}>Trợ lý ảo GoViet</div>
             <div className={styles.headerStatus}>
               <span className={styles.statusDot} />
               <span>{getTimeAwareHeaderSubtitle()}</span>
@@ -122,7 +122,7 @@ function ChatWindow({
 
       <div className={styles.disclaimer}>
         {disclaimer ||
-          "Thông tin dựa trên dữ liệu trực tiếp của Vivutoday. Vui lòng kiểm tra kỹ trước khi thanh toán."}
+          "Thông tin dựa trên dữ liệu trực tiếp của GoViet. Vui lòng kiểm tra kỹ trước khi thanh toán."}
       </div>
 
       <ChatConfirmModal

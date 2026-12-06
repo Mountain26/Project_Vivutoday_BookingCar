@@ -1,5 +1,5 @@
 import styles from "../styles/Header.module.css";
-import logo from "../assets/img/logoxin.png";
+import logo from "../assets/img/goviet-logo.webp";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 
@@ -7,6 +7,7 @@ function Header() {
   const location = useLocation();
   const navigate = useNavigate();
 
+  const [menuOpen, setMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [currentUser, setCurrentUser] = useState<any>(null);
@@ -28,7 +29,7 @@ function Header() {
   useEffect(() => {
     function onCustom(e: Event) {
       const ev = e as CustomEvent;
-      if (ev && ev.detail) setCurrentUser(ev.detail);
+      setCurrentUser(ev.detail || null);
     }
 
     function onStorage(e: StorageEvent) {
@@ -62,8 +63,10 @@ function Header() {
         setDropdownOpen(false);
       }
     }
+    const onEscape = (event: KeyboardEvent) => { if (event.key === "Escape") { setMenuOpen(false); setDropdownOpen(false); } };
+    document.addEventListener("keydown", onEscape);
     document.addEventListener("mousedown", handleDocClick);
-    return () => document.removeEventListener("mousedown", handleDocClick);
+    return () => { document.removeEventListener("keydown", onEscape); document.removeEventListener("mousedown", handleDocClick); };
   }, []);
 
   function handleAvatarClick() {
@@ -89,8 +92,8 @@ function Header() {
   }
 
   return (
-    <header>
-      <input type="checkbox" id="menu-toggle" className={styles.menuToggle} />
+    <header className={styles.siteHeader}>
+      <input type="checkbox" id="menu-toggle" className={styles.menuToggle} checked={menuOpen} onChange={e => setMenuOpen(e.target.checked)} />
       <div className={styles.background}>
         <div className={styles["top-bar"]}>
           <div className={styles.slogan}>
@@ -113,21 +116,17 @@ function Header() {
       </div>
       <div className={styles.navbar}>
         <div style={{ width: "10%" }}>
-          <img src={logo} alt="logo" className={styles.logo} />
+          <img src={logo} alt="GoViet – Đặt vé xe" className={styles.logo} />
         </div>
-        <label htmlFor="menu-toggle" className={styles["hamburger-menu"]}>
+        <button type="button" onClick={() => setMenuOpen(value => !value)} aria-expanded={menuOpen} aria-label="Mở menu điều hướng" className={styles["hamburger-menu"]}>
           <i className="fa-solid fa-bars" style={{ color: "#1190D4" }}></i>
-        </label>
+        </button>
 
         <div className={styles.navWrapper}>
           <label htmlFor="menu-toggle" className={styles.overlay}></label>
           <div className={styles["nav-links"]}>
             <div className={styles.mobileHeader}>
-              <input
-                type="text"
-                placeholder="Tìm kiếm"
-                className={styles.mobileSearch}
-              />
+              <Link to="/ticket" style={{ color: 'white' }}>Tìm chuyến xe</Link>
               <i
                 className="fa-solid fa-magnifying-glass"
                 style={{ color: "#FFA901" }}
@@ -195,16 +194,17 @@ function Header() {
                   <label htmlFor="menu-toggle">KIỂM TRA VÉ</label>
                 </Link>
               </li>
+              <li><Link to="/news">CẨM NANG</Link></li>
             </ul>
             <div
               className={`${styles["search-icon"]} ${styles["mobile-search"]}`}
             >
-              <a href="">
+              <Link to="/ticket" aria-label="Tìm chuyến xe">
                 <i
                   className="fa-solid fa-magnifying-glass"
                   style={{ color: "#ffffff" }}
                 ></i>
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -221,12 +221,12 @@ function Header() {
             className={`${styles["search-icon"]} ${styles["desktop-search"]}`}
             style={{ marginRight: 12 }}
           >
-            <a href="#">
+            <Link to="/ticket" aria-label="Tìm chuyến xe">
               <i
                 className="fa-solid fa-magnifying-glass"
                 style={{ color: "#ffffff" }}
               ></i>
-            </a>
+            </Link>
           </div>
 
           <div className={styles.avatarWrapper}>

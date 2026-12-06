@@ -1,6 +1,6 @@
 /* Styles scoped to Rating Manager page */
 .rating-manager { padding: 24px; display: grid; gap: 24px; }
-h3{margin: 0 !important;}
+.rating-manager h3 { margin: 0; }
 .rm-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 @media (min-width: 768px) { .rm-stats { grid-template-columns: repeat(5, 1fr); } }
 .rm-stat { background: #fff; padding: 16px; border: 1px solid #E5E7EB; border-radius: 12px; }

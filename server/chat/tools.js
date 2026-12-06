@@ -1,4 +1,3 @@
-const { randomUUID } = require("node:crypto");
 const {
   Route,
   Schedule,
@@ -7,7 +6,6 @@ const {
   Order,
   Company,
   Station,
-  Payment,
   PaymentMethod,
   cleanDoc,
   buildIdFilter,
@@ -942,7 +940,8 @@ async function confirmBookingDraft({
     throw err;
   }
 
-  const existing = draftManager.getIdempotentResult(cleanIdempotency);
+  const scopedKey = `${authUser.id || authUser.email}:${cleanDraftId}:${cleanIdempotency}`;
+  const existing = draftManager.getIdempotentResult(scopedKey);
   if (existing) {
     return existing;
   }
@@ -1010,10 +1009,9 @@ async function confirmBookingDraft({
   const schedule = cleanDoc(scheduleDoc);
   // Price Tamper Guard
   const expectedTotal = draft.seats.reduce((sum, s) => {
-    const liveUnit =
-      s.type === "vip"
-        ? Number(schedule.vipPrice || schedule.standardPrice || 0)
-        : Number(schedule.standardPrice || 0);
+    const liveSeat = seatMapDoc.seatCatalog?.find(seat => String(seat.id) === String(s.id));
+    const type = liveSeat?.type || s.type;
+    const liveUnit = Number(schedule.seatPrices?.[type] ?? (type === 'vip' ? schedule.vipPrice ?? schedule.standardPrice : schedule.standardPrice));
     return sum + liveUnit;
   }, 0);
 
@@ -1051,89 +1049,29 @@ async function confirmBookingDraft({
         normalizeVi(pm.label).includes(methodNorm)
     ) || activeMethods[0];
 
-  const holdMinutes = Number(process.env.HOLD_TIMEOUT_MINUTES ?? 10);
-  const now = new Date();
-  const holdExpiresAt = new Date(
-    now.getTime() + holdMinutes * 60 * 1000
-  ).toISOString();
-
-  const ticketId = randomUUID();
-  const paymentId = randomUUID();
-  const ticketCode = `VVT-${now.getTime()}`;
-
-  targetedSeats.forEach((seat) => {
-    seat.status = "holding";
-    seat.heldByTicketId = ticketId;
-    seat.holdExpiresAt = holdExpiresAt;
-  });
-
-  await SeatMap.updateOne(
-    { _id: seatMapDoc._id },
-    { $set: { seatCatalog: catalog } }
-  );
-
+  const { createBooking } = require('../services/booking');
   const passengerInfo = {
     fullName: draft.userFullName,
     phone: draft.userPhone,
     email: draft.userEmail,
-    pickUpStation: schedule.routeName?.split("-")[0]?.trim() || "Bến xuất phát",
-    dropOffStation: schedule.routeName?.split("-")[1]?.trim() || "Bến đến",
-    note: note || draft.specialRequests || "",
+    note: note || draft.specialRequests || '',
+    pickUpStationId: String(schedule.pickUpStations?.[0]?.id || schedule.defaultPickUpStationId || ''),
+    dropOffStationId: String(schedule.dropOffStations?.[0]?.id || schedule.defaultDropOffStationId || ''),
+    pickUpStation: schedule.routeName?.split('-')[0]?.trim() || '',
+    dropOffStation: schedule.routeName?.split('-')[1]?.trim() || '',
   };
-
-  const seatSummary = targetedSeats.map((s) => ({
-    id: s.id,
-    label: s.label || s.id,
-    type: s.type === "vip" ? "vip" : "normal",
-  }));
-
-  const ticketRecord = {
-    id: ticketId,
-    ticketCode,
-    scheduleId: String(draft.scheduleId),
-    seats: seatSummary,
-    totalAmount: expectedTotal,
+  const { ticket: ticketRecord, payment: paymentRecord } = await createBooking({
+    scheduleId: draft.scheduleId,
+    seatIds: draft.seats.map(s => String(s.id)),
     passengerInfo,
-    status: "pending_payment",
-    holdExpiresAt,
-    createdAt: now.toISOString(),
-    updatedAt: now.toISOString(),
-    paymentId,
-  };
-
-  const paymentRecord = {
-    id: paymentId,
-    ticketId,
-    paymentMethodId: matchedMethod ? matchedMethod.id : String(paymentMethod),
-    status: "pending",
-    amount: expectedTotal,
-    qrCodeUrl: matchedMethod?.qrCodeUrl || null,
-    providerResult: null,
-    createdAt: now.toISOString(),
-    updatedAt: now.toISOString(),
-  };
-
-  const orderRecord = {
-    id: randomUUID().slice(0, 8),
-    orderCode: ticketCode,
-    customerName: passengerInfo.fullName,
-    customerPhone: passengerInfo.phone,
-    routeName: draft.routeName,
-    companyName: draft.companyName || draft.vehiclePlate,
-    departureDate: `${draft.departureTime} • ${draft.date}`,
-    departureTime: `${draft.departureTime} • ${draft.date}`,
-    seatNumbers: seatSummary.map((s) => s.label),
-    totalPrice: expectedTotal,
-    paymentMethod: matchedMethod ? matchedMethod.id : String(paymentMethod),
-    status: "pending",
-    bookingDate: now.toISOString(),
-  };
-
-  await Promise.all([
-    Ticket.create(ticketRecord),
-    Payment.create(paymentRecord),
-    Order.create(orderRecord),
-  ]);
+    totalAmount: expectedTotal,
+    paymentMethodId: String(matchedMethod?.id || paymentMethod),
+  }, { userId: authUser.id, idempotencyKey: `chat-${cleanDraftId}` });
+  const ticketId = ticketRecord.id;
+  const ticketCode = ticketRecord.ticketCode;
+  const paymentId = paymentRecord.id;
+  const holdExpiresAt = ticketRecord.holdExpiresAt;
+  const seatSummary = ticketRecord.seats;
 
   draftManager.markDraftConfirmed(cleanDraftId);
 
@@ -1152,7 +1090,7 @@ async function confirmBookingDraft({
     date: draft.date,
   };
 
-  draftManager.saveIdempotentResult(cleanIdempotency, responsePayload);
+  draftManager.saveIdempotentResult(scopedKey, responsePayload);
   return responsePayload;
 }
 

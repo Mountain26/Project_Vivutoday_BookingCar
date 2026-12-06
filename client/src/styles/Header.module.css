@@ -3,11 +3,11 @@
   padding: 0;
   margin: 0;
   box-sizing: border-box;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--app-font);
 }
 
 /* VI: Khung header dính trên cùng khi cuộn */
-header {
+.siteHeader {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   background-color: #ffffff;
   z-index: 3;
@@ -57,6 +57,7 @@ header {
 
 .nav-links {
   width: 70%;
+  background-color: white;
 }
 
 .nav-links .UlHeader {
@@ -66,8 +67,8 @@ header {
   align-items: center;
   gap: 10px;
   font-size: 15px;
-  font-weight: 700;
-  color: #1295db;
+  font-weight: 500;
+  color: #175478;
   flex-wrap: wrap;
   margin: auto;
   margin-bottom: 0 !important;
@@ -292,6 +293,7 @@ header {
     width: 100%;
     gap: 0;
     margin-top: 20px;
+    color: white;
   }
 
   .nav-links .UlHeader li {
@@ -320,6 +322,12 @@ header {
   .mobile-search {
     display: none;
   }
+}
+
+@media (min-width: 769px) {
+  .nav-links { background-color: white; }
+  .nav-links .UlHeader { color: #075eab; gap: 2px; font-size: 13px; }
+  .nav-links .UlHeader li { padding: 10px 7px !important; }
 }
 
 /* Dropdown / avatar styles */
@@ -387,7 +395,7 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .avatarImgLarge {
@@ -426,3 +434,10 @@ header {
 .dropdownItem:hover {
   background: #f3f4f6;
 }
+
+.hamburger-menu { border: 0; background: transparent; padding: 8px; }
+.navbar :focus-visible { outline: 3px solid #075eab; outline-offset: 4px; }
+
+.navbar .logo { width: 150px; height: 64px; object-fit: contain; }
+.navbar { min-height: 82px; width: min(1280px,calc(100% - 32px)); }
+@media(max-width: 768px) { .navbar { width: 100%; min-height: 64px; } .navbar .logo { width: 136px; height: 50px; right: 58px; } }

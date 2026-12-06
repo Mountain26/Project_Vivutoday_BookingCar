@@ -1,19 +1,22 @@
 const jwt = require("jsonwebtoken");
 const mongoose = require("mongoose");
+const { randomBytes } = require('node:crypto');
 const { User, toPublicUser } = require("../models/User");
 
 let warnedMissingSecret = false;
+const developmentSecret = randomBytes(48).toString('hex');
 
 function getJwtSecret() {
   const secret = process.env.JWT_SECRET && process.env.JWT_SECRET.trim();
   if (secret) return secret;
+  if (process.env.NODE_ENV === 'production') throw new Error('JWT_SECRET must be configured in production.');
   if (!warnedMissingSecret) {
     console.warn(
-      "[Auth] Chưa đặt JWT_SECRET trong server/.env, đang dùng secret mặc định cho môi trường dev."
+      "[Auth] Chưa đặt JWT_SECRET; dùng khóa tạm thời, phiên đăng nhập sẽ hết hiệu lực khi khởi động lại."
     );
     warnedMissingSecret = true;
   }
-  return "vivutoday_dev_jwt_secret_change_in_env";
+  return developmentSecret;
 }
 
 function signToken(user) {
@@ -21,6 +24,7 @@ function signToken(user) {
     sub: String(user._id || user.id),
     role: user.role || "customer",
     email: user.email,
+    version: user.tokenVersion || 0,
   };
   return jwt.sign(payload, getJwtSecret(), {
     expiresIn: process.env.JWT_EXPIRES_IN || "7d",
@@ -50,10 +54,11 @@ async function authenticate(req, res, next) {
     }
 
     const decoded = jwt.verify(token, getJwtSecret());
-    const user = await User.findById(decoded.sub);
+    const user = await User.findById(decoded.sub).select('+tokenVersion');
     if (!user) {
       return res.status(401).json({ message: "Phiên đăng nhập không hợp lệ." });
     }
+    if ((decoded.version || 0) !== (user.tokenVersion || 0)) return res.status(401).json({ message: 'Mật khẩu đã thay đổi. Vui lòng đăng nhập lại.' });
 
     if (user.status === "locked" || user.status === "suspended") {
       return res.status(403).json({

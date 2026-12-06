@@ -185,14 +185,14 @@
   max-width: 1820px;
   min-width: 320px;
   border: 1px solid #e0e0e0;
-  border-radius: 6px;
+  border-radius: 16px;
   background-color: #fff;
   padding: 16px;
   display: grid;
   grid-template-columns: auto 1fr auto;
   gap: 15px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  margin-bottom: 12px;
+  box-shadow: none;
+  margin-bottom: 20px;
 }
 
 .ticketImage {
@@ -388,7 +388,7 @@
   border-bottom: 1px solid #e0e0e0;
 }
 
-.policyTable th:second-child {
+.policyTable th:nth-child(2) {
   border-left: 1px solid #e0e0e0;
   border-right: 1px solid #e0e0e0;
 }
@@ -554,3 +554,18 @@
     padding: 12px 16px;
   }
 }
+
+.wrapper { padding: 0 16px; font-size: 16px; }
+.title { font-size: clamp(26px, 3vw, 36px); text-align: left; font-weight: 700; margin-bottom: 24px; }
+.resultsLayout { margin-top: 24px; }
+.filters { display: grid; gap: 16px; }
+.filters h2 { font-size: 20px; }
+.filters label { display: grid; gap: 8px; }
+.filters .checkboxRow { display: flex; }
+.ticketImage img { width: 120px; height: 100px; object-fit: contain; }
+.wrapper :focus-visible { outline: 3px solid #075eab; outline-offset: 3px; }
+.wrapper button:disabled { cursor: not-allowed; opacity: .6; }
+.priceSection { gap: 16px; min-width: 0; }
+.priceSection p { margin: 0; }
+@media (max-width: 900px) { .resultsLayout { grid-template-columns: 1fr; } .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .cardRow { grid-template-columns: 1fr; } .tripCard { grid-template-columns: 1fr; min-width: 0; } .ticketImage img { width: 100%; height: 120px; } .filters { grid-template-columns: 1fr; } .priceSection { display: grid; grid-template-columns: 1fr auto; gap: 12px; text-align: left; align-items: center; } .priceSection button { grid-column: 1 / -1; width: 100%; } }

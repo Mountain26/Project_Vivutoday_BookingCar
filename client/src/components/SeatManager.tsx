@@ -1,3 +1,6 @@
+import Pagination from "./Pagination";
+import { usePagination } from "../hooks/usePagination";
+import { API_BASE_URL } from "../api/config";
 import { useEffect, useMemo, useState } from "react";
 import { Armchair, Save } from "lucide-react";
 import axios from "axios";
@@ -47,7 +50,7 @@ type SeatMapPayload = {
   seatCatalog: SeatCatalogEntry[];
 };
 
-const API_BASE_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8080";
+
 const DEFAULT_ROWS = 10;
 const DEFAULT_COLS = 4;
 
@@ -85,6 +88,8 @@ export function SeatManager() {
   const [rows, setRows] = useState<number>(DEFAULT_ROWS);
   const [cols, setCols] = useState<number>(DEFAULT_COLS);
   const [seats, setSeats] = useState<SeatCell[]>([]);
+  const seatRows = usePagination(seats.filter(seat => seat.type !== "empty"), 10, selectedScheduleId);
+  const seatCards = usePagination(seats.filter(seat => seat.type !== "empty"), 6, selectedScheduleId);
   const [loadingOptions, setLoadingOptions] = useState<boolean>(false);
   const [loadingSeatMap, setLoadingSeatMap] = useState<boolean>(false);
   const [saving, setSaving] = useState<boolean>(false);
@@ -385,7 +390,7 @@ export function SeatManager() {
       setSuccessMessage("Sơ đồ ghế đã được lưu thành công!");
     } catch (error) {
       console.error("SeatManager save", error);
-      setErrorMessage("Không thể lưu sơ đồ ghế. Vui lòng thử lại.");
+      setErrorMessage(axios.isAxiosError(error) ? error.response?.data?.message || "Không thể lưu sơ đồ ghế. Vui lòng thử lại." : "Không thể lưu sơ đồ ghế. Vui lòng thử lại.");
     } finally {
       setSaving(false);
     }
@@ -571,9 +576,9 @@ export function SeatManager() {
                   </tr>
                 </thead>
                 <tbody>
-                  {seats.filter(seat => seat.type !== 'empty').map((seat, idx) => (
+                  {seatRows.items.map((seat, idx) => (
                     <tr key={seat.key}>
-                      <td>{idx + 1}</td>
+                      <td>{(seatRows.page - 1) * seatRows.pageSize + idx + 1}</td>
                       <td>{seat.label}</td>
                       <td>{seat.type === 'vip' ? 'VIP' : 'Thường'}</td>
                       <td>
@@ -601,6 +606,7 @@ export function SeatManager() {
                   ))}
                 </tbody>
               </table>
+              <Pagination {...seatRows} label="ghế" />
               <style>{`
                 .seat-status-table-custom {
                   width: 100%;
@@ -650,10 +656,8 @@ export function SeatManager() {
 
       <div className="sm-list">
         <h3 className="sm-title mb-4">Danh sách ghế</h3>
-        <div className="sm-list__grid">
-          {seats
-            .filter((seat) => seat.type !== "empty")
-            .map((seat) => (
+        <div className="sm-list__grid paginated-card-grid">
+          {seatCards.items.map((seat) => (
               <div
                 key={seat.key}
                 className={`sm-list__item ${seat.type === "vip" ? "item--vip" : "item--standard"}`}
@@ -666,6 +670,7 @@ export function SeatManager() {
               </div>
             ))}
         </div>
+        <Pagination {...seatCards} label="ghế" />
       </div>
     </div>
   );

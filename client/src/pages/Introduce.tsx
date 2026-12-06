@@ -1,127 +1,39 @@
+import { apiFetch } from "../api/http";
+import { API_BASE_URL } from "../api/config";
 import styles from "../styles/Introduce.module.css";
 import heroImg from "../assets/img/Image (9).png";
-import logo from "../assets/img/logoxin.png";
+import logo from "../assets/img/goviet-logo.webp";
 import fbIcon from "../assets/img/7fd63a363dc9b60563c59524b3430767fe0e72d8.png";
 import zaloIcon from "../assets/img/fd8b93ff1018b086cbdfd1c95fddb7dbc0606519.png";
 import mascotCenter from "../assets/img/fbb546e6d246960afda6640bef5e86ebac2a73e0.png";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import emailjs from "@emailjs/browser";
-import VanNAm from "../assets/img/VanNam.png";
-import ThanhNhung from "../assets/img/ThanhNhung.png";
-import XuanQuynh from "../assets/img/XuanQuynh.png";
-import HongThinh from "../assets/img/HongThinh.png";
-import ChiTam from "../assets/img/ChiTam.png";
-import QuangGiang from "../assets/img/QuangGiang.jpg";
-import avatar1 from "../assets/img/avatar1.jpg";
-import avatar2 from "../assets/img/avatar2.jpg";
-import avatar3 from "../assets/img/avatar3.jpg";
-import avatar4 from "../assets/img/avatar4.jpg";
-import avatar6 from "../assets/img/avatar6.jpeg";
+import CustomerReviews from "../components/CustomerReviews";
 
-type Review = {
-    id: number;
-    name: string;
-    country: string;
-    rating: number; // 1-5
-    comment: string;
-    avatarKey?: string;
-    avatarUrl?: string;
-    approved?: boolean;
-};
-const AVATAR_MAP: Record<string, string> = {
-    // Keys khớp với dữ liệu server (customerReviews.avatarKey)
-    avatar1: avatar1,
-    avatar2: avatar2,
-    avatar3: avatar3,
-    avatar4: avatar4,
-    // Server đang dùng avatar5 nhưng đường dẫn là avatar6.jpeg
-    avatar5: avatar6,
-    // Các key bổ sung nếu muốn dùng logo nhà xe làm avatar
-    VanNAm,
-    ThanhNhung,
-    XuanQuynh,
-    HongThinh,
-    ChiTam,
-    QuangGiang,
-};
 function Introduce() {
-    const [activeIndex, setActiveIndex] = useState(0);
-    const [reviews, setReviews] = useState<Review[]>([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
-
-    const [contactRating, setContactRating] = useState<number>(5);
-    const apiBase = import.meta.env.VITE_API_URL || "http://localhost:8080";
-    type Contact = { fullName: string; email: string; phone: string; subject: string; createdAt: string };
-    const clampIndex = useCallback((i: number) => {
-        const len = reviews.length;
-        if (len === 0) return 0;
-        if (i < 0) return len - 1;
-        if (i >= len) return 0;
-        return i;
-    }, [reviews.length]);
-    const nextReview = () => setActiveIndex((i) => clampIndex(i + 1));
-    const prevReview = () => setActiveIndex((i) => clampIndex(i - 1));
-    const goTo = (i: number) => setActiveIndex(clampIndex(i));
-
-    // Load reviews function + initial load
-    const loadReviews = useCallback(async () => {
-        try {
-            setLoading(true);
-            const res = await fetch(`${apiBase}/customerReviews`);
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            const data: Review[] = await res.json();
-            const approvedOnly = data.filter((r) => r.approved !== false);
-            const withAvatars = approvedOnly.map((r) => ({
-                ...r,
-                avatarUrl: r.avatarUrl || (r.avatarKey ? AVATAR_MAP[r.avatarKey] : undefined),
-            }));
-            setReviews(withAvatars);
-            setActiveIndex(0);
-            setError(null);
-        } catch (e: unknown) {
-            const msg = e instanceof Error ? e.message : String(e);
-            setError(msg || "Không tải được đánh giá");
-        } finally {
-            setLoading(false);
-        }
-    }, [apiBase]);
-
+    const [catalogCounts, setCatalogCounts] = useState<{companies: number | null; schedules: number | null}>({ companies: null, schedules: null });
     useEffect(() => {
-        loadReviews();
-    }, [loadReviews]);
-
+        const controller = new AbortController();
+        Promise.all(['companies', 'schedules'].map(async resource => {
+            const response = await apiFetch(`${API_BASE_URL}/${resource}`, {signal: controller.signal});
+            if (!response.ok) throw new Error('Không tải được danh mục');
+            const records: unknown = await response.json();
+            return Array.isArray(records) ? records.length : 0;
+        })).then(([companies, schedules]) => setCatalogCounts({companies, schedules})).catch(() => { /* Counts stay unavailable when the API cannot be reached. */ });
+        return () => controller.abort();
+    }, []);
+    const [contactRating, setContactRating] = useState<number>(5);
+    const apiBase = API_BASE_URL;
+    type Contact = { fullName: string; email: string; phone: string; subject: string; createdAt: string };
     // Khởi tạo EmailJS với public key một lần
     useEffect(() => {
         try {
-            emailjs.init({ publicKey: "hUKSeeh0dXYKRoFmn" });
+            if (import.meta.env.VITE_EMAILJS_PUBLIC_KEY) emailjs.init({ publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY });
         } catch { /* ignore */ }
     }, []);
-
-    // Refresh when admin toggles visibility (custom event or storage) and on window focus
-    useEffect(() => {
-        const onStorage = (e: StorageEvent) => {
-            if (e.key === "reviews-updated") loadReviews();
-        };
-        const onFocus = () => { loadReviews(); };
-        window.addEventListener("storage", onStorage);
-        window.addEventListener("focus", onFocus);
-        return () => {
-            window.removeEventListener("storage", onStorage);
-            window.removeEventListener("focus", onFocus);
-        };
-    }, [loadReviews]);
-
-    useEffect(() => {
-        if (reviews.length === 0) return;
-        const timer = setInterval(() => {
-            setActiveIndex((i) => clampIndex(i + 1));
-        }, 4000);
-        return () => clearInterval(timer);
-    }, [reviews.length, clampIndex]);
 
     return (
         <>
@@ -139,7 +51,7 @@ function Introduce() {
                         <div className={styles.follow}>
                             <p className={styles.followText}>Theo dõi chúng tôi tại:</p>
                             <div className={styles.brands}>
-                                <img src={logo} alt="Vivutoday" />
+                                <img src={logo} alt="GoViet" />
                                 <img
                                     src={fbIcon}
                                     alt="Facebook"
@@ -158,40 +70,38 @@ function Introduce() {
                     </div>
                 </div>
             </section>
-            {/* Section: Lý do bạn nên đặt vé tại Vivutoday.com */}
+            {/* Section: Lý do bạn nên đặt vé tại GoViet */}
 
-            {/* Section: Hệ thống đặt vé xe toàn quốc Vivutoday.com */}
+            {/* Section: Hệ thống đặt vé xe toàn quốc GoViet */}
             <section className={styles.systemSection}>
                 <div className={styles.systemContainer}>
                     <div className={styles.systemHeader}>
                         <h2>
-                            Hệ thống đặt vé xe toàn quốc <span className={styles.brand}>Vivutoday.com</span>
+                            Hệ thống đặt vé xe toàn quốc <span className={styles.brand}>GoViet</span>
                         </h2>
                         <p>
                             Trong thời đại số hóa ngày nay, việc sử dụng công nghệ thông tin để giải quyết nhu cầu của cuộc sống trở nên
-                            quen thuộc. Khi bạn cần tìm một trang web đáng tin cậy để đặt vé xe, VivuToday.com sẽ là người bạn đáng tin
+                            quen thuộc. Khi bạn cần tìm một trang web đáng tin cậy để đặt vé xe, GoViet.com sẽ là người bạn đáng tin
                             để giúp bạn di chuyển một cách an toàn và tiện lợi.
                         </p>
                     </div>
 
-                    <div className={styles.systemCards}>
+                    <div id="gia-tri-cot-loi" className={styles.systemCards}>
                         <div className={styles.systemCardBlue}>
                             <p>
-                                Chúng tôi <b>cam kết đảm bảo</b> cho bạn môi trường đáng tin cậy để đặt vé xe. Với việc kiểm tra độ tin cậy và sự hợp tác
-                                với các đối tác uy tín, chúng tôi đảm bảo mỗi chuyến đi của bạn diễn ra <b>an toàn và suôn sẻ</b>.
+                                Kiểm tra thông tin nhà xe, điểm đón/trả và giờ khởi hành trước khi đặt. Hệ thống kiểm tra tình trạng ghế và giá vé khi xác nhận giữ chỗ.
                             </p>
-                            <h5>An Toàn Được Đảm Bảo</h5>
+                            <h5>Thông tin đặt vé rõ ràng</h5>
                         </div>
                         <div className={styles.systemCardBlue}>
                             <p>
-                                Với đội ngũ tư vấn viên chuyên nghiệp luôn sẵn sàng <b>hỗ trợ 24/7</b>, chúng tôi sẽ giúp bạn mọi lúc bạn cần. Điều này đảm bảo
-                                bạn luôn có <b>một người bạn đồng hành đáng tin</b> trong mỗi hành trình.
+                                Bạn có thể gửi yêu cầu hỗ trợ trực tuyến và kiểm tra trạng thái vé. Với vấn đề sát giờ khởi hành, hãy liên hệ trực tiếp nhà xe.
                             </p>
                             <h5>Hỗ Trợ Tận Tâm</h5>
                         </div>
                         <div className={styles.systemCardOutline}>
-                            <div className={styles.statLine}><span className={styles.statNumber}>1500+</span> <span>nhà xe</span></div>
-                            <div className={styles.statLine}><span className={styles.statNumber}>5000+</span> <span>lịch trình</span></div>
+                            <div className={styles.statLine}><span className={styles.statNumber}>{catalogCounts.companies ?? "—"}</span> <span>nhà xe</span></div>
+                            <div className={styles.statLine}><span className={styles.statNumber}>{catalogCounts.schedules ?? "—"}</span> <span>lịch trình</span></div>
                             <p>
                                 Chúng tôi cung cấp nhiều sự lựa chọn để đáp ứng mọi nhu cầu của khách hàng.
                             </p>
@@ -202,13 +112,13 @@ function Introduce() {
             </section>
             <section className={styles.reasonsSection}>
                 <div className={styles.reasonsContainer}>
-                    <h2 className={styles.reasonsTitle}>Lý do bạn nên đặt vé tại <span className={styles.brand}>Vivutoday.com</span></h2>
+                    <h2 className={styles.reasonsTitle}>Lý do bạn nên đặt vé tại <span className={styles.brand}>GoViet</span></h2>
                     <div className={styles.reasonsGrid}>
                         <div className={styles.reasonsCol}>
                             <div className={styles.reasonItem}>
                                 <h5 className={styles.reasonHeading}>Tìm Kiếm Thông Tin Một Cách Dễ Dàng</h5>
                                 <p>
-                                    Giao diện của VivuToday.com được thiết kế để giúp bạn tìm kiếm thông tin nhà xe, giờ khởi hành,
+                                    Giao diện của GoViet.com được thiết kế để giúp bạn tìm kiếm thông tin nhà xe, giờ khởi hành,
                                     điểm xuất phát và điểm đến một cách nhanh chóng và dễ dàng. Thông qua việc nhập các thông tin cơ bản,
                                     bạn có thể tìm kiếm lịch trình phù hợp chỉ trong vài giây.
                                 </p>
@@ -231,7 +141,7 @@ function Introduce() {
                             <div className={styles.reasonItem}>
                                 <h5 className={styles.reasonHeading}>Lựa Chọn Nhà Xe Có Đánh Giá Cao</h5>
                                 <p>
-                                    Chất lượng là một yếu tố quan trọng. Trên giao diện của VivuToday.com, bạn có thể chọn lựa những nhà xe
+                                    Chất lượng là một yếu tố quan trọng. Trên giao diện của GoViet.com, bạn có thể chọn lựa những nhà xe
                                     được đánh giá cao với mức đánh giá 5 sao. Điều này đảm bảo rằng bạn đang chọn một dịch vụ uy tín và
                                     chất lượng cho hành trình của mình.
                                 </p>
@@ -267,80 +177,7 @@ function Introduce() {
                 </div>
             </section>
             {/* Section: Đánh giá của khách hàng (testimonial hero) */}
-            <section className={styles.reviewsHeroSection}>
-                <div className={styles.reviewsHeroContainer}>
-                    <div className={styles.reviewsLeft}>
-                        <span className={styles.reviewsBadge}>Đánh giá khách hàng</span>
-                        <h2 className={styles.reviewsHeroTitle}>Khách hàng nói gì về Vivutoday</h2>
-                        {loading && <p>Đang tải đánh giá...</p>}
-                        {error && !loading && <p>Không tải được dữ liệu: {error}</p>}
-                        {!loading && !error && reviews.length === 0 && <p>Chưa có đánh giá nào.</p>}
-                        <div className={styles.testimonialCard}>
-                            <div className={styles.testimonialHeader}>
-                                {reviews[activeIndex]?.avatarUrl ? (
-                                    <img
-                                        className={styles.avatar}
-                                        src={reviews[activeIndex].avatarUrl}
-                                        alt={reviews[activeIndex].name}
-                                    />
-                                ) : (
-                                    <div className={styles.avatar} aria-hidden="true" style={{
-                                        display: "flex",
-                                        alignItems: "center",
-                                        justifyContent: "center",
-                                        fontWeight: 700,
-                                        color: "#111827",
-                                        background: "#E5E7EB",
-                                    }}>
-                                        {(() => {
-                                            const name = (reviews[activeIndex]?.name || "").trim();
-                                            if (!name) return "?";
-                                            const parts = name.split(/\s+/);
-                                            const last = parts[parts.length - 1] || "";
-                                            return (last.charAt(0) || "?").toUpperCase();
-                                        })()}
-                                    </div>
-                                )}
-                                <div className={styles.tMeta}>
-                                    <strong className={styles.tName}>{reviews[activeIndex]?.name || ""}</strong>
-                                    <span className={styles.tRole}>Khách du lịch</span>
-                                </div>
-                                <div className={styles.tStars} aria-label={`Đánh giá ${reviews[activeIndex]?.rating ?? 0} sao`}>
-                                    {Array.from({ length: 5 }, (_, i) => (
-                                        <span key={i} className={i < (reviews[activeIndex]?.rating ?? 0) ? styles.starActive : styles.starInactive}>★</span>
-                                    ))}
-                                </div>
-                                {/* Removed edit/delete options as requested */}
-                            </div>
-                            <div className={styles.testimonialBody}>
-                                <div className={styles.fadeSwap} key={activeIndex}>
-                                    <p className={styles.tQuote}>{reviews[activeIndex] ? `"${reviews[activeIndex].comment}"` : ""}</p>
-                                </div>
-                            </div>
-                            <div className={styles.carouselControls}>
-                                <button className={styles.navBtn} onClick={prevReview} aria-label="Đánh giá trước">‹</button>
-                                <div className={styles.carouselDots}>
-                                    {reviews.map((_, i) => (
-                                        <button
-                                            key={i}
-                                            className={`${styles.dot} ${i === activeIndex ? styles.dotActive : ""}`}
-                                            aria-label={`Chuyển tới đánh giá ${i + 1}`}
-                                            onClick={() => goTo(i)}
-                                        />
-                                    ))}
-                                </div>
-                                <button className={styles.navBtn} onClick={nextReview} aria-label="Đánh giá tiếp">›</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div className={styles.reviewsRight}>
-                        <div className={styles.phoneMockup}>
-                            <img src={heroImg} alt="Social phone mockup" className={styles.phoneImage} />
-                        </div>
-                    </div>
-                </div>
-            </section>
-            {/* Section: Liên hệ với chúng tôi */}
+            <CustomerReviews />
             <section className={styles.contactSection}>
                 <div className={styles.contactContainer}>
                     <h2 className={styles.contactTitle}>Liên hệ với chúng tôi</h2>
@@ -381,12 +218,12 @@ function Introduce() {
                                 approved: false,
                                 createdAt: new Date().toISOString(),
                             };
-                            const saveReview = fetch(`${apiBase}/customerReviews`, {
+                            const saveReview = apiFetch(`${apiBase}/customerReviews`, {
                                 method: "POST",
                                 headers: { "Content-Type": "application/json" },
                                 body: JSON.stringify(reviewPayload),
                             });
-                            const saveContact = fetch(`${apiBase}/contacts`, {
+                            const saveContact = apiFetch(`${apiBase}/contacts`, {
                                 method: "POST",
                                 headers: { "Content-Type": "application/json" },
                                 body: JSON.stringify(entry),
@@ -407,11 +244,11 @@ function Introduce() {
                                     });
                                     // Gửi email cảm ơn tới khách hàng qua EmailJS
                                     // Sử dụng các biến từ form đã nhập
-                                    const companyName = "Vivutoday.com";
-                                    emailjs
+                                    const companyName = "GoViet";
+                                    if (import.meta.env.VITE_EMAILJS_PUBLIC_KEY && import.meta.env.VITE_EMAILJS_SERVICE_ID && import.meta.env.VITE_EMAILJS_TEMPLATE_ID) emailjs
                                         .send(
-                                            "service_khy7ki3",
-                                            "template_n17jyhn",
+                                            import.meta.env.VITE_EMAILJS_SERVICE_ID,
+                                            import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
                                             {
                                                 // Khớp với template: To Email => {{email}}
                                                 email: email,

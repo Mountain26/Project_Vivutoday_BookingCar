@@ -1,3 +1,4 @@
+import { apiFetch } from "./http";
 import { API_BASE_URL } from "./config";
 
 export type User = {
@@ -85,7 +86,7 @@ export async function loginWithPassword(
   status?: number;
 }> {
   try {
-    const res = await fetch(`${API_URL}/auth/login`, {
+    const res = await apiFetch(`${API_URL}/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ identifier, password }),
@@ -112,7 +113,7 @@ export async function sendOtp(
   }
 
   try {
-    const res = await fetch(`${API_URL}/auth/login/send-otp`, {
+    const res = await apiFetch(`${API_URL}/auth/login/send-otp`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ identifier }),
@@ -145,7 +146,7 @@ export async function verifyOtp(
       : `${API_URL}/auth/login/verify-otp`;
 
   try {
-    const res = await fetch(endpoint, {
+    const res = await apiFetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ identifier, otp }),
@@ -176,7 +177,7 @@ export async function registerWithOtp(payload: {
   mockOtp?: string;
 }> {
   try {
-    const res = await fetch(`${API_URL}/auth/register/send-otp`, {
+    const res = await apiFetch(`${API_URL}/auth/register/send-otp`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
@@ -203,7 +204,7 @@ export function roleCheck(user: any, required: "admin" | "customer"): boolean {
 
 export async function cancelPending(identifier: string) {
   try {
-    await fetch(`${API_URL}/auth/register/cancel`, {
+    await apiFetch(`${API_URL}/auth/register/cancel`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ identifier }),

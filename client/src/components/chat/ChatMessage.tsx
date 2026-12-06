@@ -278,7 +278,7 @@ function ChatMessage({
           {trips.map((trip) => (
             <div key={trip.scheduleId} className={styles.tripCard}>
               <div className={styles.tripTop}>
-                <strong>{trip.companyName || "Vivutoday"}</strong>
+                <strong>{trip.companyName || "GoViet"}</strong>
                 <span className={styles.seatsTag}>
                   Còn {trip.totalAvailableSeats} ghế
                 </span>

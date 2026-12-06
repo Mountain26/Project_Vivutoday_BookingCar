@@ -1,27 +1,53 @@
+import { lazy } from "react";
+import RouteError from "../pages/RouteError";
+const Destination = lazy(() => import("../pages/Destination"));
+const ArticlePage = lazy(() => import("../pages/ArticlePage"));
+const TravelDetail = lazy(() => import("../pages/TravelDetail"));
+const Contact = lazy(() => import("../pages/Contact"));
+import { Link } from "react-router-dom";
 import { createBrowserRouter } from "react-router-dom";
 import RootLayout from "../components/RootLayout.tsx";
-import Station from "../pages/Station.tsx";
-import PostStation from "../pages/PostStation.tsx";
-import Payment from "../pages/Payment";
-import SeatSelection from "../pages/SeatSelection";
-import Ticket from "../pages/Ticket.tsx";
-import Introduce from "../pages/Introduce.tsx";
-import BookingSuccess from "../pages/BookingSuccess";
-import Information from "../pages/Information.tsx";
-import CompanyDetail from "../pages/CompanyDetail.tsx";
-import CheckTicket from "../pages/CheckTicket.tsx";
-import RoutePage from "../pages/RoutePage.tsx";
-import PostRoute from "../pages/PostRoute.tsx";
-import Auth from "../pages/Auth.tsx";
-import Profile from "../pages/Profile.tsx";
-import AdminPage from "../pages/AdminPage.tsx";
+const Station = lazy(() => import("../pages/Station.tsx"));
+const PostStation = lazy(() => import("../pages/PostStation.tsx"));
+const Payment = lazy(() => import("../pages/Payment"));
+const SeatSelection = lazy(() => import("../pages/SeatSelection"));
+const Ticket = lazy(() => import("../pages/Ticket.tsx"));
+const Introduce = lazy(() => import("../pages/Introduce.tsx"));
+const BookingSuccess = lazy(() => import("../pages/BookingSuccess"));
+const Information = lazy(() => import("../pages/Information.tsx"));
+const CompanyDetail = lazy(() => import("../pages/CompanyDetail.tsx"));
+const CheckTicket = lazy(() => import("../pages/CheckTicket.tsx"));
+const RoutePage = lazy(() => import("../pages/RoutePage.tsx"));
+const PostRoute = lazy(() => import("../pages/PostRoute.tsx"));
+const Auth = lazy(() => import("../pages/Auth.tsx"));
+const Profile = lazy(() => import("../pages/Profile.tsx"));
+const AdminPage = lazy(() => import("../pages/AdminPage.tsx"));
 import ProtectedRoute from "../components/ProtectedRoute";
-import Homepage from "../pages/Homepage.tsx";
+const Homepage = lazy(() => import("../pages/Homepage.tsx"));
 
 const router = createBrowserRouter([
   {
     element: <RootLayout />,
+    errorElement: <RouteError />,
     children: [
+      { path: "/reviews/:slug", element: <Destination /> },
+      { path: "/news", element: <ArticlePage /> },
+      { path: "/news/:slug", element: <ArticlePage /> },
+      { path: "/policies", element: <ArticlePage policy /> },
+      { path: "/policies/:slug", element: <ArticlePage policy /> },
+      { path: "/contact", element: <Contact /> },
+      { path: "/stations/:id", element: <PostStation /> },
+      { path: "/promotions/:id", element: <TravelDetail kind="banners" /> },
+      {
+        path: "*",
+        element: (
+          <main className="content-page">
+            <h1>Không tìm thấy trang</h1>
+            <p>Đường dẫn không tồn tại hoặc đã thay đổi.</p>
+            <Link to="/">Về trang chủ</Link>
+          </main>
+        ),
+      },
       {
         path: "/",
         element: <Homepage />,

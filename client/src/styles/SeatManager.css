@@ -1,6 +1,6 @@
 /* Styles scoped to Seat Manager page */
 .seat-manager { padding: 24px; display: grid; gap: 24px; }
-p {
+.seat-manager p {
     margin: 0 !important;
 }
 .sm-config, .sm-layout, .sm-list { background: #fff; border: 1px solid #E5E7EB; border-radius: 12px; padding: 24px; }

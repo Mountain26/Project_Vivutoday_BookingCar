@@ -1,3 +1,7 @@
+import LoadingState from "../components/LoadingState";
+import Pagination from "../components/Pagination";
+import logo from "../assets/img/goviet-logo.webp";
+import { API_BASE_URL } from "../api/config";
 import "../styles/Station.css";
 import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
@@ -34,49 +38,55 @@ export default function BenXeContent() {
   const [stations, setStations] = useState<Station[]>([]);
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
-  const PAGE_SIZE = 8;
-  const [totalPages, setTotalPages] = useState(1);
+  const PAGE_SIZE = 6;
+  const [total, setTotal] = useState(0);
 
   useEffect(() => {
+    const controller = new AbortController();
     const fetchPage = async () => {
-      const url = `http://localhost:8080/stations?_page=${page}&_limit=${PAGE_SIZE}`;
+      setLoading(true);
+      const url = `${API_BASE_URL}/stations?_page=${page}&_limit=${PAGE_SIZE}`;
       try {
-        const res = await axios.get<Station[]>(url);
+        const res = await axios.get<Station[]>(url, { signal: controller.signal });
         const totalHeader = (res.headers &&
           (res.headers["x-total-count"] || res.headers["X-Total-Count"])) as
           | string
           | undefined;
         if (totalHeader) {
+          setTotal(Number(totalHeader));
           const t = Math.max(1, Math.ceil(Number(totalHeader) / PAGE_SIZE));
-          setTotalPages(t);
+          setPage(current => Math.min(current, t));
           const data = res.data as Station[];
           setStations(data || []);
         } else {
           // fallback: get full list and compute
           const allRes = await axios.get<Station[]>(
-            "http://localhost:8080/stations"
+            `${API_BASE_URL}/stations`, { signal: controller.signal }
           );
           const allData = allRes.data as Station[];
           const total = allData.length;
+          setTotal(total);
           const t = Math.max(1, Math.ceil(total / PAGE_SIZE));
-          setTotalPages(t);
+          setPage(current => Math.min(current, t));
           const slice = allData.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
           setStations(slice || []);
         }
       } catch (err) {
+        if (controller.signal.aborted) return;
         console.error("Failed to load stations", err);
         setStations([]);
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       }
     };
 
     fetchPage();
+    return () => controller.abort();
   }, [page]);
 
   // Resolve image source: allow URLs (absolute/http or root-relative) or map filenames
   const resolveImage = (img?: string) => {
-    const placeholder = "/assets/img/Station/placeholder.png";
+    const placeholder = logo;
     if (!img) return placeholder;
     // If it's an absolute URL or starts from root, use it directly
     if (
@@ -93,31 +103,31 @@ export default function BenXeContent() {
   return (
     <div>
       <Header />
-      <div className="container">
+      <div className="container catalog-page">
         <div className="d-flex justify-content-center my-4">
           <div className="title-with-line d-flex align-items-center">
             <div className="yellow-line-vertical"></div>
-            <h2 className="fw-bold m-0 ms-3 title-text">BẾN XE</h2>
+            <h2 className="fw-bold m-0 ms-3 title-text">Bến xe</h2>
           </div>
         </div>
 
         {loading ? (
-          <p>Đang tải danh sách bến xe...</p>
+          <LoadingState variant="cards" label="Đang tải danh sách bến xe..." />
         ) : (
           <>
             <div className="row g-4">
               {stations.map((item) => (
                 <div
                   key={item.id}
-                  className="col-12 col-sm-6 col-md-4 col-lg-3"
+                  className="col-12 col-sm-6 col-lg-4"
                 >
                   <div
                     className="card h-100 shadow-sm station-card"
                     role="button"
                     tabIndex={0}
-                    onClick={() => navigate("/post")}
+                    onClick={() => navigate(`/stations/${item.id}`)}
                     onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") navigate("/post");
+                      if (e.key === "Enter" || e.key === " ") navigate(`/stations/${item.id}`);
                     }}
                   >
                     <img
@@ -126,7 +136,7 @@ export default function BenXeContent() {
                       className="card-img-top"
                       onError={(e) => {
                         (e.currentTarget as HTMLImageElement).src =
-                          "/assets/img/Station/placeholder.png";
+                          logo;
                       }}
                     />
                     <div className="card-body">
@@ -143,38 +153,7 @@ export default function BenXeContent() {
             </div>
 
             {/* Pagination controls */}
-            <div className="d-flex justify-content-center align-items-center gap-2 mt-4">
-              <button
-                className="btn rounded-circle border border-dark text-dark pagination-btn"
-                onClick={() => setPage((p) => Math.max(1, p - 1))}
-                disabled={page === 1}
-              >
-                ‹
-              </button>
-
-              {Array.from({ length: Math.max(1, totalPages) }).map((_, idx) => {
-                const p = idx + 1;
-                return (
-                  <button
-                    key={p}
-                    className={`btn rounded-pill pagination-btn ${
-                      p === page ? "active" : ""
-                    }`}
-                    onClick={() => setPage(p)}
-                  >
-                    {p}
-                  </button>
-                );
-              })}
-
-              <button
-                className="btn rounded-circle border border-dark text-dark pagination-btn"
-                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                disabled={page >= totalPages}
-              >
-                ›
-              </button>
-            </div>
+            <Pagination total={total} page={page} pageSize={PAGE_SIZE} onPageChange={setPage} label="bến xe" />
           </>
         )}
 

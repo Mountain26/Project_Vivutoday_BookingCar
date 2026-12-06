@@ -2,7 +2,7 @@
     padding: 0;
     margin: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
+    font-family: var(--app-font);
 }
 
 header {
@@ -250,7 +250,7 @@ footer {
     width: 100%;
     background: #fff7f5;
     align-items: center;
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-family: var(--app-font);
 }
 
 .parent {

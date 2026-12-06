@@ -1,0 +1,210 @@
+.page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  text-align: center;
+  background: #f8fbfd;
+  color: #173c55;
+}
+.logo {
+  width: 180px;
+  height: 60px;
+  object-fit: contain;
+  margin-bottom: 52px;
+}
+.page h1 {
+  font-size: clamp(23px, 4vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.5;
+  margin: 28px 0 10px;
+}
+.page p {
+  color: #536c7d;
+  font-size: 14px;
+  margin: 0;
+}
+.journey {
+  position: relative;
+  width: 220px;
+  height: 54px;
+}
+.road {
+  position: absolute;
+  bottom: 7px;
+  left: 8px;
+  right: 8px;
+  border-bottom: 2px dashed #c6d9e5;
+}
+.departure {
+  position: absolute;
+  left: 0;
+  bottom: 3px;
+  width: 10px;
+  height: 10px;
+  background: #086cae;
+  border-radius: 50%;
+}
+.bus {
+  position: absolute;
+  bottom: 12px;
+  left: 18px;
+  color: #086cae;
+  animation: journey 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.destination {
+  position: absolute;
+  right: -3px;
+  bottom: 8px;
+  color: #c7780b;
+}
+.progress {
+  width: 140px;
+  height: 3px;
+  background: #dce8ef;
+  overflow: hidden;
+  border-radius: 4px;
+  margin-top: 32px;
+}
+.progress span {
+  display: block;
+  width: 45%;
+  height: 100%;
+  background: #0b73b4;
+  animation: progress 1.6s ease-in-out infinite;
+}
+.loading {
+  width: 100%;
+  min-width: 0;
+  margin: 20px 0;
+}
+.caption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #4c677a;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+.inline .caption {
+  margin-bottom: 0;
+}
+.spinner {
+  color: #0873b4;
+  flex-shrink: 0;
+  animation: spin 1s linear infinite;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.card {
+  border: 1px solid #e1eaf0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: white;
+}
+.bone {
+  height: 11px;
+  width: 100%;
+  background: #e9eff3;
+  border-radius: 4px;
+  animation: breathe 1.8s ease-in-out infinite alternate;
+}
+.image {
+  height: auto;
+  aspect-ratio: 16/9;
+  border-radius: 0;
+  background: #e3ecf2;
+}
+.lines {
+  display: grid;
+  gap: 14px;
+  padding: 24px;
+  min-width: 0;
+}
+.title {
+  width: 75%;
+  height: 16px;
+  margin-bottom: 4px;
+}
+.short {
+  width: 50%;
+}
+.rows {
+  display: grid;
+  gap: 12px;
+}
+.row {
+  border: 1px solid #e1eaf0;
+  border-radius: 12px;
+  background: white;
+}
+.row .lines {
+  grid-template-columns: 1.5fr 1fr 0.6fr;
+  align-items: center;
+  gap: 24px;
+}
+.row .title {
+  width: 90%;
+  height: 11px;
+  margin: 0;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes journey {
+  0% {
+    left: 18px;
+  }
+  75%,
+  100% {
+    left: 155px;
+  }
+}
+@keyframes progress {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(325%);
+  }
+}
+@keyframes breathe {
+  to {
+    background-color: #d7e5ee;
+  }
+}
+@media (max-width: 960px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .row .lines {
+    padding: 22px 16px;
+    gap: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner,
+  .bus,
+  .progress span,
+  .bone {
+    animation: none;
+  }
+  .bus {
+    left: 90px;
+  }
+}

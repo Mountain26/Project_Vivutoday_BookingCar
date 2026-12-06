@@ -1,7 +1,13 @@
 /* Styles scoped to Banner Manager page */
 .banner-manager {
   padding: 1.5rem;
+  display: grid;
+  gap: 1.25rem;
 }
+
+.banner-manager__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.banner-manager__title { font-size: 1.25rem; font-weight: 700; color: #0f172a; margin: 0; }
+.banner-manager__sub { font-size: 0.8125rem; color: #64748b; margin: 0.25rem 0 0; }
 
 .banner-manager__actions {
   display: flex;
@@ -9,7 +15,6 @@
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  margin-bottom: 1.5rem;
 }
 
 .banner-manager__search {
@@ -50,14 +55,16 @@
 
 .banner-card {
   background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
   overflow: hidden;
+  transition: border-color .15s ease, box-shadow .15s ease;
 }
+.banner-card:hover { border-color: #93c5fd; box-shadow: 0 8px 22px rgba(15, 35, 60, .07); }
 
 .banner-card--inactive {
   border-color: #d1d5db;
-  opacity: 0.6;
+  opacity: 0.62;
 }
 
 .banner-card__content {
@@ -74,6 +81,8 @@
 .banner-card__preview {
   position: relative;
   width: 100%;
+  flex-shrink: 0;
+  background: #eef4f8;
 }
 
 @media (min-width: 1024px) {
@@ -91,6 +100,7 @@
 @media (min-width: 1024px) {
   .banner-card__image {
     height: 100%;
+    min-height: 12rem;
   }
 }
 

@@ -1,3 +1,7 @@
+import LoadingState from "./LoadingState";
+import Pagination from "./Pagination";
+import { usePagination } from "../hooks/usePagination";
+import { apiFetch } from "../api/http";
 import { useEffect, useState } from "react";
 import "../styles/UserManager.css";
 import { Search, Eye, Lock, Unlock } from "lucide-react";
@@ -56,7 +60,7 @@ export function UserManager() {
       setLoading(true);
       setErrorMessage("");
       try {
-        const res = await fetch(`${API_URL}/users`, {
+        const res = await apiFetch(`${API_URL}/users`, {
           headers: mockAuth.getAuthHeaders(),
         });
         const data = await res.json().catch(() => []);
@@ -120,6 +124,7 @@ export function UserManager() {
 
     return matchesSearch && matchesStatus && matchesType;
   });
+  const pagination = usePagination(filteredUsers, 10, JSON.stringify([searchTerm,filterStatus,filterType]));
 
   const stats = {
     total: users.length,
@@ -142,7 +147,7 @@ export function UserManager() {
     if (!confirm(message)) return;
 
     try {
-      const res = await fetch(`${API_URL}/users/${id}/status`, {
+      const res = await apiFetch(`${API_URL}/users/${id}/status`, {
         method: "PATCH",
         headers: mockAuth.getAuthHeaders(),
         body: JSON.stringify({ status: newStatus }),
@@ -257,7 +262,7 @@ export function UserManager() {
               </tr>
             </thead>
             <tbody className="um-tbody">
-              {filteredUsers.map((user) => (
+              {pagination.items.map((user) => (
                 <tr key={user.id} className="um-tr">
                   <td className="um-td">
                     <div className="um-user">
@@ -350,7 +355,7 @@ export function UserManager() {
           </table>
         </div>
 
-        {loading && <div className="um-empty">Đang tải danh sách người dùng...</div>}
+        {loading && <LoadingState variant="rows" label="Đang tải danh sách người dùng..." />}
         {!loading && errorMessage && (
           <div className="um-empty" style={{ color: "#b91c1c" }}>
             {errorMessage}
@@ -360,6 +365,7 @@ export function UserManager() {
           <div className="um-empty">Không tìm thấy người dùng nào</div>
         )}
       </div>
+      <Pagination {...pagination} label="người dùng" />
 
       {/* User Detail Modal */}
       {selectedUser && (

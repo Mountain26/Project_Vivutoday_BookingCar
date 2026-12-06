@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Swal from "sweetalert2";
 import "../styles/login.css";
-import logo from "../assets/img/icon_vivutoday.png"; // logo VivuToday
+import logo from "../assets/img/icon_vivutoday.png"; // logo GoViet
 import mockAuth from "../api/mockAuth";
 import OTPInput from "../components/OTPInput";
 
@@ -120,8 +120,8 @@ function Auth() {
       newErrors.phone = "Số điện thoại không hợp lệ (10 chữ số)!";
     }
 
-    if (password && password.length < 4) {
-      newErrors.password = "Mật khẩu phải có ít nhất 4 ký tự!";
+    if (password && (password.length < 8 || password.length > 72)) {
+      newErrors.password = "Mật khẩu phải có từ 8 đến 72 ký tự!";
     }
 
     const hasError = Object.values(newErrors).some((msg) => msg !== "");
@@ -266,7 +266,7 @@ function Auth() {
     setOtpError("");
     setShowOtpModal(true);
     // also show a small alert to user that OTP sent
-    showSuccess("OTP đã được gửi (mock)");
+    showSuccess("Mã OTP đã được gửi đến email đăng ký");
   }
 
   async function handleOtpComplete(code: string) {
@@ -532,7 +532,7 @@ function Auth() {
         {/* TOGGLE BOX */}
         <div className="toggle-box">
           <div className="toggle-panel toggle-left">
-            <img src={logo} alt="VivuToday" className="auth-logo" />
+            <img src={logo} alt="GoViet" className="auth-logo" />
             <h1>Hello, Welcome!</h1>
             <p>Don't have an account?</p>
             <button
@@ -546,7 +546,7 @@ function Auth() {
 
           <div className="toggle-panel toggle-right">
             {/* LOGO VIVUTODAY PHÍA TRÊN WELCOME BACK */}
-            <img src={logo} alt="VivuToday" className="auth-logo" />
+            <img src={logo} alt="GoViet" className="auth-logo" />
             <h1>Welcome Back!</h1>
             <p>Already have an account?</p>
             <button

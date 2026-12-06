@@ -1,3 +1,7 @@
+import LoadingState from "./LoadingState";
+import Pagination from "./Pagination";
+import { usePagination } from "../hooks/usePagination";
+import { API_BASE_URL } from "../api/config";
 import { useEffect, useState } from "react";
 import "../styles/StationManager.css";
 import type { FormEvent } from "react";
@@ -43,16 +47,14 @@ type StationFormData = {
 };
 
 export function StationManager() {
-  const base = "http://localhost:8080";
+  const base = API_BASE_URL;
   const [stations, setStations] = useState<Station[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   const [searchTerm, setSearchTerm] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingStation, setEditingStation] = useState<Station | null>(null);
-  const itemsPerPage = 5;
 
   const [formData, setFormData] = useState<StationFormData>({
     name: "",
@@ -125,7 +127,7 @@ export function StationManager() {
       })
       .catch(() => setError("Không tải được bến xe"))
       .finally(() => setLoading(false));
-  }, []);
+  }, [base]);
 
   const filteredStations = stations.filter((station) => {
     if ((station.status || "active") !== "active") return false;
@@ -136,11 +138,7 @@ export function StationManager() {
     return name.includes(term) || city.includes(term) || address.includes(term);
   });
 
-  const totalPages = Math.ceil(filteredStations.length / itemsPerPage);
-  const paginatedStations = filteredStations.slice(
-    (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage
-  );
+  const pagination = usePagination(filteredStations, 10, searchTerm);
 
   const handleAdd = () => {
     setEditingStation(null);
@@ -255,7 +253,7 @@ export function StationManager() {
 
   return (
     <div className="station-manager">
-      {loading && <div className="sm-loading">Đang tải bến xe...</div>}
+      {loading && <LoadingState variant="rows" label="Đang tải bến xe..." />}
       {error && <div className="sm-error">{error}</div>}
       {/* Header Actions */}
       <div className="station-manager__actions">
@@ -267,7 +265,7 @@ export function StationManager() {
             value={searchTerm}
             onChange={(e) => {
               setSearchTerm(e.target.value);
-              setCurrentPage(1);
+
             }}
             className="sm-search__input"
           />
@@ -293,7 +291,7 @@ export function StationManager() {
               </tr>
             </thead>
             <tbody className="sm-tbody">
-              {paginatedStations.map((station) => (
+              {pagination.items.map((station) => (
                 <tr key={station.id} className="sm-tr">
                   <td className="sm-td sm-td--name">
                     <div className="sm-cell-name">
@@ -343,43 +341,7 @@ export function StationManager() {
           </table>
         </div>
 
-        {/* Pagination */}
-        <div className="sm-table__footer">
-          <p className="sm-table__summary">
-            Hiển thị {(currentPage - 1) * itemsPerPage + 1} -{" "}
-            {Math.min(currentPage * itemsPerPage, filteredStations.length)}{" "}
-            trong tổng số {filteredStations.length} bến xe
-          </p>
-          <div className="sm-pagination">
-            <button
-              onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
-              disabled={currentPage === 1}
-              className="btn btn-secondary"
-            >
-              Trước
-            </button>
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-              <button
-                key={page}
-                onClick={() => setCurrentPage(page)}
-                className={`btn ${
-                  currentPage === page ? "btn-primary" : "btn-secondary"
-                }`}
-              >
-                {page}
-              </button>
-            ))}
-            <button
-              onClick={() =>
-                setCurrentPage(Math.min(totalPages, currentPage + 1))
-              }
-              disabled={currentPage === totalPages}
-              className="btn btn-secondary"
-            >
-              Sau
-            </button>
-          </div>
-        </div>
+        <Pagination {...pagination} label="bến xe" />
       </div>
 
       {/* Modal */}

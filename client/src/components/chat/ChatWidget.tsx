@@ -225,14 +225,14 @@ function ChatWidget() {
       ) : (
         <>
           {!hasOpenedOnce && (
-            <div className={styles.fabTooltip}>Hỏi trợ lý đặt vé Vivutoday!</div>
+            <div className={styles.fabTooltip}>Hỏi trợ lý đặt vé GoViet!</div>
           )}
           <button
             type="button"
             className={styles.fab}
             onClick={handleToggle}
-            aria-label="Mở trợ lý ảo Vivutoday"
-            title="Trợ lý ảo Vivutoday"
+            aria-label="Mở trợ lý ảo GoViet"
+            title="Trợ lý ảo GoViet"
           >
             <MessageCircle size={27} />
             {!hasOpenedOnce && <span className={styles.unreadBadge}>1</span>}

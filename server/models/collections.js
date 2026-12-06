@@ -15,6 +15,7 @@ const COLLECTION_NAMES = [
   "customerReviews",
   "contacts",
   "banners",
+  "cancellationPolicies",
 ];
 
 function createFlexibleModel(modelName, collectionName, extraIndexes = []) {
@@ -28,6 +29,7 @@ function createFlexibleModel(modelName, collectionName, extraIndexes = []) {
         type: mongoose.Schema.Types.Mixed,
         required: true,
         index: true,
+        unique: true,
       },
     },
     {
@@ -40,6 +42,8 @@ function createFlexibleModel(modelName, collectionName, extraIndexes = []) {
   for (const idx of extraIndexes) {
     schema.index(idx);
   }
+  if (collectionName === 'tickets') schema.index({ idempotencyKey: 1 }, { unique: true, sparse: true });
+  if (collectionName === 'seatMaps') schema.index({ scheduleId: 1 }, { unique: true });
 
   return mongoose.model(modelName, schema);
 }
@@ -53,7 +57,7 @@ const Schedule = createFlexibleModel("Schedule", "schedules", [
   { companyId: 1 },
   { date: 1 },
 ]);
-const SeatMap = createFlexibleModel("SeatMap", "seatMaps", [{ scheduleId: 1 }]);
+const SeatMap = createFlexibleModel("SeatMap", "seatMaps");
 const Ticket = createFlexibleModel("Ticket", "tickets", [
   { ticketCode: 1 },
   { scheduleId: 1 },
@@ -76,7 +80,10 @@ const CustomerReview = createFlexibleModel(
 );
 const Contact = createFlexibleModel("Contact", "contacts");
 
+const CancellationPolicy = createFlexibleModel("CancellationPolicy", "cancellationPolicies");
+
 const MODELS_BY_RESOURCE = {
+  cancellationPolicies: CancellationPolicy,
   stations: Station,
   companies: Company,
   vehicles: Vehicle,

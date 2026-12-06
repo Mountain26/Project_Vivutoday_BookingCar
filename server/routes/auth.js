@@ -1,3 +1,5 @@
+const { randomInt } = require("node:crypto");
+const { ensureOtpDelivery, deliverOtp } = require("../services/mail");
 const express = require("express");
 const bcrypt = require("bcryptjs");
 const { requireMongoReady } = require("../config/db");
@@ -11,17 +13,18 @@ const pendingRegistrations = new Map();
 function isValidEmail(email) {
   if (typeof email !== "string") return false;
   const trimmed = email.trim();
+  if (trimmed.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) return false;
   const atIndex = trimmed.indexOf("@");
   const dotIndex = trimmed.lastIndexOf(".");
   return atIndex > 0 && dotIndex > atIndex + 1 && dotIndex < trimmed.length - 1;
 }
 
 function isValidPhone(phone) {
-  return typeof phone === "string" && /^\d{10}$/.test(phone.trim());
+  return typeof phone === "string" && /^0[35789]\d{8}$/.test(phone.trim());
 }
 
 function generateOtp() {
-  return String(Math.floor(Math.random() * 900000) + 100000);
+  return String(randomInt(100000, 1000000));
 }
 
 function normalizeIdentifier(identifier) {
@@ -37,7 +40,7 @@ async function findUserByIdentifier(identifier, includePassword = false) {
     $or: [{ email: normalized.toLowerCase() }, { phone: normalized }],
   });
   if (includePassword) {
-    query.select("+password");
+    query.select("+password +tokenVersion");
   }
   return query;
 }
@@ -67,7 +70,7 @@ function createAuthRouter() {
     try {
       const identifier = normalizeIdentifier(req.body?.identifier);
       const password =
-        typeof req.body?.password === "string" ? req.body.password.trim() : "";
+        typeof req.body?.password === "string" ? req.body.password : "";
 
       if (!identifier || !password) {
         return res
@@ -101,6 +104,7 @@ function createAuthRouter() {
         token,
       });
     } catch (error) {
+      if (error.statusCode) return res.status(error.statusCode).json({ success: false, message: error.message });
       console.error("[Auth] Login error:", error);
       return res
         .status(500)
@@ -133,18 +137,21 @@ function createAuthRouter() {
         });
       }
 
+      ensureOtpDelivery();
       const otp = generateOtp();
       loginOtpStore.set(identifier, {
         otp,
         userId: String(user._id),
+        attempts: 0,
         expiresAt: Date.now() + OTP_TTL_MS,
       });
 
       return res.json({
         success: true,
-        mockOtp: otp,
+        ...(await deliverOtp(user.email, otp)),
       });
     } catch (error) {
+      if (error.statusCode) return res.status(error.statusCode).json({ success: false, message: error.message });
       console.error("[Auth] Send login OTP error:", error);
       return res
         .status(500)
@@ -173,13 +180,19 @@ function createAuthRouter() {
         });
       }
 
+      entry.attempts = (entry.attempts || 0) + 1;
+      if (entry.attempts > 5) {
+        loginOtpStore.delete(identifier);
+        if (entry.payload) clearPendingByPayload(entry.payload);
+        return res.status(429).json({ success: false, message: 'Bạn đã nhập sai quá nhiều lần. Vui lòng yêu cầu mã mới.' });
+      }
       if (entry.otp !== otp) {
         return res.status(400).json({ success: false, message: "OTP không đúng." });
       }
 
       loginOtpStore.delete(identifier);
 
-      const user = await User.findById(entry.userId);
+      const user = await User.findById(entry.userId).select('+tokenVersion');
       if (!user) {
         return res
           .status(404)
@@ -203,6 +216,7 @@ function createAuthRouter() {
         token,
       });
     } catch (error) {
+      if (error.statusCode) return res.status(error.statusCode).json({ success: false, message: error.message });
       console.error("[Auth] Verify login OTP error:", error);
       return res
         .status(500)
@@ -224,7 +238,7 @@ function createAuthRouter() {
       const phone =
         typeof req.body?.phone === "string" ? req.body.phone.trim() : "";
       const password =
-        typeof req.body?.password === "string" ? req.body.password.trim() : "";
+        typeof req.body?.password === "string" ? req.body.password : "";
 
       if (!first_name || !last_name || !email || !phone || !password) {
         return res
@@ -242,10 +256,10 @@ function createAuthRouter() {
           message: "Số điện thoại không hợp lệ (10 chữ số)!",
         });
       }
-      if (password.length < 4) {
+      if (password.length < 8 || password.length > 72) {
         return res.status(400).json({
           success: false,
-          message: "Mật khẩu phải có ít nhất 4 ký tự.",
+          message: "Mật khẩu phải có từ 8 đến 72 ký tự.",
         });
       }
 
@@ -265,10 +279,12 @@ function createAuthRouter() {
           .json({ success: false, message: "Số điện thoại đã tồn tại." });
       }
 
+      ensureOtpDelivery();
       const otp = generateOtp();
       const entry = {
         otp,
-        payload: { first_name, last_name, email, phone, password },
+        payload: { first_name, last_name, email, phone, password: await bcrypt.hash(password, 10) },
+        attempts: 0,
         expiresAt: Date.now() + OTP_TTL_MS,
       };
       pendingRegistrations.set(email, entry);
@@ -276,9 +292,10 @@ function createAuthRouter() {
 
       return res.json({
         success: true,
-        mockOtp: otp,
+        ...(await deliverOtp(email, otp)),
       });
     } catch (error) {
+      if (error.statusCode) return res.status(error.statusCode).json({ success: false, message: error.message });
       console.error("[Auth] Register send OTP error:", error);
       return res
         .status(500)
@@ -307,6 +324,12 @@ function createAuthRouter() {
         });
       }
 
+      entry.attempts = (entry.attempts || 0) + 1;
+      if (entry.attempts > 5) {
+        loginOtpStore.delete(identifier);
+        if (entry.payload) clearPendingByPayload(entry.payload);
+        return res.status(429).json({ success: false, message: 'Bạn đã nhập sai quá nhiều lần. Vui lòng yêu cầu mã mới.' });
+      }
       if (entry.otp !== otp) {
         return res.status(400).json({ success: false, message: "OTP không đúng." });
       }
@@ -324,7 +347,7 @@ function createAuthRouter() {
         });
       }
 
-      const hashedPassword = await bcrypt.hash(payload.password, 10);
+      const hashedPassword = payload.password;
       const created = await User.create({
         first_name: payload.first_name,
         last_name: payload.last_name,
@@ -344,6 +367,7 @@ function createAuthRouter() {
         token,
       });
     } catch (error) {
+      if (error.statusCode) return res.status(error.statusCode).json({ success: false, message: error.message });
       console.error("[Auth] Register verify OTP error:", error);
       return res
         .status(500)

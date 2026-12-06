@@ -1,3 +1,4 @@
+import { apiFetch } from "./http";
 import { API_BASE_URL } from "./config";
 import { getAuthHeaders, getCurrentToken } from "./mockAuth";
 import type {
@@ -101,7 +102,7 @@ export async function sendChatMessage(
   const timeoutId = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
   try {
-    const res = await fetch(`${API_BASE_URL}/chat/message`, {
+    const res = await apiFetch(`${API_BASE_URL}/chat/message`, {
       method: "POST",
       headers: getAuthHeaders(),
       signal: controller.signal,
@@ -151,7 +152,7 @@ export async function confirmBookingDraft(
 
   let res: Response;
   try {
-    res = await fetch(`${API_BASE_URL}/chat/booking/confirm`, {
+    res = await apiFetch(`${API_BASE_URL}/chat/booking/confirm`, {
       method: "POST",
       headers: getAuthHeaders(),
       body: JSON.stringify({

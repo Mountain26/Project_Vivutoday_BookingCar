@@ -29,9 +29,9 @@
 .sectionTitle {
   /* VI: Tiêu đề section */
   font-size: 24px;
-  font-weight: 900;
+  font-weight: 700;
   color: #222;
-  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: var(--app-font);
 }
 
 .grid4 {
@@ -94,7 +94,7 @@
 .ribbon span {
   /* VI: Chữ trong dải */
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   color: #ff7a00;
 }
 .cardBody {
@@ -103,7 +103,7 @@
 }
 .route {
   /* VI: Tên bến xe */
-  font-weight: 900;
+  font-weight: 700;
   color: #1a2530;
   margin-bottom: 6px;
   font-size: 16px;

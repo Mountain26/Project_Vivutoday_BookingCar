@@ -15,6 +15,7 @@ class BookingDraftManager {
   }
 
   cleanupExpired(now = Date.now()) {
+    for (const [key, entry] of this.idempotencyStore.entries()) if (entry.expiresAt <= now) this.idempotencyStore.delete(key);
     for (const [id, q] of this.quotes.entries()) {
       if (Date.parse(q.expiresAt) <= now) {
         this.quotes.delete(id);
@@ -84,12 +85,13 @@ class BookingDraftManager {
 
   getIdempotentResult(idempotencyKey) {
     if (!idempotencyKey) return null;
-    return this.idempotencyStore.get(idempotencyKey) || null;
+    this.cleanupExpired();
+    return this.idempotencyStore.get(idempotencyKey)?.result || null;
   }
 
   saveIdempotentResult(idempotencyKey, result) {
     if (!idempotencyKey) return;
-    this.idempotencyStore.set(idempotencyKey, result);
+    this.idempotencyStore.set(idempotencyKey, { result, expiresAt: Date.now() + this.draftTtlMs * 4 });
   }
 }
 
