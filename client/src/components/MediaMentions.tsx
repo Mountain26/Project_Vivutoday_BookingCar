@@ -1,182 +1,176 @@
-import { useState, useMemo, useRef, useEffect } from 'react';
-import styles from '../styles/MediaMentions.module.css';
-
-// VI: Danh sách logo với link ảnh trực tiếp (https) hoặc ảnh trong public (/img/..)
-// Thay các URL dưới đây bằng link/logo thật của bạn
-type MediaItem = { label: string; src: string; href?: string };
-// Với ảnh nằm trong src/assets, cần import để Vite xử lý đúng đường dẫn
-import logo24h from '../assets/img/24h-logo.png';
-import logoVtcnews from '../assets/img/vtc-news.png';
-import logoeva from '../assets/img/Eva-Logo.png';
-import logafamily from '../assets/img/Afamily.png';
-import logBRVT from '../assets/img/logo-bao-ba-ria-vung-tau.png';
-import logoDNang from '../assets/img/logo-bao-da-nang-online.png';
-import logoQNgai from '../assets/img/bao-quang-ngai.jpg';
-import logoQNam from '../assets/img/bao-quang-nam-online.png';
-import logoDKhoi from '../assets/img/bao-dong-khoi.png';
-
-const ALL_ITEMS: MediaItem[] = [
-  { label: '24h', src: logo24h, href: 'https://www.24h.com.vn/' },
-  { label: 'VTCNEWS', src: logoVtcnews, href: 'https://vtcnews.vn/' },
-  { label: 'eva.vn', src: logoeva, href: 'https://eva.vn/' },
-  { label: 'afamily', src: logafamily, href: 'https://afamily.vn/' },
-  { label: 'Bà Rịa - Vũng Tàu', src: logBRVT, href: 'https://www.baria-vungtau.gov.vn/' },
-  { label: 'Đà Nẵng Online', src: logoDNang, href: 'https://danang.gov.vn/' },
-  { label: 'Quảng Ngãi', src: logoQNgai, href: 'https://quangngai.gov.vn/' },
-  { label: 'Quảng Nam', src: logoQNam, href: 'https://quangnam.gov.vn/' },
-  { label: 'Đồng Khởi', src: logoDKhoi, href: 'https://baodongkhoi.vn/' },
-];
-
-const VISIBLE_COUNT_DESKTOP = 6;
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Pause,
+  Play,
+} from "lucide-react";
+import { articles } from "../data/articles";
+import { articleImage } from "../data/articleVisuals";
+import "../styles/global.css";
 
 export default function MediaMentions() {
-  const [start, setStart] = useState(0);
-  const [fading, setFading] = useState(false);
+  const viewport = useRef<HTMLDivElement>(null);
+  const visible = 6;
+  const [page, setPage] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [interacting, setInteracting] = useState(false);
+  const [compact, setCompact] = useState(
+    () => window.matchMedia("(max-width: 600px)").matches,
+  );
+  const pageCount = Math.ceil(articles.length / visible);
+  const pages = Array.from({ length: pageCount }, (_, index) =>
+    articles.slice(index * visible, (index + 1) * visible),
+  );
 
-  const visibleItems = useMemo(() => {
-    const end = start + VISIBLE_COUNT_DESKTOP;
-    const first = ALL_ITEMS.slice(start, Math.min(end, ALL_ITEMS.length));
-    const restCount = end - ALL_ITEMS.length;
-    if (restCount > 0) {
-      return [...first, ...ALL_ITEMS.slice(0, restCount)];
-    }
-    return first;
-  }, [start]);
-
-  // Swipe: left/right to navigate, click opens link
-  const touchStartX = useRef<number | null>(null);
-  const touchEndX = useRef<number | null>(null);
-  const SWIPE_THRESHOLD = 40;
-  const isSwiping = useRef(false);
-
-  const onTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    touchEndX.current = null;
-    touchStartX.current = e.changedTouches[0].clientX;
-    isSwiping.current = false;
-  };
-  const onTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
-    touchEndX.current = e.changedTouches[0].clientX;
-    if (touchStartX.current != null && touchEndX.current != null) {
-      const delta = Math.abs(touchEndX.current - touchStartX.current);
-      if (delta > SWIPE_THRESHOLD) isSwiping.current = true;
-    }
-  };
-  const onTouchEnd = () => {
-    if (touchStartX.current == null || touchEndX.current == null) return;
-    const delta = touchEndX.current - touchStartX.current;
-    if (delta > SWIPE_THRESHOLD) {
-      goPrev();
-    } else if (delta < -SWIPE_THRESHOLD) {
-      goNext();
-    }
-    // reset swipe state
-    isSwiping.current = false;
-  };
-
-  // Mouse drag for desktop
-  const mouseStartX = useRef<number | null>(null);
-  const mouseEndX = useRef<number | null>(null);
-  const onMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-    mouseStartX.current = e.clientX;
-    mouseEndX.current = null;
-    isSwiping.current = false;
-  };
-  const onMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (mouseStartX.current != null) {
-      mouseEndX.current = e.clientX;
-      const delta = Math.abs((mouseEndX.current ?? 0) - (mouseStartX.current ?? 0));
-      if (delta > SWIPE_THRESHOLD) isSwiping.current = true;
-    }
-  };
-  const onMouseUp = () => {
-    if (mouseStartX.current == null || mouseEndX.current == null) return;
-    const delta = mouseEndX.current - mouseStartX.current;
-    if (delta > SWIPE_THRESHOLD) {
-      goPrev();
-    } else if (delta < -SWIPE_THRESHOLD) {
-      goNext();
-    }
-    mouseStartX.current = null;
-    mouseEndX.current = null;
-    isSwiping.current = false;
-  };
-
-  // Smooth fade transition helper
-  const fadeTimerRef = useRef<number | null>(null);
-  const animateChange = (changeFn: () => void) => {
-    if (fadeTimerRef.current) {
-      clearTimeout(fadeTimerRef.current);
-      fadeTimerRef.current = null;
-    }
-    setFading(true);
-    fadeTimerRef.current = window.setTimeout(() => {
-      changeFn();
-      setFading(false);
-    }, 180);
-  };
-
-  const goNext = () => animateChange(() => setStart((prev) => (prev + 1) % ALL_ITEMS.length));
-  const goPrev = () => animateChange(() => setStart((prev) => (prev - 1 + ALL_ITEMS.length) % ALL_ITEMS.length));
-
-  // Auto-advance every 5s; pause on hover and during interactions
-  const timerRef = useRef<number | null>(null);
-  const stopAuto = () => {
-    if (timerRef.current != null) {
-      clearInterval(timerRef.current);
-      timerRef.current = null;
-    }
-  };
-  const startAuto = () => {
-    stopAuto();
-    timerRef.current = window.setInterval(() => {
-      goNext();
-    }, 4000);
-  };
   useEffect(() => {
-    startAuto();
-    return () => stopAuto();
+    const query = window.matchMedia("(max-width: 600px)");
+    const sync = () => setCompact(query.matches);
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
   }, []);
 
+  useEffect(() => {
+    const resize = () => {
+      setPage(0);
+      viewport.current?.scrollTo({ left: 0, behavior: "instant" });
+    };
+    window.addEventListener("resize", resize);
+    return () => window.removeEventListener("resize", resize);
+  }, []);
+
+  useEffect(() => {
+    if (compact || paused || interacting || pageCount < 2) return;
+    const timer = window.setInterval(() => {
+      const element = viewport.current;
+      if (!element || document.hidden) return;
+      const current = Math.round(element.scrollLeft / element.clientWidth);
+      const next = (current + 1) % pageCount;
+      element.scrollTo({
+        left: next * element.clientWidth,
+        behavior:
+          next === 0 ||
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "instant"
+            : "smooth",
+      });
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, [pageCount, paused, interacting, compact]);
+
+  const goTo = (index: number) => {
+    const element = viewport.current;
+    if (element)
+      element.scrollTo({
+        left: ((index + pageCount) % pageCount) * element.clientWidth,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+  };
+
+  const card = (article: (typeof articles)[number]) => (
+    <Link
+      className="home-guide-card"
+      to={`/news/${article.slug}`}
+      key={article.slug}
+    >
+      <img src={articleImage(article.slug)} alt="" loading="lazy" />
+      <div className="home-guide-body">
+        <h3>{article.title}</h3>
+        <p>{article.summary}</p>
+        <span>
+          Đọc hướng dẫn <ArrowRight size={16} />
+        </span>
+      </div>
+    </Link>
+  );
+
   return (
-    <section className={styles.section}>
-      <div className={styles.sectionHead}>
-        <div className={styles.sectionTitleWrap}>
-          <div className={styles.sectionAccent}></div>
-          <div className={styles.sectionTitle}>Vivutoday Được Nhắc Tên Trên</div>
+    <section className="home-guides" aria-label="Cẩm nang cho chuyến đi">
+      <div className="home-guides-heading">
+        <h2>Cẩm nang cho chuyến đi</h2>
+        <div className="home-guides-controls">
+          <Link to="/news">
+            Xem tất cả <ArrowRight size={16} />
+          </Link>
+          {!compact && (
+            <>
+              <button
+                type="button"
+                onClick={() => setPaused((value) => !value)}
+                aria-label={paused ? "Tiếp tục chạy cẩm nang" : "Tạm dừng cẩm nang"}
+              >
+                {paused ? <Play size={17} /> : <Pause size={17} />}
+              </button>
+              <button
+                type="button"
+                onClick={() => goTo(page - 1)}
+                aria-label="Cẩm nang trước"
+              >
+                <ChevronLeft size={20} />
+              </button>
+              <button
+                type="button"
+                onClick={() => goTo(page + 1)}
+                aria-label="Cẩm nang tiếp"
+              >
+                <ChevronRight size={20} />
+              </button>
+            </>
+          )}
         </div>
       </div>
-
-      {/* Hiển thị 6 logo, vuốt trái/phải để di chuyển; click mở link */}
-      <div
-        className={`${styles.grid} ${fading ? styles.fade : ''}`}
-        onTouchStart={onTouchStart}
-        onTouchMove={onTouchMove}
-        onTouchEnd={onTouchEnd}
-        onMouseDown={onMouseDown}
-        onMouseMove={onMouseMove}
-        onMouseUp={onMouseUp}
-        onMouseEnter={stopAuto}
-        onMouseLeave={startAuto}
-      >
-        {visibleItems.map((item, idx) => (
-          <img
-            key={`${item.label}-${idx}`}
-            className={styles.logoImg}
-            src={item.src}
-            alt={item.label}
-            draggable={false}
-            onClick={() => {
-              if (!isSwiping.current && item.href) window.open(item.href, '_blank');
-            }}
-            onTouchStart={(e) => { stopAuto(); onTouchStart(e as unknown as React.TouchEvent<HTMLDivElement>); }}
-            onTouchMove={(e) => onTouchMove(e as unknown as React.TouchEvent<HTMLDivElement>)}
-            onTouchEnd={() => { onTouchEnd(); startAuto(); }}
-            onMouseDown={(e) => { stopAuto(); onMouseDown(e as unknown as React.MouseEvent<HTMLDivElement>); }}
-            onMouseMove={(e) => onMouseMove(e as unknown as React.MouseEvent<HTMLDivElement>)}
-            onMouseUp={() => { onMouseUp(); startAuto(); }}
-          />
-        ))}
-      </div>
+      {compact ? (
+        <div className="home-guides-strip">{articles.map(card)}</div>
+      ) : (
+        <div
+          className="home-guides-viewport"
+          ref={viewport}
+          onMouseEnter={() => setInteracting(true)}
+          onMouseLeave={() => setInteracting(false)}
+          onTouchStart={() => setInteracting(true)}
+          onTouchEnd={() => setInteracting(false)}
+          onTouchCancel={() => setInteracting(false)}
+          onFocusCapture={() => setInteracting(true)}
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget))
+              setInteracting(false);
+          }}
+          onScroll={() => {
+            const element = viewport.current;
+            if (element?.clientWidth)
+              setPage(Math.round(element.scrollLeft / element.clientWidth));
+          }}
+        >
+          {pages.map((items, index) => (
+            <div
+              className="home-guides-page"
+              key={`${visible}-${index}`}
+              role="group"
+              aria-label={`Nhóm bài viết ${index + 1} trên ${pageCount}`}
+            >
+              {items.map(card)}
+            </div>
+          ))}
+        </div>
+      )}
+      {!compact && (
+        <div className="home-guides-pagination" aria-label="Chọn nhóm cẩm nang">
+          {pages.map((_, index) => (
+            <button
+              key={index}
+              type="button"
+              className={index === page ? "is-active" : ""}
+              aria-label={`Nhóm cẩm nang ${index + 1}`}
+              aria-current={index === page ? "true" : undefined}
+              onClick={() => goTo(index)}
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 }

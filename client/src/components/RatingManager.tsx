@@ -1,3 +1,8 @@
+import LoadingState from "./LoadingState";
+import Pagination from "./Pagination";
+import { usePagination } from "../hooks/usePagination";
+import { apiFetch } from "../api/http";
+import { API_BASE_URL } from "../api/config";
 import { useEffect, useMemo, useState } from "react";
 import "../styles/RatingManager.css";
 import {
@@ -33,7 +38,7 @@ type ApiReview = {
 };
 
 export function RatingManager() {
-  const apiBase = (import.meta as unknown as { env: { VITE_API_URL?: string } }).env?.VITE_API_URL || "http://localhost:8080";
+  const apiBase = API_BASE_URL;
   const [ratings, setRatings] = useState<Rating[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -58,7 +63,7 @@ export function RatingManager() {
     const load = async () => {
       try {
         setLoading(true);
-        const res = await fetch(`${apiBase}/customerReviews`);
+        const res = await apiFetch(`${apiBase}/customerReviews`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data: ApiReview[] = await res.json();
         setRatings(data.map(mapApiToUi));
@@ -93,6 +98,7 @@ export function RatingManager() {
 
     return matchesSearch && matchesSentiment && matchesVisibility;
   });
+  const pagination = usePagination(filteredRatings, 10, JSON.stringify([searchTerm,filterSentiment,filterVisibility]));
 
   const toggleVisibility = async (id: string) => {
     const target = ratings.find((r) => r.id === id);
@@ -101,11 +107,12 @@ export function RatingManager() {
     // Optimistic update
     setRatings(ratings.map((r) => (r.id === id ? { ...r, isVisible: nextVisible } : r)));
     try {
-      await fetch(`${apiBase}/customerReviews/${id}`, {
+      const response = await apiFetch(`${apiBase}/customerReviews/${id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ approved: nextVisible }),
       });
+      if (!response.ok) throw new Error("Không cập nhật được đánh giá");
       // Notify other views (Introduce) to refresh
       window.dispatchEvent(new Event("reviews-updated"));
       localStorage.setItem("reviews-updated", String(Date.now()));
@@ -121,7 +128,7 @@ export function RatingManager() {
     const prev = ratings;
     setRatings(ratings.filter((r) => r.id !== id));
     try {
-      const res = await fetch(`${apiBase}/customerReviews/${id}`, { method: "DELETE" });
+      const res = await apiFetch(`${apiBase}/customerReviews/${id}`, { method: "DELETE" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       // Notify other views (Introduce) to refresh
       window.dispatchEvent(new Event("reviews-updated"));
@@ -218,12 +225,12 @@ export function RatingManager() {
       {/* Ratings List */}
       <div className="rm-list">
         {loading && (
-          <div className="rm-empty"><p className="muted">Đang tải đánh giá...</p></div>
+          <LoadingState variant="rows" label="Đang tải đánh giá..." />
         )}
         {error && !loading && (
           <div className="rm-empty"><p className="muted">{error}</p></div>
         )}
-        {filteredRatings.map((rating) => (
+        {pagination.items.map((rating) => (
           <div
             key={rating.id}
             className={`rm-card ${rating.isVisible ? "" : "rm-card--hidden"}`}
@@ -337,6 +344,7 @@ export function RatingManager() {
           </div>
         )}
       </div>
+      <Pagination {...pagination} label="đánh giá" />
     </div>
   );
 }

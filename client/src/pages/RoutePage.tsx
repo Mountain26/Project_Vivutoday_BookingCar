@@ -1,3 +1,8 @@
+import LoadingState from "../components/LoadingState";
+import Pagination from "../components/Pagination";
+import type { Station, Route as RouteRecord } from "../types/catalog";
+import logo from "../assets/img/goviet-logo.webp";
+import { API_BASE_URL } from "../api/config";
 import "../styles/RoutePage.css";
 import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
@@ -19,27 +24,29 @@ export default function RoutePage() {
   const [routes, setRoutes] = useState<RouteItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
-  const PAGE_SIZE = 8;
-  const [totalPages, setTotalPages] = useState(1);
+  const PAGE_SIZE = 6;
+  const [total, setTotal] = useState(0);
 
   useEffect(() => {
+    const controller = new AbortController();
     const fetchPage = async () => {
+      setLoading(true);
       try {
-        const routesUrl = `http://localhost:8080/routes?_page=${page}&_limit=${PAGE_SIZE}`;
+        const routesUrl = `${API_BASE_URL}/routes?_page=${page}&_limit=${PAGE_SIZE}`;
         const [routesRes, stationsRes] = await Promise.all([
-          axios.get<any[]>(routesUrl),
-          axios.get<any[]>("http://localhost:8080/stations"),
+          axios.get<RouteRecord[]>(routesUrl, { signal: controller.signal }),
+          axios.get<Station[]>(`${API_BASE_URL}/stations`, { signal: controller.signal }),
         ]);
 
         const totalHeader = (routesRes.headers &&
           (routesRes.headers["x-total-count"] ||
             routesRes.headers["X-Total-Count"])) as string | undefined;
 
-        const stations = stationsRes.data as any[];
-        const stationById = new Map<string, any>();
+        const stations = stationsRes.data;
+        const stationById = new Map<string, Station>();
         stations.forEach((s) => stationById.set(String(s.id), s));
 
-        const mapRoute = (r: any): RouteItem => {
+        const mapRoute = (r: RouteRecord): RouteItem => {
           const from = stationById.get(String(r.fromStationId));
           const to = stationById.get(String(r.toStationId));
           const departure =
@@ -57,50 +64,54 @@ export default function RoutePage() {
         };
 
         if (totalHeader) {
+          setTotal(Number(totalHeader));
           const t = Math.max(1, Math.ceil(Number(totalHeader) / PAGE_SIZE));
-          setTotalPages(t);
-          const dataRaw = routesRes.data as any[];
+          setPage(current => Math.min(current, t));
+          const dataRaw = routesRes.data;
           setRoutes((dataRaw || []).map(mapRoute));
         } else {
-          const allRes = await axios.get<any[]>("http://localhost:8080/routes");
-          const allDataRaw = allRes.data as any[];
+          const allRes = await axios.get<RouteRecord[]>(`${API_BASE_URL}/routes`, { signal: controller.signal });
+          const allDataRaw = allRes.data;
           const total = allDataRaw.length;
+          setTotal(total);
           const t = Math.max(1, Math.ceil(total / PAGE_SIZE));
-          setTotalPages(t);
+          setPage(current => Math.min(current, t));
           const slice = allDataRaw.map(mapRoute).slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
           setRoutes(slice || []);
         }
       } catch (err) {
+        if (controller.signal.aborted) return;
         console.error("Failed to load routes", err);
         setRoutes([]);
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       }
     };
 
     fetchPage();
+    return () => controller.abort();
   }, [page]);
 
-  const defaultImage = "/assets/img/Station/placeholder.png";
+  const defaultImage = logo;
 
   return (
     <div>
       <Header />
-      <div className="container">
+      <div className="container catalog-page">
         <div className="d-flex justify-content-center my-4">
           <div className="title-with-line d-flex align-items-center">
             <div className="yellow-line-vertical"></div>
-            <h3 className="fw-bold m-0 ms-3 title-text">TUYẾN ĐƯỜNG</h3>
+            <h3 className="fw-bold m-0 ms-3 title-text">Tuyến đường</h3>
           </div>
         </div>
 
         {loading ? (
-          <p>Đang tải danh sách tuyến đường...</p>
+          <LoadingState variant="cards" label="Đang tải danh sách tuyến đường..." />
         ) : (
           <>
             <div className="row g-4">
               {routes.map((r) => (
-                <div key={r.id} className="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div key={r.id} className="col-12 col-sm-6 col-lg-4">
                   <div
                     className="card h-100 shadow-sm station-card"
                     role="button"
@@ -140,38 +151,7 @@ export default function RoutePage() {
               ))}
             </div>
 
-            <div className="d-flex justify-content-center align-items-center gap-2 mt-4">
-              <button
-                className="btn rounded-circle border border-dark text-dark pagination-btn"
-                onClick={() => setPage((p) => Math.max(1, p - 1))}
-                disabled={page === 1}
-              >
-                ‹
-              </button>
-
-              {Array.from({ length: Math.max(1, totalPages) }).map((_, idx) => {
-                const p = idx + 1;
-                return (
-                  <button
-                    key={p}
-                    className={`btn rounded-pill pagination-btn ${
-                      p === page ? "active" : ""
-                    }`}
-                    onClick={() => setPage(p)}
-                  >
-                    {p}
-                  </button>
-                );
-              })}
-
-              <button
-                className="btn rounded-circle border border-dark text-dark pagination-btn"
-                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                disabled={page >= totalPages}
-              >
-                ›
-              </button>
-            </div>
+            <Pagination total={total} page={page} pageSize={PAGE_SIZE} onPageChange={setPage} label="tuyến đường" />
           </>
         )}
 

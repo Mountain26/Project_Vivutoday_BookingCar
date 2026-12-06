@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "./config";
 import axios from "axios";
 
 export interface PaymentProvider {
@@ -5,13 +6,17 @@ export interface PaymentProvider {
   name: string;
   code: string;
   logo: string;
-  secretKey: string;
+  qrCodeUrl?: string;
+  bankName?: string;
+  accountNumber?: string;
+  accountName?: string;
+  paymentInstructions?: string;
   description: string;
   isActive: boolean;
   fees: number;
 }
 
-const API_URL = "http://localhost:8080/paymentProviders";
+const API_URL = `${API_BASE_URL}/paymentProviders`;
 
 export const getPaymentProviders = async (): Promise<PaymentProvider[]> => {
   const res = await axios.get(API_URL);

@@ -1,4 +1,8 @@
-import { useState } from "react";
+import Pagination from "./Pagination";
+import { usePagination } from "../hooks/usePagination";
+import axios from "axios";
+import { API_BASE_URL } from "../api/config";
+import { useEffect, useState } from "react";
 import "../styles/CancellationPolicyManager.css";
 import type { FormEvent } from "react";
 import { Plus, Edit2, Trash2, FileText } from "lucide-react";
@@ -12,43 +16,10 @@ interface Policy {
 }
 
 export function CancellationPolicyManager() {
-  const [policies, setPolicies] = useState<Policy[]>([
-    {
-      id: "1",
-      name: "Hủy trước 24 giờ",
-      timeBeforeDeparture: 24,
-      refundPercentage: 90,
-      description: "Hoàn 90% giá trị vé khi hủy trước 24 giờ",
-    },
-    {
-      id: "2",
-      name: "Hủy trước 12 giờ",
-      timeBeforeDeparture: 12,
-      refundPercentage: 70,
-      description: "Hoàn 70% giá trị vé khi hủy trước 12 giờ",
-    },
-    {
-      id: "3",
-      name: "Hủy trước 6 giờ",
-      timeBeforeDeparture: 6,
-      refundPercentage: 50,
-      description: "Hoàn 50% giá trị vé khi hủy trước 6 giờ",
-    },
-    {
-      id: "4",
-      name: "Hủy trước 4 giờ",
-      timeBeforeDeparture: 4,
-      refundPercentage: 30,
-      description: "Hoàn 30% giá trị vé khi hủy trước 4 giờ",
-    },
-    {
-      id: "5",
-      name: "Hủy dưới 4 giờ",
-      timeBeforeDeparture: 0,
-      refundPercentage: 0,
-      description: "Không hoàn tiền khi hủy dưới 4 giờ trước giờ khởi hành",
-    },
-  ]);
+  const [policies, setPolicies] = useState<Policy[]>([]);
+  const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
+  useEffect(() => { axios.get(`${API_BASE_URL}/cancellationPolicies`).then(({data}) => setPolicies(data)).catch(() => setError('Không tải được chính sách.')); }, []);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingPolicy, setEditingPolicy] = useState<Policy | null>(null);
@@ -82,36 +53,32 @@ export function CancellationPolicyManager() {
     setIsModalOpen(true);
   };
 
-  const handleDelete = (id: string) => {
-    if (confirm("Bạn có chắc chắn muốn xóa chính sách này?")) {
-      setPolicies(policies.filter((p) => p.id !== id));
-    }
+  const handleDelete = async (id: string) => {
+    if (saving || !confirm('Xóa chính sách này?')) return;
+    setSaving(true); setError('');
+    try { await axios.delete(`${API_BASE_URL}/cancellationPolicies/${id}`); setPolicies(current => current.filter(p => p.id !== id)); }
+    catch { setError('Không xóa được chính sách.'); } finally { setSaving(false); }
   };
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (editingPolicy) {
-      setPolicies(
-        policies.map((p) =>
-          p.id === editingPolicy.id ? { ...p, ...formData } : p
-        )
-      );
-    } else {
-      const newPolicy: Policy = {
-        id: Date.now().toString(),
-        ...formData,
-      };
-      setPolicies([...policies, newPolicy]);
-    }
-    setIsModalOpen(false);
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault(); if (saving) return;
+    setSaving(true); setError('');
+    try {
+      const { data } = editingPolicy ? await axios.patch(`${API_BASE_URL}/cancellationPolicies/${editingPolicy.id}`, formData) : await axios.post(`${API_BASE_URL}/cancellationPolicies`, formData);
+      setPolicies(current => editingPolicy ? current.map(p => p.id === data.id ? data : p) : [...current, data]);
+      setIsModalOpen(false);
+    } catch (e) { setError(axios.isAxiosError(e) ? e.response?.data?.message || 'Không lưu được chính sách.' : 'Không lưu được chính sách.'); }
+    finally { setSaving(false); }
   };
 
   const sortedPolicies = [...policies].sort(
     (a, b) => b.timeBeforeDeparture - a.timeBeforeDeparture
   );
+  const pagination = usePagination(sortedPolicies, 6);
+  const timeline = usePagination(sortedPolicies, 10);
 
   return (
     <div className="cancellation-policy-manager">
+      {error && <p role="alert">{error}</p>}
       {/* Header */}
       <div className="cp-header">
         <div>
@@ -135,7 +102,7 @@ export function CancellationPolicyManager() {
 
           {/* Timeline points */}
           <div className="timeline__points">
-            {sortedPolicies.map((policy) => (
+            {timeline.items.map((policy) => (
               <div key={policy.id} className="timeline__point">
                 <div
                   className={`point__badge ${
@@ -162,11 +129,12 @@ export function CancellationPolicyManager() {
             ))}
           </div>
         </div>
+        <Pagination {...timeline} label="quy tắc hoàn tiền" />
       </div>
 
       {/* Policy Cards */}
-      <div className="cp-grid">
-        {sortedPolicies.map((policy) => (
+      <div className="cp-grid paginated-card-grid">
+        {pagination.items.map((policy) => (
           <div key={policy.id} className="cp-card">
             <div className="cp-card__header">
               <div className="cp-card__iconwrap">
@@ -235,6 +203,7 @@ export function CancellationPolicyManager() {
           </div>
         ))}
       </div>
+      <Pagination {...pagination} label="chính sách" />
 
       {/* Information Box */}
       <div className="cp-info">
@@ -336,7 +305,7 @@ export function CancellationPolicyManager() {
                   Hủy
                 </button>
                 <button
-                  type="submit"
+                  type="submit" disabled={saving}
                   className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
                 >
                   {editingPolicy ? "Cập nhật" : "Thêm mới"}

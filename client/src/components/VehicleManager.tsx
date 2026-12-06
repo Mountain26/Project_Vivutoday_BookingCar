@@ -1,3 +1,7 @@
+import LoadingState from "./LoadingState";
+import Pagination from "./Pagination";
+import { usePagination } from "../hooks/usePagination";
+import { API_BASE_URL } from "../api/config";
 import { useEffect, useMemo, useState } from "react";
 import "../styles/VehicleManager.css";
 import type { FormEvent } from "react";
@@ -41,14 +45,14 @@ export function VehicleManager() {
     const fetchData = async () => {
       try {
         const [vehRes, compRes] = await Promise.all([
-          axios.get("http://localhost:8080/vehicles"),
-          axios.get("http://localhost:8080/companies"),
+          axios.get(`${API_BASE_URL}/vehicles`),
+          axios.get(`${API_BASE_URL}/companies`),
         ]);
         setVehicles(vehRes.data || []);
         setCompanies(compRes.data || []);
         setError(null);
-      } catch (e: any) {
-        setError(e?.message || "Không thể tải dữ liệu xe");
+      } catch (e: unknown) {
+        setError(e instanceof Error ? e.message : "Không thể tải dữ liệu xe");
       } finally {
         setLoading(false);
       }
@@ -87,6 +91,7 @@ export function VehicleManager() {
       .includes(searchTerm.toLowerCase());
     return plateMatch || companyMatch;
   });
+  const pagination = usePagination(filteredVehicles, 10, searchTerm);
 
   const handleAdd = () => {
     setEditingVehicle(null);
@@ -105,7 +110,7 @@ export function VehicleManager() {
     setEditingVehicle(vehicle);
     setFormData({
       plate: vehicle.plate,
-      companyId: vehicle.companyId as any,
+      companyId: String(vehicle.companyId),
       name: vehicle.name,
       seatCount: vehicle.seatCount,
       amenities: Array.isArray(vehicle.amenities) ? vehicle.amenities : [],
@@ -117,7 +122,7 @@ export function VehicleManager() {
   const handleDelete = (id: string | number) => {
     if (confirm("Bạn có chắc chắn muốn xóa xe này?")) {
       axios
-        .delete(`http://localhost:8080/vehicles/${id}`)
+        .delete(`${API_BASE_URL}/vehicles/${id}`)
         .then(() => {
           setVehicles(vehicles.filter((v) => v.id !== id));
         })
@@ -129,7 +134,7 @@ export function VehicleManager() {
     e.preventDefault();
     if (editingVehicle) {
       axios
-        .patch(`http://localhost:8080/vehicles/${editingVehicle.id}`, formData)
+        .patch(`${API_BASE_URL}/vehicles/${editingVehicle.id}`, formData)
         .then((res) => {
           const updated = res.data;
           setVehicles(
@@ -141,7 +146,7 @@ export function VehicleManager() {
         .catch((e) => setError(e?.message || "Cập nhật xe thất bại"));
     } else {
       axios
-        .post("http://localhost:8080/vehicles", formData)
+        .post(`${API_BASE_URL}/vehicles`, formData)
         .then((res) => {
           const created: Vehicle = res.data;
           setVehicles([...vehicles, created]);
@@ -192,7 +197,7 @@ export function VehicleManager() {
   return (
     <div className="vehicle-manager">
       {loading && (
-        <div className="vm-banner vm-banner--info">Đang tải dữ liệu xe…</div>
+        <LoadingState variant="rows" label="Đang tải dữ liệu xe…" />
       )}
       {error && <div className="vm-banner vm-banner--error">{error}</div>}
       {/* Header Actions */}
@@ -229,7 +234,7 @@ export function VehicleManager() {
               </tr>
             </thead>
             <tbody className="vm-tbody">
-              {filteredVehicles.map((vehicle) => (
+              {pagination.items.map((vehicle) => (
                 <tr key={vehicle.id} className="vm-tr">
                   <td className="vm-td vm-td--plate">
                     <div className="vm-cell">
@@ -314,6 +319,7 @@ export function VehicleManager() {
           </table>
         </div>
       </div>
+      <Pagination {...pagination} label="xe" />
 
       {/* Modal */}
       {isModalOpen && (
@@ -427,7 +433,7 @@ export function VehicleManager() {
                 <select
                   value={formData.status}
                   onChange={(e) =>
-                    setFormData({ ...formData, status: e.target.value as any })
+                    setFormData({ ...formData, status: e.target.value as Vehicle["status"] })
                   }
                   className="select"
                 >

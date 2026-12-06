@@ -3,7 +3,7 @@
 /* Vùng chứa của phần (section) */
 .section {
   padding: 24px 0;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--app-font);
   margin-bottom: 32px;
 }
 
@@ -16,28 +16,13 @@
 }
 
 /* Bao tiêu đề (độ rộng) */
-.sectionTitleWrap {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 80%;
-  max-width: 1200px;
-}
+.sectionTitleWrap { display: flex; align-items: center; width: calc(100% - 32px); max-width: 1200px; gap: 12px; }
 
 /* Vạch nhấn tiêu đề */
-.sectionAccent {
-  width: 8px;
-  height: 24px;
-  border-radius: 4px;
-  background: #ffb300;
-}
+.sectionAccent { display: none; }
 
 /* Chữ tiêu đề phần */
-.sectionTitle {
-  font-size: 24px;
-  font-weight: 900;
-  color: #222;
-}
+.sectionTitle { font-size: clamp(22px,2.2vw,28px); font-weight: 600; color: var(--goviet-ink); letter-spacing: -.03em; line-height: 1.5; margin: 0; }
 
 /* Vùng chứa lưới mosaic */
 .mosaic {
@@ -119,15 +104,10 @@
 }
 
 /* Tên thành phố */
-.city {
-  font-weight: 900;
-  font-size: 24px;
-}
+.city { font-size: 23px; font-weight: 600; line-height: 1.5; letter-spacing: -.02em; }
 
 /* Số bài viết */
-.posts {
-  font-size: 16px;
-}
+.posts { font-size: 13px; line-height: 1.6; margin-top: 4px; }
 
 /* Tinh chỉnh cho máy tính bảng (tablet) */
 @media (max-width: 900px) {
@@ -157,3 +137,6 @@
     --row-h: 200px;
   }
 }
+
+.catalog { max-width: 1200px; width: calc(100% - 32px); margin: 0 auto; }
+.destinationCard { height: 240px; border-radius: 12px; }

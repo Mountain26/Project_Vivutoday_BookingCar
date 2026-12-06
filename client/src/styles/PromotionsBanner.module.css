@@ -13,30 +13,11 @@
   margin-bottom: 12px;
 }
 
-.sectionTitleWrap {
-  /* VI: Khung tiêu đề */
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 80%;
-  max-width: 1200px;
-}
+.sectionTitleWrap { display: flex; align-items: center; width: calc(100% - 32px); max-width: 1200px; gap: 12px; }
 
-.sectionAccent {
-  /* VI: Thanh nhấn vàng */
-  width: 8px;
-  height: 24px;
-  border-radius: 4px;
-  background: #ffb300;
-}
+.sectionAccent { display: none; }
 
-.sectionTitle {
-  /* VI: Tiêu đề section */
-  font-size: 22px;
-  font-weight: 900;
-  color: #222;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-}
+.sectionTitle { font-size: clamp(22px,2.2vw,28px); font-weight: 600; color: var(--goviet-ink); letter-spacing: -.03em; line-height: 1.5; margin: 0; }
 
 .carouselWrap {
   /* VI: Khung carousel */
@@ -44,62 +25,68 @@
   display: flex;
   align-items: center;
   gap: 18px;
-  width: 80%;
+  width: calc(100% - 32px);
   max-width: 1200px;
   margin: 0 auto;
 }
 
 .navBtn {
   /* VI: Nút điều hướng */
-  width: 36px;
-  height: 36px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 40px;
+  height: 40px;
   border: none;
   border-radius: 50%;
-  background: #ffb300;
-  color: #fff;
+  background: rgba(255, 255, 255, 0.94);
+  color: #086cae;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 16px rgba(255, 179, 0, 0.45);
+  box-shadow: 0 6px 18px rgba(9, 46, 73, 0.22);
   cursor: pointer;
 }
 
 .navBtn:hover {
   /* VI: Hover nút */
-  background: #ffca3a;
+  background: #ffffff;
+  color: #07548b;
 }
 
 .left {
   /* VI: Vị trí nút trái */
-  order: 0;
-  margin-left: -55px;
+  left: 14px;
 }
 
 .right {
   /* VI: Vị trí nút phải */
-  order: 2;
-  margin-right: -55px;
+  right: 14px;
 }
 
 .imageBox {
   /* VI: Khung ảnh ưu đãi */
   order: 1;
   flex: 1;
+  min-width: 0;
   background: transparent;
-  border-radius: 0;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: visible;
+  overflow: hidden;
 }
 
 .promoImage {
   /* VI: Ảnh ưu đãi */
   width: 100%;
-  height: 200px;
-  object-fit: contain;
+  height: auto;
+  aspect-ratio: 1200 / 320;
+  object-fit: cover;
   object-position: center;
-  background-color: transparent;
+  background-color: #edf3f7;
+  border-radius: 14px;
   display: block;
 }
 
@@ -154,24 +141,34 @@
 
 @media (max-width: 900px) {
   .sectionTitleWrap {
-    width: 90%;
+    width: calc(100% - 32px);
   }
   .carouselWrap {
-    width: 90%;
+    width: calc(100% - 32px);
   }
 }
 @media (max-width: 560px) {
   .sectionTitleWrap {
-    width: 94%;
+    width: calc(100% - 24px);
   }
   .carouselWrap {
-    width: 94%;
+    width: calc(100% - 24px);
   }
   .promoImage {
-    height: 170px;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background-color: #eef4f8;
+    padding: 6px;
   }
   .navBtn {
-    display: none;
+    width: 34px;
+    height: 34px;
+  }
+  .left {
+    left: 8px;
+  }
+  .right {
+    right: 8px;
   }
 }
 
@@ -195,7 +192,7 @@
 
 .title {
   /* VI: Tiêu đề banner */
-  font-weight: 800;
+  font-weight: 700;
   color: #ff8a00;
 }
 

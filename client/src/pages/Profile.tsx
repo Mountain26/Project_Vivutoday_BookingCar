@@ -1,3 +1,5 @@
+import LoadingState from "../components/LoadingState";
+import { apiFetch } from "../api/http";
 import { useEffect, useState, useRef } from "react";
 import Swal from "sweetalert2";
 import Header from "../components/Header";
@@ -118,7 +120,7 @@ function Profile() {
 
     async function fetchUser() {
       try {
-        const res = await fetch(`${API_URL}/users/${userId}`, {
+        const res = await apiFetch(`${API_URL}/users/${userId}`, {
           headers: mockAuth.getAuthHeaders(),
         });
         if (res.status === 401) {
@@ -211,11 +213,13 @@ function Profile() {
       form.append("file", file);
       form.append(
         "upload_preset",
-        import.meta.env.VITE_CLOUD_UPLOAD_PRESET || ""
+        import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET || ""
       );
 
-      const cloudUrl = import.meta.env.VITE_CLOUD_API || "";
-      const res = await fetch(cloudUrl, {
+      const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
+      if (!cloudName || !import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET) throw new Error("Chưa cấu hình tải ảnh");
+      const cloudUrl = `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`;
+      const res = await apiFetch(cloudUrl, {
         method: "POST",
         body: form,
       });
@@ -246,7 +250,7 @@ function Profile() {
         finalUrl = uploaded;
       }
 
-      const res = await fetch(`${API_URL}/users/${userData.id}`, {
+      const res = await apiFetch(`${API_URL}/users/${userData.id}`, {
         method: "PATCH",
         headers: mockAuth.getAuthHeaders(),
         body: JSON.stringify({ avatar: finalUrl }),
@@ -296,7 +300,7 @@ function Profile() {
   async function handleRemoveAvatar() {
     if (!userData) return;
     try {
-      const res = await fetch(`${API_URL}/users/${userData.id}`, {
+      const res = await apiFetch(`${API_URL}/users/${userData.id}`, {
         method: "PATCH",
         headers: mockAuth.getAuthHeaders(),
         body: JSON.stringify({ avatar: "" }),
@@ -379,7 +383,7 @@ function Profile() {
     }
 
     try {
-      const res = await fetch(`${API_URL}/users/${userData.id}`, {
+      const res = await apiFetch(`${API_URL}/users/${userData.id}`, {
         method: "PATCH",
         headers: mockAuth.getAuthHeaders(),
         body: JSON.stringify({
@@ -423,8 +427,8 @@ function Profile() {
       return;
     }
 
-    if (newPassword.length < 4) {
-      showError("Mật khẩu mới phải có ít nhất 4 ký tự!");
+    if (newPassword.length < 8 || newPassword.length > 72) {
+      showError("Mật khẩu mới phải có từ 8 đến 72 ký tự!");
       return;
     }
 
@@ -439,7 +443,7 @@ function Profile() {
     }
 
     try {
-      const res = await fetch(`${API_URL}/users/${userData.id}/change-password`, {
+      const res = await apiFetch(`${API_URL}/users/${userData.id}/change-password`, {
         method: "POST",
         headers: mockAuth.getAuthHeaders(),
         body: JSON.stringify({ oldPassword, newPassword }),
@@ -451,6 +455,8 @@ function Profile() {
         return;
       }
 
+      const session = await res.json();
+      if (session.token) mockAuth.saveSession(userData, session.token);
       setPasswordForm({
         oldPassword: "",
         newPassword: "",
@@ -469,7 +475,7 @@ function Profile() {
       <div className="profile-page-wrapper">
         <Header />
         <main className="profile-page">
-          <p>Đang tải hồ sơ...</p>
+          <LoadingState variant="rows" label="Đang tải hồ sơ..." />
         </main>
         <Footer />
       </div>

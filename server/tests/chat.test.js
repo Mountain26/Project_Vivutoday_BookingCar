@@ -164,7 +164,7 @@ test("BookingDraftManager handles expiration and confirmBookingDraft enforces ow
   );
 
   // Idempotent cached return
-  draftManager.saveIdempotentResult("idem-ok", { bookingCode: "VVT-999" });
+  draftManager.saveIdempotentResult(`owner@example.com:${draft.draftId}:idem-ok`, { bookingCode: "VVT-999" });
   const cached = await confirmBookingDraft({
     draftId: draft.draftId,
     idempotencyKey: "idem-ok",

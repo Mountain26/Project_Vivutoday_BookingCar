@@ -1,0 +1,129 @@
+:root {
+  --app-font: "Be Vietnam Pro", sans-serif;
+  --goviet-ink: #173b52;
+  --goviet-muted: #536c7c;
+  --goviet-blue: #086cae;
+  --goviet-line: #dfe8ee;
+  --goviet-paper: #f5f8fa;
+  --goviet-radius: 16px;
+}
+body {
+  font-family: var(--app-font);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--goviet-ink);
+  background: #fff;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--app-font);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+button,
+input,
+select,
+textarea {
+  font-family: var(--app-font);
+}
+button,
+select,
+input {
+  accent-color: var(--goviet-blue);
+}
+input,
+textarea {
+  caret-color: var(--goviet-blue);
+}
+::selection {
+  background: #d7ecfa;
+  color: #123d59;
+}
+:focus-visible {
+  outline: 3px solid #1682c5;
+  outline-offset: 3px;
+}
+html {
+  scrollbar-color: #b8cbd8 #f2f6f8;
+}
+.catalog-page {
+  max-width: 1248px;
+  padding: 36px 24px 60px;
+}
+.catalog-page .title-with-line {
+  width: 100%;
+  text-align: left;
+}
+.catalog-page .title-text {
+  font-size: clamp(26px, 3vw, 34px);
+  letter-spacing: -0.03em;
+  font-weight: 600 !important;
+  color: var(--goviet-ink);
+}
+.catalog-page .yellow-line-vertical {
+  display: none;
+}
+.catalog-page .my-4 {
+  justify-content: flex-start !important;
+  margin: 0 0 30px !important;
+}
+.catalog-page .title-text.ms-3 {
+  margin-left: 0 !important;
+}
+.catalog-page .station-card {
+  border: 1px solid var(--goviet-line);
+  border-radius: var(--goviet-radius);
+  box-shadow: none !important;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+.catalog-page .station-card:hover {
+  border-color: #79a9c8;
+  transform: none;
+}
+.catalog-page .station-card .card-img-top {
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.catalog-page .station-card .card-body {
+  padding: 24px;
+}
+.catalog-page .station-card .card-title {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--goviet-ink);
+  margin-bottom: 12px;
+}
+.catalog-page .station-card .card-text {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--goviet-muted) !important;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.catalog-page .station-card:focus-visible {
+  outline: 3px solid #1682c5;
+  outline-offset: 3px;
+}
+.catalog-page .catalog-note {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--goviet-muted);
+}
+@media (max-width: 600px) {
+  .catalog-page {
+    padding: 28px 16px 40px;
+  }
+  .catalog-page .station-card .card-body {
+    padding: 20px;
+  }
+}

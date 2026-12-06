@@ -1,3 +1,6 @@
+import LoadingState from "./LoadingState";
+import { apiFetch } from "../api/http";
+import { API_BASE_URL } from "../api/config";
 import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import styles from '../styles/PromotionsBanner.module.css';
 
@@ -7,7 +10,7 @@ function resolveApiBase() {
     env.VITE_API_URL ||
     env.VITE_API_BASE ||
     env.VITE_API_BASE_URL ||
-    'http://localhost:8080'
+    API_BASE_URL
   );
 }
 
@@ -49,7 +52,7 @@ function PromotionsBanner() {
   const loadPromos = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch(
+      const res = await apiFetch(
         `${apiUrl}/banners?isActive=true&_sort=position&_order=asc`
       );
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -63,7 +66,7 @@ function PromotionsBanner() {
     } catch (err) {
       console.error('Failed to load promotions', err);
       setPromos([]);
-      setError('Không tải được ưu đãi. Kiểm tra API.');
+      setError('Không tải được ưu đãi. Vui lòng thử lại sau.');
     } finally {
       setLoading(false);
     }
@@ -113,9 +116,7 @@ function PromotionsBanner() {
       )}
 
       {loading ? (
-        <div className={styles.placeholderBox} aria-live="polite">
-          Đang tải ưu đãi...
-        </div>
+        <div className="catalog-status"><LoadingState variant="rows" label="Đang tải ưu đãi..." count={2}/></div>
       ) : promos.length === 0 ? (
         <div className={styles.placeholderBox} aria-live="polite">
           Chưa có ưu đãi nào.
@@ -146,7 +147,7 @@ function PromotionsBanner() {
           >
             {current?.imageUrl ? (
               <a
-                href={current.link || '#'}
+                href={`/promotions/${current.id}`}
                 style={{ display: 'block' }}
               >
                 <img

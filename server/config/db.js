@@ -26,14 +26,18 @@ async function connectMongoDB() {
 
   connectionPromise = mongoose
     .connect(uri, options)
-    .then((conn) => {
+    .then(async (conn) => {
+      const { MODELS_BY_RESOURCE } = require('../models/collections');
+      const { User } = require('../models/User');
+      await Promise.all([...new Set(Object.values(MODELS_BY_RESOURCE)), User].map(Model => Model.init()));
       console.log(
         `[MongoDB] Đã kết nối thành công tới database: ${conn.connection.name}`
       );
       return conn.connection;
     })
-    .catch((err) => {
+    .catch(async (err) => {
       console.error("[MongoDB] Kết nối thất bại:", err.message);
+      await mongoose.disconnect();
       connectionPromise = null;
       return null;
     });

@@ -1,3 +1,8 @@
+import LoadingState from "./LoadingState";
+import Pagination from "./Pagination";
+import { usePagination } from "../hooks/usePagination";
+import type { Station } from "../types/catalog";
+import { API_BASE_URL } from "../api/config";
 import { useEffect, useState } from "react";
 import "../styles/RouteManager.css";
 import type { FormEvent } from "react";
@@ -20,10 +25,10 @@ interface RouteItem {
 }
 
 export function RouteManager() {
-  const base = "http://localhost:8080";
+  const base = API_BASE_URL;
   const [routes, setRoutes] = useState<RouteItem[]>([]);
-  const [stations, setStations] = useState<Record<string, any>>({});
-  const [loading, setLoading] = useState(false);
+  const [stations, setStations] = useState<Record<string, Station>>({});
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   const [searchTerm, setSearchTerm] = useState("");
@@ -61,13 +66,12 @@ export function RouteManager() {
   };
 
   useEffect(() => {
-    setLoading(true);
     Promise.all([axios.get(base + "/routes"), axios.get(base + "/stations")])
       .then(([rRes, sRes]) => {
-        const sMap: Record<string, any> = {};
-        (sRes.data || []).forEach((s: any) => (sMap[String(s.id)] = s));
+        const sMap: Record<string, Station> = {};
+        (sRes.data || []).forEach((s: Station) => (sMap[String(s.id)] = s));
         setStations(sMap);
-        const data: RouteItem[] = (rRes.data || []).map((r: any) => ({
+        const data: RouteItem[] = (rRes.data || []).map((r: RouteItem) => ({
           id: String(r.id),
           name: r.name || "",
           fromStationId: r.fromStationId ? String(r.fromStationId) : undefined,
@@ -85,14 +89,14 @@ export function RouteManager() {
           distance: Number(r.distance ?? 0),
           estimatedTime: r.estimatedTime || "",
           price: Number(r.price ?? 0),
-          status: (r.status as any) || "active",
+          status: (r.status as RouteItem["status"]) || "active",
           image: r.image || "",
         }));
         setRoutes(data);
       })
       .catch(() => setError("Không tải được danh sách tuyến đường"))
       .finally(() => setLoading(false));
-  }, []);
+  }, [base]);
 
   const filteredRoutes = routes.filter((route) => {
     const from = (route.fromStation || "").toLowerCase();
@@ -101,6 +105,7 @@ export function RouteManager() {
     const term = searchTerm.toLowerCase();
     return name.includes(term) || from.includes(term) || to.includes(term);
   });
+  const pagination = usePagination(filteredRoutes, 6, searchTerm);
 
   const handleAdd = () => {
     setEditingRoute(null);
@@ -221,7 +226,7 @@ export function RouteManager() {
           distance: formData.distance,
           estimatedTime,
           price: formData.price,
-          status: formData.status as any,
+          status: formData.status as RouteItem["status"],
           image: formData.image,
         };
         setRoutes((prev) => [created, ...prev]);
@@ -236,7 +241,7 @@ export function RouteManager() {
   return (
     <div className="route-manager">
       {loading && (
-        <div className="rm-loading">Đang tải tuyến đường và bến xe...</div>
+        <LoadingState variant="cards" label="Đang tải tuyến đường và bến xe..." />
       )}
       {error && <div className="rm-error">{error}</div>}
       {/* Header Actions */}
@@ -258,8 +263,8 @@ export function RouteManager() {
       </div>
 
       {/* Grid View */}
-      <div className="route-manager__grid">
-        {filteredRoutes.map((route) => (
+      <div className="route-manager__grid paginated-card-grid">
+        {pagination.items.map((route) => (
           <div key={route.id} className="route-card">
             <div className="route-card__header">
               <div className="route-card__icon">
@@ -330,6 +335,7 @@ export function RouteManager() {
           </div>
         ))}
       </div>
+      <Pagination {...pagination} label="tuyến đường" />
 
       {/* Modal */}
       {isModalOpen && (
@@ -387,8 +393,8 @@ export function RouteManager() {
                   >
                     <option value="">Chọn bến xe</option>
                     {Object.values(stations)
-                      .filter((s: any) => (s.status || "active") === "active")
-                      .map((s: any) => (
+                      .filter((s: Station) => (s.status || "active") === "active")
+                      .map((s: Station) => (
                         <option key={s.id} value={String(s.id)}>
                           {s.stations_name || s.location}
                         </option>
@@ -429,8 +435,8 @@ export function RouteManager() {
                   >
                     <option value="">Chọn bến xe</option>
                     {Object.values(stations)
-                      .filter((s: any) => (s.status || "active") === "active")
-                      .map((s: any) => (
+                      .filter((s: Station) => (s.status || "active") === "active")
+                      .map((s: Station) => (
                         <option key={s.id} value={String(s.id)}>
                           {s.stations_name || s.location}
                         </option>

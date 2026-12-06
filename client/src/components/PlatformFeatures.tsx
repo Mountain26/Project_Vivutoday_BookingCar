@@ -7,10 +7,10 @@ import support from '../assets/img/like4.png';
 
 type FeatureItem = { title: string; desc: string; icon?: string };
 const features: FeatureItem[] = [
-  { title: 'ĐÁP ỨNG MỌI NHU CẦU TÌM KIẾM', desc: 'Với hơn 5000+ tuyến đường và 1500+ nhà xe trên khắp cả nước', icon: search },
-  { title: 'CAM KẾT GIỮ VÉ', desc: 'Vivutoday cam kết hoàn 150% nếu nhà xe không giữ vé', icon: ticket },
-  { title: 'ĐẢM BẢO CÓ VÉ', desc: 'Hoàn ngay 150% nếu không có vé, mang đến hành trình trọn vẹn', icon: guarantee },
-  { title: 'TỔNG ĐÀI HỖ TRỢ KHÁCH HÀNG 24/7', desc: 'Giải quyết kịp thời vấn đề của khách hàng một cách nhanh chóng', icon: support },
+  { title: 'Tìm chuyến theo lịch trình', desc: 'Lọc ngày đi, nhà xe và giá vé từ lịch chạy đang có trên hệ thống.', icon: search },
+  { title: 'Giữ ghế có thời hạn', desc: 'Hệ thống kiểm tra ghế khi xác nhận giữ chỗ và hiển thị thời gian cần hoàn tất thanh toán.', icon: ticket },
+  { title: 'Theo dõi trạng thái vé', desc: 'Tra cứu bằng mã vé và số điện thoại để kiểm tra xác nhận từ nhà xe.', icon: guarantee },
+  { title: 'Gửi yêu cầu hỗ trợ', desc: 'Gửi thông tin cần hỗ trợ; liên hệ trực tiếp nhà xe khi cần xử lý sát giờ khởi hành.', icon: support },
 ];
 
 function PlatformFeatures() {

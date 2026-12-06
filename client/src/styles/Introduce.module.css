@@ -25,14 +25,14 @@
     /* move image slightly inward from the right edge */
 }
 
-h1 {
-    font-family: Arial, Helvetica, sans-serif;
+.hero h1 {
+    font-family: var(--app-font);
     font-size: 100px;
     line-height: 1.02;
     /* tighter lines so phrases sit closer */
     margin: 6px 0 18px;
     /* reduce overall vertical spacing */
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: 0.5px;
 }
 
@@ -44,15 +44,9 @@ h1 {
     /* reduce gap between phrases */
 }
 
-.orange {
-    color: #ff9900;
-    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.04), 0 6px 18px rgba(246, 168, 10, 0.25);
-}
+.orange { color: #c7780b; }
 
-.blue {
-    color: #1295DB;
-    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.04), 0 6px 18px rgba(18, 149, 219, 0.25);
-}
+.blue { color: #086cae; }
 
 .follow {
     margin-top: 16px;
@@ -98,7 +92,7 @@ h1 {
     font-size: 80px;
     font-weight: 700;
     line-height: 92px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif
+    font-family: var(--app-font);
 }
 
 .followText {
@@ -112,7 +106,7 @@ h1 {
 }
 
 @media (max-width: 992px) {
-    h1 {
+    .hero h1 {
         font-size: 76px;
     }
 
@@ -134,7 +128,7 @@ h1 {
         flex-direction: column;
     }
 
-    h1 {
+    .hero h1 {
         font-size: 56px;
     }
 
@@ -234,7 +228,7 @@ h1 {
 
 .statNumber {
     color: #ff9900;
-    font-weight: 800;
+    font-weight: 700;
     font-size: 28px;
     margin-right: 6px;
 }
@@ -833,3 +827,4 @@ h1 {
 .exportBtn:hover {
     background: #f0f9ff;
 }
+.hero h1 { font-family: var(--app-font); font-size: clamp(40px,6vw,80px); font-weight: 600; letter-spacing: -.04em; line-height: 1.15; margin: 6px 0 24px; }

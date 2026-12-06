@@ -1,6 +1,7 @@
+import { ContactManager } from "../components/ContactManager";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import logo from "../assets/img/logoxin.png";
+import logo from "../assets/img/goviet-logo.webp";
 import "../styles/AdminPage.css";
 import { Dashboard } from "../components/Dashboard";
 import { StationManager } from "../components/StationManager";
@@ -33,7 +34,7 @@ import {
   X,
 } from "lucide-react";
 
-type PageType =
+type PageType = "contacts"
   | "dashboard"
   | "stations"
   | "companies"
@@ -56,9 +57,10 @@ export default function AdminPage() {
     return fromUrl || fromStorage || "dashboard";
   }, [searchParams]);
   const [currentPage, setCurrentPage] = useState<PageType>(initialTab);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(() => window.innerWidth >= 960);
 
   const menuItems = [
+    { id: "contacts", label: "Yêu cầu hỗ trợ", icon: Users },
     { id: "dashboard", label: "Thống kê & Báo cáo", icon: LayoutDashboard },
     { id: "stations", label: "Quản lý Bến xe", icon: MapPin },
     { id: "companies", label: "Quản lý Nhà xe", icon: Bus },
@@ -78,6 +80,8 @@ export default function AdminPage() {
     switch (currentPage) {
       case "dashboard":
         return <Dashboard />;
+      case "contacts":
+        return <ContactManager />;
       case "stations":
         return <StationManager />;
       case "companies":
@@ -111,13 +115,15 @@ export default function AdminPage() {
     try {
       setSearchParams({ tab: currentPage });
       localStorage.setItem("adminTab", currentPage);
-    } catch {}
+    } catch { /* Tab persistence is optional when storage is unavailable. */ }
   }, [currentPage, setSearchParams]);
 
   return (
     <div className="admin-page">
       {/* Sidebar */}
       <aside
+        id="admin-sidebar"
+        inert={!sidebarOpen}
         className={`sidebar ${
           sidebarOpen ? "sidebar--open" : "sidebar--closed"
         }`}
@@ -131,7 +137,10 @@ export default function AdminPage() {
             return (
               <button
                 key={item.id}
-                onClick={() => setCurrentPage(item.id as PageType)}
+                onClick={() => {
+                  setCurrentPage(item.id as PageType);
+                  if (window.innerWidth < 960) setSidebarOpen(false);
+                }}
                 className={`menu-item ${
                   currentPage === item.id ? "menu-item--active" : ""
                 }`}
@@ -143,6 +152,7 @@ export default function AdminPage() {
           })}
         </nav>
       </aside>
+      {sidebarOpen && <button type="button" className="admin-sidebar-backdrop" aria-label="Đóng menu quản trị" onClick={() => setSidebarOpen(false)} />}
 
       {/* Main Content */}
       <div className="main">
@@ -152,6 +162,9 @@ export default function AdminPage() {
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
               className="header__toggle"
+              aria-label={sidebarOpen ? 'Đóng menu quản trị' : 'Mở menu quản trị'}
+              aria-expanded={sidebarOpen}
+              aria-controls="admin-sidebar"
             >
               {sidebarOpen ? <X className="icon" /> : <Menu className="icon" />}
             </button>
@@ -161,8 +174,8 @@ export default function AdminPage() {
           </div>
           <div className="header__right">
             <div className="header__user">
-              <p className="header__user-name">Admin User</p>
-              <p className="header__user-email">admin@example.com</p>
+              <p className="header__user-name">Quản trị viên</p>
+              <a href="/">Về trang khách hàng</a>
             </div>
             <div className="avatar">A</div>
           </div>

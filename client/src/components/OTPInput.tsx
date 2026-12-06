@@ -1,3 +1,4 @@
+import type { KeyboardEvent } from "react";
 import { useRef, useState } from "react";
 
 type Props = {
@@ -36,7 +37,7 @@ function OTPInput(props: Props) {
     }
   }
 
-  function handleKey(e: any, idx: number) {
+  function handleKey(e: KeyboardEvent<HTMLInputElement>, idx: number) {
     if (e.key === "Backspace") {
       if (values[idx] === "" && idx > 0) {
         const prev = inputs.current[idx - 1];

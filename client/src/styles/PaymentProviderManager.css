@@ -43,7 +43,7 @@
 .label-xs { font-size: 12px; color: #6B7280; margin-bottom: 4px; }
 .text-strong { color: #111827; font-weight: 600; }
 .muted { color: #6B7280; }
-.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+.mono { font-family: var(--app-font); }
 .clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-clamp: 2; }
 
 .ppm-card__actions { display: flex; gap: 8px; padding-top: 16px; border-top: 1px solid #E5E7EB; }

@@ -1,10 +1,13 @@
+import LoadingState from "../components/LoadingState";
+import { API_BASE_URL } from "../api/config";
 import { useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import { getPaymentProviders } from "../api/paymentProviderApi";
 import { useLocation, useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
 import styles from "../styles/Payment.module.css";
-import { createOrder, fetchOrderByTicketCode } from "../api/orderApi";
+import { rememberTicket } from "../api/http";
+import { useRef } from "react";
 
 export type SeatInfo = {
   id: string;
@@ -84,6 +87,10 @@ type PaymentRecord = {
   amount: number;
   qrCodeUrl?: string | null;
   providerResult?: unknown;
+  instructions?: string;
+  accountNumber?: string;
+  accountName?: string;
+  bankName?: string;
   createdAt: string;
   updatedAt: string;
 };
@@ -100,9 +107,10 @@ export type TicketRecord = {
   createdAt: string;
   updatedAt: string;
   paymentId: string;
+  accessToken?: string;
 };
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8080";
+
 
 
 const formatCurrency = (value: number) =>
@@ -146,20 +154,17 @@ const Payment = () => {
   const location = useLocation();
   const state = location.state as LocationState | undefined;
 
-  // Khi vào trang với state mới (scheduleId, selectedSeats), reset localStorage ticketRecord/status
-  useEffect(() => {
-    // Tạo key duy nhất cho mỗi lần đặt vé dựa trên scheduleId và selectedSeats
-    const bookingKey = state ? `${state.scheduleId}-${(state.selectedSeats||[]).map(s=>s.id).join(',')}` : "";
-    const lastBookingKey = localStorage.getItem("vivu_lastBookingKey");
-    if (bookingKey && bookingKey !== lastBookingKey) {
-      localStorage.removeItem("vivu_ticketRecord");
-      localStorage.setItem("vivu_lastBookingKey", bookingKey);
-      setTicketRecord(null);
-    }
-  }, [state]);
-
   const seats = state?.selectedSeats ?? [];
   const amount = state?.totalAmount ?? 0;
+  const checkoutKey = `vivu-checkout:${location.key}`;
+  const [initialRequestKey] = useState(() => {
+    const saved = sessionStorage.getItem(`${checkoutKey}:request`);
+    const key = saved || crypto.randomUUID();
+    sessionStorage.setItem(`${checkoutKey}:request`, key);
+    return key;
+  });
+  const requestKey = useRef(initialRequestKey);
+  const submitLock = useRef(false);
   const scheduleId = state?.scheduleId;
   const hasState = Boolean(state);
 
@@ -167,8 +172,8 @@ const Payment = () => {
   const [paymentMethods, setPaymentMethods] = useState<PaymentMethod[]>([]);
   const [selectedMethodId, setSelectedMethodId] = useState<string | null>(null);
   const [ticketRecord, setTicketRecord] = useState<TicketRecord | null>(() => {
-    const saved = localStorage.getItem("vivu_ticketRecord");
-    return saved ? JSON.parse(saved) : null;
+    const saved = sessionStorage.getItem(checkoutKey);
+    try { return saved ? JSON.parse(saved) : null; } catch { return null; }
   });
   const [paymentRecord, setPaymentRecord] = useState<PaymentRecord | null>(null);
   // Trạng thái order (chuẩn hóa, chỉ lấy từ order)
@@ -176,11 +181,11 @@ const Payment = () => {
     // Persist ticketRecord và status vào localStorage khi thay đổi
     useEffect(() => {
       if (ticketRecord) {
-        localStorage.setItem("vivu_ticketRecord", JSON.stringify(ticketRecord));
+        sessionStorage.setItem(checkoutKey, JSON.stringify(ticketRecord));
       } else {
-        localStorage.removeItem("vivu_ticketRecord");
+        sessionStorage.removeItem(checkoutKey);
       }
-    }, [ticketRecord]);
+    }, [ticketRecord, checkoutKey]);
 
   const [loading, setLoading] = useState(Boolean(state));
   const [fetchError, setFetchError] = useState("");
@@ -233,7 +238,7 @@ const Payment = () => {
         const activeProviders = (providers as import("../api/paymentProviderApi").PaymentProvider[]).filter((p) => p.isActive);
         // Map sang format PaymentMethod cũ nếu cần
         const methods: PaymentMethod[] = activeProviders.map((p) => ({
-          id: p.code || p.id,
+          id: p.id,
           label: p.name,
           description: p.description,
           logo: p.logo,
@@ -281,6 +286,7 @@ const Payment = () => {
     };
   }, []);
 
+  const status = ticketRecord?.status;
   const statusToneClass = () => {
     if (!status) {
       return styles.statusPending;
@@ -362,7 +368,7 @@ const Payment = () => {
   };
 
   const handleCreateTicket = async () => {
-    if (!state || !scheduleInfo || !selectedMethodId) {
+    if (submitLock.current || !state || !scheduleInfo || !selectedMethodId) {
       return;
     }
 
@@ -377,6 +383,7 @@ const Payment = () => {
     }
 
     try {
+      submitLock.current = true;
       setCreatingHold(true);
       const response = await axios.post(`${API_BASE_URL}/tickets`, {
         scheduleId: scheduleInfo.id,
@@ -384,7 +391,7 @@ const Payment = () => {
         passengerInfo: state.passengerInfo,
         totalAmount: amount,
         paymentMethodId: selectedMethodId,
-      });
+      }, { headers: { "Idempotency-Key": requestKey.current } });
 
       const payload = response.data as {
         ticket: TicketRecord;
@@ -393,8 +400,9 @@ const Payment = () => {
       };
 
       // Xóa cache localStorage để luôn lấy trạng thái mới nhất từ API
-      localStorage.removeItem("vivu_ticketRecord");
+      sessionStorage.removeItem(checkoutKey);
       localStorage.removeItem("vivu_ticketStatus");
+      rememberTicket(payload.ticket);
       setTicketRecord(payload.ticket);
       setPaymentRecord(payload.payment);
       setSelectedMethodId(payload.payment.paymentMethodId);
@@ -420,12 +428,13 @@ const Payment = () => {
         confirmButtonText: "Đóng",
       });
     } finally {
+      submitLock.current = false;
       setCreatingHold(false);
     }
   };
 
   const handleConfirmPayment = async () => {
-    if (!ticketRecord || !paymentRecord || confirming) {
+    if (!ticketRecord || !paymentRecord || confirming || cancelling) {
       return;
     }
 
@@ -438,37 +447,10 @@ const Payment = () => {
         payment: PaymentRecord;
       };
 
+      rememberTicket(payload.ticket);
       setTicketRecord(payload.ticket);
       setPaymentRecord(payload.payment);
       // ...existing code...
-
-      // Sau khi xác nhận thanh toán thành công, tạo order cho admin
-      try {
-        // Chỉ tạo order nếu ticket chuyển sang trạng thái "waiting_confirmation"
-        if (payload.ticket.status === "waiting_confirmation") {
-          // Map dữ liệu từ ticket sang order
-          const ticket = payload.ticket;
-          const passenger = ticket.passengerInfo;
-          const orderPayload = {
-            orderCode: ticket.ticketCode,
-            customerName: passenger.fullName,
-            customerPhone: passenger.phone,
-            routeName: scheduleInfo?.routeLabel || "",
-            companyName: scheduleInfo?.busPlate || "",
-            departureDate: scheduleInfo?.departureLabel || "",
-            departureTime: scheduleInfo?.departureLabel || "",
-            seatNumbers: ticket.seats.map(s => s.label),
-            totalPrice: ticket.totalAmount,
-            paymentMethod: paymentRecord?.paymentMethodId || "",
-            status: "pending" as const,
-            bookingDate: new Date().toISOString(),
-          };
-          await createOrder(orderPayload);
-        }
-      } catch (err) {
-        // Không chặn flow nếu lỗi tạo order, chỉ log
-        console.error("Tạo order cho admin thất bại", err);
-      }
 
       await Swal.fire({
         icon: "success",
@@ -496,7 +478,7 @@ const Payment = () => {
   };
 
   const handleCancelTicket = async () => {
-    if (!ticketRecord || cancelling) {
+    if (!ticketRecord || cancelling || confirming) {
       return;
     }
 
@@ -505,6 +487,8 @@ const Payment = () => {
       await axios.post(`${API_BASE_URL}/tickets/${ticketRecord.id}/cancel`);
       setTicketRecord(null);
       setPaymentRecord(null);
+      requestKey.current = crypto.randomUUID();
+      sessionStorage.setItem(`${checkoutKey}:request`, requestKey.current);
 
       await Swal.fire({
         icon: "success",
@@ -574,29 +558,23 @@ const Payment = () => {
     });
   };
 
-  // Poll trạng thái order dựa vào ticketCode
   useEffect(() => {
-    if (!ticketRecord?.ticketCode) return;
+    if (!ticketRecord?.id) return;
     let cancelled = false;
-    const pollOrder = async () => {
+    const poll = async () => {
       try {
-        const order = await fetchOrderByTicketCode(ticketRecord.ticketCode);
-        if (!cancelled) {
-          // Chỉ nhận các trạng thái hợp lệ
-          const validStatus = ["pending", "confirmed", "cancelled"];
-          setOrderStatus(order && validStatus.includes(order.status) ? order.status as ("pending"|"confirmed"|"cancelled") : null);
-        }
-      } catch {
-        if (!cancelled) setOrderStatus(null);
-      }
+        const { data } = await axios.get<{ ticket: TicketRecord; payment: PaymentRecord }>(`${API_BASE_URL}/tickets/${ticketRecord.id}`);
+        if (cancelled) return;
+        rememberTicket(data.ticket);
+        setTicketRecord(data.ticket);
+        setPaymentRecord(data.payment);
+        setOrderStatus(data.ticket.status === 'paid' ? 'confirmed' : ['cancelled', 'expired'].includes(data.ticket.status) ? 'cancelled' : data.ticket.status === 'waiting_confirmation' ? 'pending' : null);
+      } catch { /* Keep the last known status and retry on the next poll. */ }
     };
-    pollOrder();
-    const intervalId = window.setInterval(pollOrder, 5000);
-    return () => {
-      cancelled = true;
-      window.clearInterval(intervalId);
-    };
-  }, [ticketRecord?.ticketCode]);
+    void poll();
+    const timer = window.setInterval(poll, 5000);
+    return () => { cancelled = true; window.clearInterval(timer); };
+  }, [ticketRecord?.id]);
 
   const handleViewTicket = () => {
     if (!ticketRecord || !scheduleInfo || orderStatus !== "confirmed") {
@@ -625,7 +603,7 @@ const Payment = () => {
         label: passengerInfo.dropOffStation,
       };
 
-    navigate("/booking-success", {
+    navigate(`/booking-success?ticketId=${ticketRecord.id}`, {
       state: {
         ticket: ticketRecord,
         schedule: scheduleInfo,
@@ -656,7 +634,7 @@ const Payment = () => {
     return (
       <div className={styles.missingState}>
         <div className={styles.missingCard}>
-          <h2>Đang tải thông tin thanh toán</h2>
+          <LoadingState variant="inline" label="Đang tải thông tin thanh toán" />
           <p>Vui lòng chờ trong giây lát.</p>
         </div>
       </div>
@@ -699,7 +677,7 @@ const Payment = () => {
   if (ticketRecord) {
     if (isPendingPayment) {
       primaryActionLabel = confirming ? "Đang xác nhận..." : "Tôi đã thanh toán";
-      primaryActionDisabled = !paymentRecord || confirming;
+      primaryActionDisabled = !paymentRecord || confirming || cancelling || holdCountdown === "00:00" || !(paymentRecord.qrCodeUrl || paymentRecord.accountNumber || paymentRecord.instructions);
       primaryActionHandler = handleConfirmPayment;
     } else if (isWaitingConfirmation) {
       primaryActionLabel = "Chờ nhà xe xác nhận";
@@ -726,7 +704,7 @@ const Payment = () => {
     confirmed: "Nhà xe đã xác nhận",
     cancelled: "Đã hủy",
   };
-  const statusDisplay = orderStatus ? ORDER_STATUS_LABEL[orderStatus] : "Chưa tạo yêu cầu";
+  const statusDisplay = ticketRecord?.status === "pending_payment" ? "Đang giữ ghế, chờ thanh toán" : ticketRecord?.status === "expired" ? "Đã hết hạn giữ chỗ" : orderStatus ? ORDER_STATUS_LABEL[orderStatus] : "Chưa tạo yêu cầu";
   // QR code only shows after ticket is held (paymentRecord exists and status is pending_payment)
     const showQRCode = Boolean(paymentRecord?.qrCodeUrl && ticketRecord?.status === "pending_payment");
     // Chỉ hiện nút xem vé khi order đã xác nhận
@@ -882,6 +860,15 @@ const Payment = () => {
               );
             })}
           </div>
+          {ticketRecord && <p style={{overflowWrap: 'anywhere'}}>Mã vé: <strong>{ticketRecord.ticketCode}</strong></p>}
+          {paymentRecord && ticketRecord?.status === 'pending_payment' && <div className={styles.statusHint}>
+            {paymentRecord.bankName && <p>Ngân hàng: <strong>{paymentRecord.bankName}</strong></p>}
+            {paymentRecord.accountNumber && <p>Số tài khoản: <strong>{paymentRecord.accountNumber}</strong></p>}
+            {paymentRecord.accountName && <p>Người nhận: <strong>{paymentRecord.accountName}</strong></p>}
+            {paymentRecord.instructions && <p style={{whiteSpace: 'pre-wrap'}}>{paymentRecord.instructions}</p>}
+            {!paymentRecord.qrCodeUrl && !paymentRecord.accountNumber && !paymentRecord.instructions && <p>Phương thức này chưa có thông tin nhận tiền. Vui lòng liên hệ nhà xe hoặc hủy yêu cầu để chọn phương thức khác.</p>}
+            <p>Nội dung thanh toán: {ticketRecord.ticketCode}</p>
+          </div>}
           {/* Show QR code only after holding seat, and tick after confirming payment */}
           {showQRCode && qrImageSource ? (
             <img src={qrImageSource} alt="QR thanh toán" className={styles.qrImage} />
@@ -914,7 +901,7 @@ const Payment = () => {
           ) : null}
           <div className={styles.totalSummary}>
             <span>Tổng tiền</span>
-            <strong>{formatCurrency(amount)}</strong>
+            <strong>{formatCurrency(ticketRecord?.totalAmount ?? amount)}</strong>
           </div>
           <div className={styles.actions}>
             {/* Chỉ hiển thị 1 nút chính: giữ ghế/thanh toán hoặc xác nhận hoặc đã thanh toán */}

@@ -3,7 +3,7 @@
   right: 24px;
   bottom: 24px;
   z-index: 9999;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--app-font);
 }
 
 .fab {
@@ -215,7 +215,7 @@
   color: #0f172a;
   padding: 1px 5px;
   border-radius: 4px;
-  font-family: monospace;
+  font-family: var(--app-font);
   font-size: 12px;
 }
 
@@ -297,7 +297,7 @@
   border-radius: 18px;
   padding: 9px 14px;
   font-size: 13.5px;
-  font-family: inherit;
+  font-family: var(--app-font);
   line-height: 1.4;
   resize: none;
   max-height: 96px;
@@ -331,7 +331,7 @@
   text-decoration: underline;
   cursor: pointer;
   font-size: inherit;
-  font-family: inherit;
+  font-family: var(--app-font);
 }
 
 .errorBubble {

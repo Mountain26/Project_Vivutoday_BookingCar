@@ -1,90 +1,135 @@
-/* VI: Footer — khu vực chân trang */
 .footer {
-    background-color: #FFF7F5;
-    padding: 72px 0;
-    font-family: Arial, Helvetica, sans-serif;
-    color: #2b2b2b;
-    border-top: 1px solid #eee;
+  background: #fff7f5;
+  color: #485765;
+  font-family: var(--app-font);
+  font-size: 13px;
+  line-height: 1.8;
 }
-
-/* VI: Nhóm cột nội dung trong footer */
-.footer-section {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px 32px;
-    max-width: 1240px;
-    margin: 0 auto 40px auto;
-    padding: 0 32px;
+.directory {
+  width: min(880px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 24px 0 32px;
 }
-
-.footer-section:first-of-type .footer-column:nth-child(1) { flex: 0 0 calc(50% - 22px); }
-.footer-section:first-of-type .footer-column:nth-child(2) { flex: 0 0 calc(25% - 22px); }
-.footer-section:first-of-type .footer-column:nth-child(3) { flex: 0 0 calc(25% - 22px); }
-
-.footer-section:nth-of-type(2) .footer-column { flex: 0 0 calc(25% - 24px); }
-
-.footer-section:nth-of-type(3) .footer-column { flex: 0 0 calc(25% - 24px); }
-
-/* VI: Mỗi cột footer */
-.footer-column {
-    min-width: 220px;
+.footer h2 {
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 700;
+  color: #101820;
+  margin: 0 0 4px;
 }
-
-.footer-column h4 {
-    font-size: 18px;
-    font-weight: 600;
-    margin-bottom: 18px;
-    color: #2b2b2b;
+.footer ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
-
-.footer-column ul {
-    list-style: none;
+.footer li {
+  margin: 0 0 4px;
+}
+.footer a {
+  color: #536575;
+  text-decoration: none;
+  transition: color 140ms ease;
+}
+.footer a:hover {
+  color: #005ca8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer a:focus-visible {
+  outline: 2px solid #075eab;
+  outline-offset: 3px;
+}
+.topGrid,
+.middleGrid,
+.bottomGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 18px;
+}
+.topGrid .news {
+  grid-column: span 2;
+  padding-right: 28px;
+}
+.middleGrid {
+  margin-top: 24px;
+}
+.middleGrid section:not(:first-child):not(:nth-child(2)) {
+  padding-top: 0;
+}
+.bottomGrid {
+  border-top: 1px solid #dedede;
+  padding-top: 24px;
+  margin-top: 24px;
+}
+.contact p {
+  color: #18344e;
+  margin: 0 0 1px;
+}
+.contact a {
+  color: #082d50;
+}
+.contact small {
+  display: block;
+  font-size: 10px;
+  margin-bottom: 7px;
+  line-height: 1.6;
+}
+.certifications img {
+  display: block;
+  object-fit: contain;
+  object-position: left center;
+  margin: 5px 0 9px;
+}
+.legal {
+  background: #fff;
+  padding: 18px 20px 12px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #63758a;
+}
+.legal p {
+  margin: 0 0 3px;
+}
+@media (max-width: 760px) {
+  .directory {
+    padding-top: 28px;
+  }
+  .topGrid,
+  .middleGrid,
+  .bottomGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 20px;
+  }
+  .topGrid .news {
     padding: 0;
-}
-
-.footer-column ul li {
-    font-size: 15px;
-    line-height: 2.0;
+  }
+  .footer {
+    font-size: 13px;
+  }
+  .footer h2 {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+  .footer li {
     margin-bottom: 8px;
-    color: #767676;
+  }
+  .middleGrid section:nth-child(3),
+  .middleGrid section:nth-child(4) {
+    padding-top: 0;
+  }
 }
-
-.footer-column ul li a {
-    text-decoration: none;
-    color: #666;
-    transition: color 0.3s ease;
-}
-
-/* VI: Hover link trong footer */
-.footer-column ul li a:hover {
-    color: #1295DB;
-}
-
-/* VI: Nhãn chứng nhận liên kết */
-.certifications ul {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.certifications ul li img {
-    height: 40px;
-    width: auto;
-}
-
-@media (max-width: 992px) {
-    .footer-section { gap: 24px 28px; padding: 0 28px; }
-    .footer-section:first-of-type .footer-column:nth-child(1) { flex: 0 0 100%; }
-    .footer-section:first-of-type .footer-column:nth-child(2),
-    .footer-section:first-of-type .footer-column:nth-child(3) { flex: 0 0 calc(50% - 14px); }
-    .footer-section:nth-of-type(2) .footer-column,
-    .footer-section:nth-of-type(3) .footer-column { flex: 0 0 calc(50% - 14px); }
-}
-
-@media (max-width: 560px) {
-    .footer { padding: 48px 0; }
-    .footer-section { gap: 18px 0; padding: 0 20px; }
-    .footer-section .footer-column { flex: 0 0 100%; }
-    .footer-column h4 { font-size: 16px; margin-bottom: 14px; }
-    .footer-column ul li { font-size: 14px; line-height: 1.9; margin-bottom: 10px; }
+@media (max-width: 420px) {
+  .topGrid {
+    grid-template-columns: 1fr;
+  }
+  .topGrid .news {
+    grid-column: auto;
+  }
+  .directory {
+    width: calc(100% - 32px);
+  }
+  .bottomGrid {
+    grid-template-columns: 1fr 1fr;
+  }
 }

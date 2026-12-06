@@ -2,7 +2,7 @@
 /* VI: Ép phông chữ an toàn cho toàn bộ ứng dụng */
 
 :root {
-  --app-font: "Segoe UI", Arial, Helvetica, sans-serif;
+  --app-font: "Be Vietnam Pro", sans-serif;
 }
 
 html,
@@ -44,3 +44,36 @@ textarea,
 button {
   font-family: var(--app-font);
 }
+
+.catalog-highlights { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; max-width: 1200px; width: calc(100% - 32px); margin: 0 auto; }
+.catalog-pagination { width: calc(100% - 32px); max-width: 1200px; margin: 0 auto; }
+.home-guides { width: calc(100% - 32px); max-width: 1200px; margin: 24px auto 64px; }
+.home-guides-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.home-guides h2 { font-size: clamp(22px,2.2vw,28px); font-weight: 600; line-height: 1.5; letter-spacing: -.03em; margin: 0; color: #173b52; }
+.home-guides-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.home-guides-controls a { display: inline-flex; align-items: center; gap: 6px; color: #075eab; text-decoration: none; margin-right: 12px; font-size: 14px; }
+.home-guides-controls button { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 1px solid #d6e2eb; border-radius: 6px; background: white; color: #155783; cursor: pointer; }
+.home-guides-controls button:hover { background: #edf6fc; }
+.home-guides-viewport { display: flex; align-items: flex-start; width: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.home-guides-viewport::-webkit-scrollbar { display: none; }
+.home-guides-page { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-content: start; align-self: start; gap: 24px; flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; padding: 4px; box-sizing: border-box; }
+.home-guide-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; color: #183f5c; background: white; border: 1px solid #dce5ed; border-radius: 16px; text-decoration: none; }
+.home-guide-card:hover { border-color: #4385b3; }
+.home-guide-card > img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.home-guide-body { display: flex; flex-direction: column; flex: 1; padding: 24px; }
+.home-guide-body h3 { margin: 0 0 12px; font-size: 19px; font-weight: 600; line-height: 1.6; }
+.home-guide-body p { margin: 0 0 20px; color: #536c7c; font-size: 14px; line-height: 1.85; }
+.home-guide-body > span { display: inline-flex; align-items: center; gap: 8px; color: #075eab; font-size: 14px; font-weight: 600; margin-top: auto; }
+.home-guides-strip { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 4px 8px; -webkit-overflow-scrolling: touch; }
+.home-guides-strip::-webkit-scrollbar { display: none; }
+.home-guides-strip .home-guide-card { flex: 0 0 min(82%, 320px); scroll-snap-align: start; }
+.home-guides-pagination { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.home-guides-pagination button { width: 9px; height: 9px; border: 0; border-radius: 50%; padding: 0; background: #c9d9e5; cursor: pointer; }
+.home-guides-pagination button.is-active { background: #086cae; }
+.home-guides :focus-visible { outline: 3px solid #086cae; outline-offset: 2px; }
+@media (max-width: 960px) { .home-guides-page { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; } }
+@media (max-width: 600px) { .home-guides-heading { align-items: flex-start; flex-direction: column; } .home-guides-controls { width: 100%; } .home-guides-controls a { margin-right: auto; } .home-guides h2 { font-size: 23px; } .home-guides-page { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 900px) { .catalog-highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .catalog-highlights { grid-template-columns: 1fr; } }
+
+.catalog-status { width: min(1200px,calc(100% - 32px)); margin: 20px auto; color: #4d6a80; }

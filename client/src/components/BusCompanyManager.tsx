@@ -1,3 +1,6 @@
+import Pagination from "./Pagination";
+import { usePagination } from "../hooks/usePagination";
+import { API_BASE_URL } from "../api/config";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import "../styles/BusCompanyManager.css";
@@ -45,6 +48,7 @@ export function BusCompanyManager() {
       company.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
       company.phone.includes(searchTerm)
   );
+  const pagination = usePagination(filteredCompanies, 6, searchTerm);
 
   const handleAdd = () => {
     setEditingCompany(null);
@@ -85,7 +89,7 @@ export function BusCompanyManager() {
   const handleDelete = (id: string) => {
     if (confirm("Bạn có chắc chắn muốn xóa nhà xe này?")) {
       axios
-        .delete(`http://localhost:8080/companies/${id}`)
+        .delete(`${API_BASE_URL}/companies/${id}`)
         .then(() => setCompanies((prev) => prev.filter((c) => c.id !== id)))
         .catch(() => { });
     }
@@ -112,7 +116,7 @@ export function BusCompanyManager() {
     if (editingCompany) {
 
       const id = editingCompany.id;
-      const base = "http://localhost:8080";
+      const base = API_BASE_URL;
       // Verify resource exists to avoid 404
       axios
         .get(`${base}/companies/${id}`)
@@ -160,7 +164,7 @@ export function BusCompanyManager() {
     } else {
       const newCompany: Omit<BusCompany, "id"> = { ...formData };
       axios
-        .post("http://localhost:8080/companies", newCompany)
+        .post(`${API_BASE_URL}/companies`, newCompany)
         .then((res) => {
           setCompanies((prev) => [...prev, res.data]);
           Swal.fire({
@@ -176,7 +180,7 @@ export function BusCompanyManager() {
 
   useEffect(() => {
     axios
-      .get("http://localhost:8080/companies")
+      .get(`${API_BASE_URL}/companies`)
       .then((res) =>
         setCompanies(
           (res.data || []).map((c: Partial<BusCompany>) => ({
@@ -219,8 +223,8 @@ export function BusCompanyManager() {
       </div>
 
       {/* Grid View */}
-      <div className="bcm-grid">
-        {filteredCompanies.map((company) => (
+      <div className="bcm-grid paginated-card-grid">
+        {pagination.items.map((company) => (
           <div key={company.id} className="bcm-card">
             <div className="bcm-card__header">
               <div className="bcm-card__title">
@@ -250,7 +254,7 @@ export function BusCompanyManager() {
               </div>
               <div className="bcm-row">
                 <span className="label">Điện thoại:</span>
-                className={`input ${wasSubmitted && errors.image ? "error" : ""}`}
+                <span className="text-strong-sm">{company.phone || "-"}</span>
               </div>
               <div className="bcm-row">
                 {formData.image?.trim() && (
@@ -319,6 +323,7 @@ export function BusCompanyManager() {
           </div>
         ))}
       </div>
+      <Pagination {...pagination} label="nhà xe" />
 
       {/* Modal */}
       {isModalOpen && (
