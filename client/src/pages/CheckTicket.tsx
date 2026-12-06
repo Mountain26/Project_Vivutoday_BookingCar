@@ -7,6 +7,7 @@ import styles from "../styles/CheckTicket.module.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import banner from "../assets/img/vivu-phone-banner.png.png";
+import { API_BASE_URL } from "../api/config";
 
 type Seat = { id: string; label: string; type: string };
 type PassengerInfo = {
@@ -46,7 +47,7 @@ type Policy = {
   description?: string;
 };
 
-const API_URL = "http://localhost:8080";
+const API_URL = API_BASE_URL;
 
 function CheckTicket() {
   const [ticketCode, setTicketCode] = useState("");

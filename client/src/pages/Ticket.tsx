@@ -5,6 +5,7 @@ import styles from "../styles/Ticket.module.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import banner from "../assets/img/vivu-phone-banner.png.png";
+import { API_BASE_URL } from "../api/config";
 
 function Ticket() {
   const navigate = useNavigate();
@@ -67,7 +68,7 @@ function Ticket() {
   }, [location.search]);
 
   useEffect(() => {
-    const base = "http://localhost:8080";
+    const base = API_BASE_URL;
     Promise.all([
       axios.get(base + "/tickets"),
       axios.get(base + "/companies"),

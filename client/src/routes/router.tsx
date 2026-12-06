@@ -1,4 +1,5 @@
 import { createBrowserRouter } from "react-router-dom";
+import RootLayout from "../components/RootLayout.tsx";
 import Station from "../pages/Station.tsx";
 import PostStation from "../pages/PostStation.tsx";
 import Payment from "../pages/Payment";
@@ -19,77 +20,81 @@ import Homepage from "../pages/Homepage.tsx";
 
 const router = createBrowserRouter([
   {
-    path: "/",
-    element: <Homepage />,
-  },
-  {
-    path: "homepage",
-    element: <Homepage />,
-  },
-  {
-    path: "seat-selection",
-    element: <SeatSelection />,
-  },
-  {
-    path: "payment",
-    element: <Payment />,
-  },
-  {
-    path: "booking-success",
-    element: <BookingSuccess />,
-  },
-  {
-    path: "/ticket",
-    element: <Ticket />,
-  },
-  {
-    path: "/introduce",
-    element: <Introduce />,
-  },
-  {
-    path: "/station",
-    element: <Station />,
-  },
-  {
-    path: "/post",
-    element: <PostStation />,
-  },
-  {
-    path: "/information",
-    element: <Information />,
-  },
-  {
-    path: "/companies/:id",
-    element: <CompanyDetail />,
-  },
-  {
-    path: "/check-ticket",
-    element: <CheckTicket />,
-  },
-  {
-    path: "/routes",
-    element: <RoutePage />,
-  },
-  {
-    path: "/post-route/:id",
-    element: <PostRoute />,
-  },
-
-  {
-    path: "/login",
-    element: <Auth />,
-  },
-  {
-    path: "/profile",
-    element: <Profile />,
-  },
-  {
-    path: "/admin",
-    element: (
-      <ProtectedRoute>
-        <AdminPage />
-      </ProtectedRoute>
-    ),
+    element: <RootLayout />,
+    children: [
+      {
+        path: "/",
+        element: <Homepage />,
+      },
+      {
+        path: "homepage",
+        element: <Homepage />,
+      },
+      {
+        path: "seat-selection",
+        element: <SeatSelection />,
+      },
+      {
+        path: "payment",
+        element: <Payment />,
+      },
+      {
+        path: "booking-success",
+        element: <BookingSuccess />,
+      },
+      {
+        path: "/ticket",
+        element: <Ticket />,
+      },
+      {
+        path: "/introduce",
+        element: <Introduce />,
+      },
+      {
+        path: "/station",
+        element: <Station />,
+      },
+      {
+        path: "/post",
+        element: <PostStation />,
+      },
+      {
+        path: "/information",
+        element: <Information />,
+      },
+      {
+        path: "/companies/:id",
+        element: <CompanyDetail />,
+      },
+      {
+        path: "/check-ticket",
+        element: <CheckTicket />,
+      },
+      {
+        path: "/routes",
+        element: <RoutePage />,
+      },
+      {
+        path: "/post-route/:id",
+        element: <PostRoute />,
+      },
+      {
+        path: "/login",
+        element: <Auth />,
+      },
+      {
+        path: "/profile",
+        element: <Profile />,
+      },
+      {
+        path: "/admin",
+        element: (
+          <ProtectedRoute>
+            <AdminPage />
+          </ProtectedRoute>
+        ),
+      },
+    ],
   },
 ]);
 

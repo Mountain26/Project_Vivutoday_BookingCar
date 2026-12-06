@@ -1,3 +1,5 @@
+import { API_BASE_URL } from "./config";
+
 export type User = {
   id: string;
   legacyId?: number | null;
@@ -13,8 +15,7 @@ export type User = {
   updated_at: string;
 };
 
-export const API_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
+export const API_URL = API_BASE_URL;
 
 const TOKEN_KEY = "authToken";
 const USER_KEY = "currentUser";

@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test tests/*.test.js",
     "start": "node index.js",
     "json": "json-server --watch db.json --port 8080",
     "migrate:users": "node scripts/migrateUsers.js",

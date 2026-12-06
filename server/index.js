@@ -16,6 +16,7 @@ const {
 } = require("./models/collections");
 const { createAuthRouter } = require("./routes/auth");
 const { createUsersRouter } = require("./routes/users");
+const { createChatRouter } = require("./routes/chat");
 const { createResourceRouter } = require("./routes/resource");
 
 const HOLD_TIMEOUT_MINUTES = Number(process.env.HOLD_TIMEOUT_MINUTES ?? 10);
@@ -275,6 +276,7 @@ function buildBannerRecord(base, existing = {}) {
 
 server.use("/auth", createAuthRouter());
 server.use("/users", createUsersRouter());
+server.use("/chat", createChatRouter({ releaseExpiredHolds }));
 
 server.get("/locations", requireMongoReady, async (_req, res) => {
   try {
